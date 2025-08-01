@@ -70,7 +70,7 @@
 
         .small-scroll {
             scrollbar-width: thin;
-            scrollbar-color: rgb(var(--primary-color-100)) transparent;
+            scrollbar-color: rgba(var(--primary-color-100),0.1) transparent;
             -webkit-overflow-scrolling: touch;
             scroll-behavior: smooth;
             -ms-overflow-style: none;
@@ -85,8 +85,43 @@
         }
 
         .small-scroll::-webkit-scrollbar-thumb {
-            background-color: rgb(var(--primary-color-100));
+            background-color: rgba(var(--primary-color-100),0.1);
             border-radius: 20px;
+        }
+
+        /* Smooth dragging styles */
+        .draggable-container {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .draggable-container.dragging {
+            scroll-behavior: auto;
+            cursor: grabbing !important;
+        }
+
+        .draggable-container.dragging * {
+            pointer-events: none;
+        }
+
+        .draggable-container.dragging .gallery-thumbnail {
+            pointer-events: auto;
+        }
+
+        .gallery-thumbnail {
+            transition: transform 0.2s ease;
+        }
+
+        .gallery-thumbnail:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-thumbnail:active {
+            transform: scale(0.98);
         }
     </style>
 @endpush
@@ -252,22 +287,77 @@
                             <!-- Carousel indicators -->
                             @if ($package->galleries->count() > 1)
                                 <div class="mt-2">
-                                    <div class="flex items-center space-x-2 overflow-x-auto small-scroll">
-                                        @foreach ($package->galleries as $gallery)
-                                            <button
-                                                class="rounded-lg overflow-hidden cursor-pointer w-[74px] h-[74px] shrink-0"
-                                                type="button" data-te-target="#packageCarousel-{{ $package->id }}"
-                                                data-te-slide-to="{{ $loop->index }}" data-te-carousel-active
-                                                aria-current="{{ $loop->index < 1 ? 'true' : 'false' }}"
-                                                aria-label="Slide {{ $loop->index + 1 }}">
-                                                <img loading="lazy" class="object-cover size-full aspect-square"
-                                                    src="{{ $gallery['image'] }}"
-                                                    alt="{{ $gallery['image_title'] ?? '' }}"
-                                                    width="{{ $gallery['image_width'] }}"
-                                                    height="{{ $gallery['image_height'] }}" />
-                                            </button>
-                                        @endforeach
-                                    </div>
+                                    <div title="Drag to scroll"
+                                        x-data="{
+                                            isDragging: false,
+                                            startX: 0,
+                                            scrollLeft: 0,
+                                            startY: 0,
+                                            isHorizontalDrag: false,
+                                            startDrag(e) {
+                                                this.isDragging = true;
+                                                this.startX = e.type.includes('touch') ? e.touches[0].pageX : e.pageX;
+                                                this.startY = e.type.includes('touch') ? e.touches[0].pageY : e.pageY;
+                                                this.scrollLeft = $el.scrollLeft;
+                                                this.isHorizontalDrag = false;
+                                                $el.classList.add('dragging');
+                                                $el.style.scrollBehavior = 'auto';
+                                            },
+                                            endDrag() {
+                                                this.isDragging = false;
+                                                this.isHorizontalDrag = false;
+                                                $el.classList.remove('dragging');
+                                                $el.style.scrollBehavior = 'smooth';
+                                            },
+                                            drag(e) {
+                                                if (!this.isDragging) return;
+                                                
+                                                const currentX = e.type.includes('touch') ? e.touches[0].pageX : e.pageX;
+                                                const currentY = e.type.includes('touch') ? e.touches[0].pageY : e.pageY;
+                                                
+                                                const deltaX = Math.abs(currentX - this.startX);
+                                                const deltaY = Math.abs(currentY - this.startY);
+                                                
+                                                // Determine if this is a horizontal drag
+                                                if (!this.isHorizontalDrag && deltaX > 10 && deltaX > deltaY) {
+                                                    this.isHorizontalDrag = true;
+                                                    e.preventDefault();
+                                                }
+                                                
+                                                if (this.isHorizontalDrag) {
+                                                    e.preventDefault();
+                                                    const walk = (currentX - this.startX) * 1.2;
+                                                    $el.scrollLeft = this.scrollLeft - walk;
+                                                }
+                                            }
+                                        }"
+                                        @mousedown="startDrag($event)"
+                                        @mouseup="endDrag()"
+                                        @mouseleave="endDrag()"
+                                        @mousemove="drag($event)"
+                                        @touchstart="startDrag($event)"
+                                        @touchend="endDrag()"
+                                        @touchmove="drag($event)"
+                                        class="flex items-center space-x-2 overflow-x-auto overflow-y-hidden small-scroll cursor-grab active:cursor-grabbing select-none draggable-container"
+                                        style="scroll-behavior: smooth;"
+                                >
+                                    @foreach ($package->galleries as $gallery)
+                                        <button
+                                            class="rounded-lg overflow-hidden cursor-pointer w-[74px] h-[74px] shrink-0 gallery-thumbnail"
+                                            type="button" data-te-target="#packageCarousel-{{ $package->id }}"
+                                            data-te-slide-to="{{ $loop->index }}" data-te-carousel-active
+                                            aria-current="{{ $loop->index < 1 ? 'true' : 'false' }}"
+                                            aria-label="Slide {{ $loop->index + 1 }}">
+                                            <img loading="lazy" class="object-cover size-full aspect-square"
+                                                src="{{ $gallery['image'] }}"
+                                                alt="{{ $gallery['image_title'] ?? '' }}"
+                                                width="{{ $gallery['image_width'] }}"
+                                                height="{{ $gallery['image_height'] }}" />
+                                        </button>
+                                    @endforeach
+                                </div>
+                                
+
                                 </div>
                             @endif
                         </div>

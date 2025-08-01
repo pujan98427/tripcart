@@ -26,6 +26,9 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import AltitudeChart from "@/pages/Trips/AltitudeChart.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { getSelectedTools } from "@/editorjs/editorTools.ts";
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
+import { nextTick } from "vue";
 
 const toast = createToaster();
 const tripStore = useTripStore();
@@ -99,40 +102,44 @@ const checkIfTripExists = async (slug: "") => {
 };
 const fetchTripItineraries = async () => {
     try {
-        const response = await getTripItinerary(tripSlug);
-        const res = response.data.data.trip_itineraries;
-        itineraryInfos.value = response.data.data?.itinerary_infos??[];
-        isItineraryInfoEnabled.value = response.data.data?.is_itinerary_info_enabled??false;
-        if (res.length === 0) {
-            itinerariesList.value = [
-                {
-                    id: "",
-                    key: 0,
-                    index: 0,
-                    day: "",
-                    title: "",
-                    description: "",
-                    accommodation: "",
-                    info:itineraryInfos.value,
-                    altitude_chart: {
-                        indicator: "",
-                        locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}],
+        await withDataLoading(async () => {
+            const response = await getTripItinerary(tripSlug);
+            const res = response.data.data.trip_itineraries;
+            itineraryInfos.value = response.data.data?.itinerary_infos??[];
+            isItineraryInfoEnabled.value = response.data.data?.is_itinerary_info_enabled??false;
+            if (res.length === 0) {
+                itinerariesList.value = [
+                    {
+                        id: "",
+                        key: 0,
+                        index: 0,
+                        day: "",
+                        title: "",
+                        description: "",
+                        accommodation: "",
+                        info:itineraryInfos.value,
+                        altitude_chart: {
+                            indicator: "",
+                            locations: [{ name: "", altitude: "", altitude_unit: altitudeChartConfig.value?.altitude_unit??''}],
+                        },
+                        meals: [],
+                        selectedImages: [],
                     },
-                    meals: [],
-                    selectedImages: [],
-                },
-            ];
-        } else {
-            itinerariesList.value = res;
-        }
-        altitudeChartConfig.value = response.data.data?.altitude_chart_config??{};
+                ];
+            } else {
+                itinerariesList.value = res;
+            }
+            altitudeChartConfig.value = response.data.data?.altitude_chart_config??{};
+        }, tripStore);
     } catch (error) {}
 };
 
 const fetchMeals = async () => {
     try {
-        const response = await getMeals();
-        mealList.value = response.data.data.meals;
+        await withDataLoading(async () => {
+            const response = await getMeals();
+            mealList.value = response.data.data.meals;
+        }, tripStore);
     } catch (error) {
         toast.error("Unable to fetch meals");
     }
@@ -141,22 +148,25 @@ const fetchMeals = async () => {
 onMounted(async () => {
     await fetchMeals();
     await fetchTripItineraries();
-    const itineraryTitle = document.getElementById("itinerary_title");
-    itineraryTitle.focus();
-    onEvent("tripChangeEventHandler", (data) => {
+    await nextTick();
+ 
+    onEvent("tripChangeEventHandler", async (data) => {
         if (data.component == "TripItinerarySetting") {
-            saveItineraries({ ...data, is_toster: true, fetch_itineraries: true });
+            await safeTripSave(saveItineraries, tripStore, "TripItinerarySetting", { ...data, fetch_itineraries: true });
         }
     });
 });
 
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        saveItineraries({ is_toster: false });
+        await safeTripSave(saveItineraries, tripStore, "TripItinerarySetting", { is_toster: false });
     }
-    tripStore.$resetLoading()
 });
+const handleFormSubmit = async () => {
+    await safeTripSave(saveItineraries, tripStore, 'TripItinerarySetting', { is_toster: true });
+};
+
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
     const newKey = itinerariesListLength + 1;
@@ -258,7 +268,6 @@ const saveItineraries = async (payload: any): void => {
         validationTitleErrors.value.itinerary_title = validationErrors.value.itinerary_title ?? [];
         validationAltitudeDescErrors.value.altitude_chart_desc = validationErrors.value.altitude_chart_desc ?? [];
     } finally {
-        tripStore.$resetLoading()
         if (showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
@@ -324,6 +333,15 @@ const editorTools = getSelectedTools(["header", "list"]);
 </script>
 
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader 
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div class="">
         <select-file
             ref="itineraryImage"
@@ -331,7 +349,7 @@ const editorTools = getSelectedTools(["header", "list"]);
             select-multiple
             @file-selected="updateSelectedImages"
         />
-        <form @submit.prevent="saveItineraries">
+        <form @submit.prevent="handleFormSubmit">
             <div>
                 <!-- field  -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">

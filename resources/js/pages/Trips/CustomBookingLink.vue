@@ -3,10 +3,12 @@ import Input from "@/components/Input.vue";
 import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted, watch } from 'vue';
 import { getCustomBookingLink, updateCustomBookingLink } from '@/services/trip';
 import { useRoute } from 'vue-router';
 import { useEventBus } from '@/eventBus';
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
@@ -36,18 +38,21 @@ const bookingLinkTypeOptions = [
 // Fetch existing data
 const fetchBookingLink = async () => {
     try {
-        const response = await getCustomBookingLink(route.params.slug as string);
-        const data = response.data.data;
-        tripCustomBookingLink.value = data.enabled;
-        bookingLinkType.value = data.type;
-        bookingLink.value = data.link || '';
-        openInNewTab.value = data.open_in_new_tab ?? true;
-        htmlCode.value = data.html_code || '';
+        await withDataLoading(async () => {
+            const response = await getCustomBookingLink(route.params.slug as string);
+            if (response.data.data) {
+                tripCustomBookingLink.value = response.data.data.enabled;
+                if(tripCustomBookingLink.value){
+                    bookingLinkType.value = response.data.data.type;
+                    bookingLink.value = response.data.data.link || '';
+                    openInNewTab.value = response.data.data.open_in_new_tab ?? true;
+                    htmlCode.value = response.data.data.html_code || '';
+                }
+            }
+        }, tripStore);
     } catch (error) {
-        console.error('Error fetching booking link:', error);
-        toast.error("Unable to load booking link settings");
-    }
-    finally {
+            console.error("Error fetching booking link:", error);
+    } finally {
         loading.value = false;
     }
 };
@@ -79,39 +84,54 @@ const save = async (payload: any = {}): Promise<void> => {
             emitEvent('tripSavedEventHandler');
         }
     } catch (error: any) {
-        toast.error(error.response?.data?.message || "Unable to save booking link settings");
-    } finally {
-        tripStore.$resetLoading();
+        if(tripCustomBookingLink.value){
+            toast.error(error.response?.data?.message || "Unable to save booking link settings");
+        }
     }
 };
 
 onMounted(() => {
     fetchBookingLink();
-
-onEvent('tripChangeEventHandler', (data) => {
+    onEvent('tripChangeEventHandler', async (data) => {
         if (data.component === 'CustomBookingLink') {
-            save({ ...data, is_toster: false, is_emitable: true });
+            await safeTripSave(save, tripStore, "CustomBookingLink", { ...data, is_emitable: true });
         }
     });
 });
 
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        save({ is_toster: false, is_emitable: false });
+        await safeTripSave(save, tripStore, "CustomBookingLink", { is_toster: false, is_emitable: false });
     }
-    tripStore.$resetLoading();
 });
 
 // Watch for changes and emit events
-const handleInputChange = () => {
-    emitEvent('tripChangeEventHandler', {
-        component: 'CustomBookingLink',
-        is_updated: true
-    });
-};
+// const handleInputChange = () => {
+//     emitEvent('tripChangeEventHandler', {
+//         component: 'CustomBookingLink',
+//         is_updated: true
+//     });
+// };
+
+watch(
+    tripCustomBookingLink,
+    () => {
+        emitEvent("trip-detail-event-handler",{type:"custom-booking-link", tripCustomBookingLink: tripCustomBookingLink.value});
+    },
+    { deep: true },
+);
 </script>
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div class="relative">
         <h2 class="text-3xl text-base-90">Custom Booking Link</h2>
         <Subdued>
@@ -130,7 +150,7 @@ const handleInputChange = () => {
             <TableLoader />
         </div>
   
-        <form v-else @change="handleInputChange" class="mt-6 space-y-6" >
+        <form v-else  class="mt-6 space-y-6" >
             <div  class="flex flex-col sm:flex-row gap-4 relative">
                 <div class="sm:basis-[248px] inline-flex items-center gap-1.5">
                     <label

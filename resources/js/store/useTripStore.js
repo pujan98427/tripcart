@@ -1,6 +1,6 @@
 import { computed, ref, watch } from "vue";
 import moment from "moment";
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute, useRouter } from "vue-router";
 
 import axios from "axios";
 import { defineStore } from "pinia";
@@ -21,8 +21,9 @@ export const useTripStore = defineStore("useTripStore", () => {
         is_back: false,
         is_published: false,
         is_sticky: false,
-        draft_loading:false,
-        save_loading:false,
+        draft_loading: false,
+        save_loading: false,
+        data_loading: false, // New loading state for initial data fetching
     });
     const useAuth = useAuthStore();
 
@@ -83,6 +84,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         is_deposit_amount_enabled: true,
         custom_category: [],
         altitude_chart_desc: "",
+        published_on: "", // Add missing property
     });
 
     const getGeneralTripSlug = computed(() => {
@@ -168,7 +170,7 @@ export const useTripStore = defineStore("useTripStore", () => {
                     faqs: faqs.value,
                     title: faqTitle.value,
                     is_published: tripCheckerStack.value.is_published,
-                    published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
+                    published_on: generalTrip.value.published_on ? moment(generalTrip.value.published_on).format("YYYY-MM-DD") : "",
 
                 })
                 .then((response) => resolve(response))
@@ -198,7 +200,7 @@ export const useTripStore = defineStore("useTripStore", () => {
                 is_published: tripCheckerStack.value.is_published,
                 deposit_type: depositType.value,
                 deposit_value: depositValue.value,
-                published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
+                published_on: generalTrip.value.published_on ? moment(generalTrip.value.published_on).format("YYYY-MM-DD") : "",
                 is_deposit_amount_enabled: generalTrip.value.is_deposit_amount_enabled,
                 primary_price_category_slug: primaryPriceCategorySlug.value
             };
@@ -248,7 +250,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         return await axios.post(`/trip/${oldSlug.value}/save-trip-info`, {
             infos: infos.value,
             is_published: tripCheckerStack.value.is_published,
-            published_on: generalTrip.value.published_on?moment(generalTrip.value.published_on).format('YYYY-MM-DD'):'',
+            published_on: generalTrip.value.published_on ? moment(generalTrip.value.published_on).format("YYYY-MM-DD") : "",
         });
     }
 
@@ -294,6 +296,7 @@ export const useTripStore = defineStore("useTripStore", () => {
             is_deposit_amount_enabled: true,
             custom_category: [],
             altitude_chart_desc: "",
+            published_on: "",
         };
         itinerariesList.value = [
             {
@@ -357,6 +360,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     function $resetLoading(){
         tripCheckerStack.value.draft_loading = false;
         tripCheckerStack.value.save_loading = false;
+        tripCheckerStack.value.data_loading = false;
     }
 
     const priceCategories = ref([]);
@@ -368,7 +372,9 @@ export const useTripStore = defineStore("useTripStore", () => {
                 .then((response) => {
                     priceCategories.value = response.data.data;
                 })
-                .catch((error) => { });
+                .catch((error) => { 
+                    console.error("Error fetching categories:", error);
+                });
         }
     }
 
