@@ -6,6 +6,7 @@ use App\Models\AccessCredential;
 use App\Models\Agency;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Hash;
 
 class AccessCredentialSeeder extends Seeder
 {
@@ -33,13 +34,16 @@ class AccessCredentialSeeder extends Seeder
             }
 
             if (!AccessCredential::where('agency_id', $agency->id)->exists()) {
+                $plainApiKey = Str::random(config('private_api.max_api_key_length', 32));
+                $plainApiSecret = Str::random(config('private_api.max_api_secret_length', 32));
+
                 AccessCredential::create([
                     'agency_id'   => $agency->id,
                     'uuid'        => (string) Str::uuid(),
                     'name'        => $agencyName,
                     'access_type' => $allAccessTypes,
-                    'api_key'     => Str::random(config('private_api.max_api_key_length', 32)),
-                    'api_secret'  => Str::random(config('private_api.max_api_secret_length', 32)),
+                    'api_key'     => Hash::make($plainApiKey),
+                    'api_secret'  => Hash::make($plainApiSecret),
                     'is_active'   => true,
                 ]);
             }
