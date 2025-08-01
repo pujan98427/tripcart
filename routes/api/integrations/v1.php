@@ -35,7 +35,7 @@ Route::middleware(['auth.api', 'throttle:private-api-key'])->group(function () {
     });
 
     Route::group(['prefix' => 'tours'], function () {
-        Route::get('/', [TourController::class, 'index']);
-        Route::get('/{id}', [TourController::class, 'show']);
+        Route::get('/', [TourController::class, 'list']);
+        Route::get('/{slug}', [TourController::class, 'show']);
     });
 });

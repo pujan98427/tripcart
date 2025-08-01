@@ -2,10 +2,93 @@
 
 namespace App\Http\Controllers\API\Integrations\V1;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\Trip;
+use App\Http\Resources\API\Integrations\V1\TourResource;
 
-class TourController extends Controller
+class TourController extends BaseApiController
 {
-    //
+    /**
+     * Build the base query for fetching tours with all necessary relationships.
+     *
+     * @param  array  $withExtra
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    protected function tourQuery(array $withExtra = [])
+    {
+        $with = [
+            'seoSetting',
+            'seoSocialSetting.galleries',
+            'faqs.faqable',
+            'faqs.faq',
+            'galleries',
+            'map.galleries',
+            'itineraries.infos.itineraryInfo' => function ($query) {
+                $query->where('status', true);
+            },
+            'itineraries.galleries',
+            'include_excludes',
+            'prices' => function ($query) {
+                $query->with([
+                    'groupDiscounts',
+                    'tripPackage:id,slug',
+                    'TripPriceCategory:id,label,slug'
+                ]);
+            },
+            'cutOfDetail',
+            'destinations.parentDestination',
+            'activities',
+            'difficultyLevel',
+            'defaultImage.image',
+            'defaultPrice',
+            'customBookingLink',
+            'ratingReviews',
+            'packages.tripPrices' => function ($query) {
+                $query->join('trip_price_categories', 'trip_prices.trip_price_category_id', '=', 'trip_price_categories.id')
+                    ->select('trip_prices.*')
+                    ->orderBy('trip_price_categories.created_at')
+                    ->with('TripPriceCategory');
+            },
+            'packages.galleries',
+            'predefinedIncludes' => function ($query) {
+                $query->orderBy('order');
+            },
+            'predefinedExcludes' => function ($query) {
+                $query->orderBy('order');
+            },
+            'customCategory.customTourCategory:id,title,icon',
+        ];
+
+        if (!empty($withExtra)) {
+            $with = array_merge($with, $withExtra);
+        }
+
+        return Trip::with($with)
+            ->where('agency_id', $this->agencyId());
+    }
+
+    /**
+     * List all tours for the agency.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function list()
+    {
+        if(request()->has('slug')){
+            return $this->show(request()->slug);
+        }
+        $tours = $this->tourQuery()->get();
+        return $this->successResponse(TourResource::collection($tours));
+    }
+
+    /**
+     * Show a single tour by slug.
+     *
+     * @param  string  $slug
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function show($slug)
+    {
+        $tour = $this->tourQuery()->where('slug', $slug)->first();
+        return $this->successResponse(new TourResource($tour));
+    }
 }
