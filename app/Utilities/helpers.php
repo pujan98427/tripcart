@@ -117,15 +117,15 @@ if (!function_exists('throttleKey')) {
 if (!function_exists('encode')) {
     function encode($data = '')
     {
-        $key = config('travel-sass.encryption.key'); // Replace with your actual secret key
-        $iv = config('travel-sass.encryption.iv'); // Replace with a fixed IV (16 bytes for AES-256-CBC)
+        $key = config('travel-sass.encryption.key');
+        $iv = config('travel-sass.encryption.iv');
         $data = strval($data);
         $encrypted = openssl_encrypt($data, 'aes-256-cbc', $key, 0, $iv);
         $encoded_data = base64_encode($encrypted);
         $encoded_data = rtrim($encoded_data, '=');
         $encoded_data = str_replace('/', '_', $encoded_data);
         $encoded_data = str_replace('+', '-', $encoded_data);
-        return $encoded_data;  // Return the encoded data
+        return $encoded_data;
     }
 }
 
@@ -140,12 +140,12 @@ if (!function_exists('decode')) {
         }
         $decoded_data = base64_decode($data);
         if ($decoded_data === false) {
-            return '';  // Return empty string if decoding fails
+            return '';
         }
-        $key = config('travel-sass.encryption.key'); // Replace with your actual secret key
-        $iv = config('travel-sass.encryption.iv'); // Replace with a fixed IV (16 bytes for AES-256-CBC)
+        $key = config('travel-sass.encryption.key');
+        $iv = config('travel-sass.encryption.iv');
         $decrypted = openssl_decrypt($decoded_data, 'aes-256-cbc', $key, 0, $iv);
-        return $decrypted;  // Return the decrypted data
+        return $decrypted;
     }
 }
 
