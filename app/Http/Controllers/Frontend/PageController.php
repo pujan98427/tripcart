@@ -214,20 +214,9 @@ class PageController extends Controller
                     ]
                 );
             }
-        } else {
-            $postCacheService = new PostCacheService();
-            $post             = $this->redisService->get("posts-$slug");
-            if (!$post) {
-                $post = Post::query()
-                    ->where('agency_id', $agency->id)
-                    ->whereSlug($slug)
-                    ->first();
-                if ($post) {
-                    $postCacheService->cacheSinglePost($post);
-                    $post = $this->redisService->get("posts-$slug");
-                }
-            }
         }
+
+        $post = $this->resolvePostBySlug($slug, $agency);
 
         if ($post && get_class($post) === Post::class) {
             if ((bool) $post['published'] == !$isPreview) {
