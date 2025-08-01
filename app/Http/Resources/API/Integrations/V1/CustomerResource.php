@@ -53,6 +53,8 @@ class CustomerResource extends JsonResource
 
         return $bookingTraveller->bookings->map(function ($booking) {
             return [
+                'trip_type'       => optional($booking->trip)->type,
+                'trip_name'       => optional($booking->trip)->name,
                 'traveler_count'  => $booking->traveler_size,
                 'subtotal_amount' => $booking->subtotal,
                 'discount_amount' => $booking->discount,
@@ -62,9 +64,7 @@ class CustomerResource extends JsonResource
                 'paid_amount'     => $booking->paid_amount,
                 'start_date'      => $this->formatDate($booking->starts_at),
                 'end_date'        => $this->formatDate($booking->ends_at),
-                'customer_note'   => $booking->customer_note,
-                'trip_type'       => optional($booking->trip)->type,
-                'trip_name'       => optional($booking->trip)->name,
+                'customer_note'   => $booking->customer_note
             ];
         })->values()->all();
     }

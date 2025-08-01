@@ -8,13 +8,13 @@ use App\Models\Client\ClientUser;
 class CustomerController extends BaseApiController
 {
     /**
-     * Display a listing of the customers.
+     * Get the base query for customers with all necessary relationships.
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function list()
+    protected function customerQuery()
     {
-        $customers = ClientUser::with([
+        return ClientUser::with([
             'clientUserAddress',
             'bookingTraveller.bookings' => function ($query) {
                 $query->where('agency_id', $this->agencyId())
@@ -36,9 +36,17 @@ class CustomerController extends BaseApiController
                       ])
                       ->with(['trip:id,type,name']);
             }
-        ])
-        ->where('agency_id', $this->agencyId())
-        ->get();
+        ])->where('agency_id', $this->agencyId());
+    }
+
+    /**
+     * Display a listing of the customers.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function list()
+    {
+        $customers = $this->customerQuery()->get();
 
         return $this->successResponse(CustomerResource::collection($customers));
     }
@@ -51,32 +59,7 @@ class CustomerController extends BaseApiController
      */
     public function show($id)
     {
-        // Optionally, you can fetch and return the actual customer details here.
-        $customer = ClientUser::with([
-            'clientUserAddress',
-            'bookingTraveller.bookings' => function ($query) {
-                $query->where('agency_id', $this->agencyId())
-                      ->select([
-                          'id',
-                          'booking_id',
-                          'agency_id',
-                          'traveler_size',
-                          'subtotal',
-                          'discount',
-                          'coupon_discount',
-                          'amount',
-                          'booking_fee',
-                          'paid_amount',
-                          'starts_at',
-                          'ends_at',
-                          'customer_note',
-                          'trip_id'
-                      ])
-                      ->with(['trip:id,type,name']);
-            }
-        ])
-        ->where('agency_id', $this->agencyId())
-        ->find($id);
+        $customer = $this->customerQuery()->find($id);
 
         if (!$customer) {
             return $this->errorResponse('Customer not found.', 404);
