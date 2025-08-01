@@ -40,7 +40,7 @@ class GatewayMethodConsetResource extends JsonResource
             'privacy_consent' => optional($this->consent)->privacy_consent,
             'terms_condition_page' => $termsConditionPage,
             'privacy_policy_page' => $privacyPolicyPage,
-            'is_default' => optional($this->consent)->is_default,
+            'is_default' => optional($this->consent)->is_default ?? 0,
         ];
     }
 }
