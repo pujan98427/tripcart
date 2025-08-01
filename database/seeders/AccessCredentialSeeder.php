@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\AccessCredential;
 use App\Models\Agency;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -15,16 +14,35 @@ class AccessCredentialSeeder extends Seeder
      */
     public function run(): void
     {
-        $agencies = Agency::all();
-        foreach ($agencies as $agency) {
-            AccessCredential::create([
-                'agency_id' => $agency->id,
-                'name' => $agency->name,
-                'access_type' => [],
-                'api_key' => Str::random(32),
-                'api_secret' => Str::random(32),
-                'is_active' => true,
-            ]);
+        $accessTypesConfig = config('private_api.access_type_lists', []);
+        if (!$accessTypesConfig) {
+            return;
         }
+
+        $allAccessTypes = collect($accessTypesConfig)
+            ->flatMap(fn($actions, $resource) =>
+                collect($actions)->keys()->map(fn($action) => "{$resource}.{$action}")
+            )
+            ->values()
+            ->toArray();
+
+        Agency::query()->each(function ($agency) use ($allAccessTypes) {
+            $agencyName = $agency->name ?? null;
+            if (empty($agencyName)) {
+                $agencyName = 'Agency ' . $agency->id;
+            }
+
+            if (!AccessCredential::where('agency_id', $agency->id)->exists()) {
+                AccessCredential::create([
+                    'agency_id'   => $agency->id,
+                    'uuid'        => (string) Str::uuid(),
+                    'name'        => $agencyName,
+                    'access_type' => $allAccessTypes,
+                    'api_key'     => Str::random(config('private_api.max_api_key_length', 32)),
+                    'api_secret'  => Str::random(config('private_api.max_api_secret_length', 32)),
+                    'is_active'   => true,
+                ]);
+            }
+        });
     }
 }

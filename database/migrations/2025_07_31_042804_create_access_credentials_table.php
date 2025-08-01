@@ -14,6 +14,7 @@ return new class extends Migration
         // Create the access_credentials table to store API credentials for each agency
         Schema::create('access_credentials', function (Blueprint $table) {
             $table->id();
+            $table->string('uuid')->unique(); // Unique identifier for the credential set
             $table->foreignId('agency_id')->constrained('agencies')->onDelete('cascade'); // Reference to agencies table
             $table->string('name'); // Name of the credential set
             $table->text('access_type')->nullable(); // Type of access (optional)
