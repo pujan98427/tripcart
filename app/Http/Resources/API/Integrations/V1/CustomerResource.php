@@ -55,7 +55,6 @@ class CustomerResource extends JsonResource
             return [
                 'trip_type'       => optional($booking->trip)->type,
                 'trip_name'       => optional($booking->trip)->name,
-                'traveler_count'  => $booking->traveler_size,
                 'subtotal_amount' => $booking->subtotal,
                 'discount_amount' => $booking->discount,
                 'coupon_discount' => $booking->coupon_discount,

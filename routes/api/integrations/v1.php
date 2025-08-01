@@ -20,7 +20,7 @@ Route::middleware(['auth.api', 'throttle:private-api-key'])->group(function () {
     });
 
     Route::group(['prefix' => 'bookings'], function () {
-        Route::get('/', [BookingController::class, 'index']);
+        Route::get('/', [BookingController::class, 'list']);
         Route::get('/{id}', [BookingController::class, 'show']);
     });
 
