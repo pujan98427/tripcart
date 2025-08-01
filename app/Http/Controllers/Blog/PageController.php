@@ -78,11 +78,7 @@ class PageController extends Controller
 
         $parentSlug = null;
         if ($page->parent_id) {
-            $parentSlug = $page->parent->slug ?? null;
-            $parentSlugs = PageService::getSlugFromParents($page);
-            $parentSlug = collect($parentSlugs)->map(function($parent){
-                return is_object($parent) ? $parent->slug : (is_array($parent) ? $parent['slug'] : null);
-            })->filter()->implode('/');
+            $parentSlug = $this->getParentSlug($page);
         }
         
 
@@ -125,7 +121,9 @@ class PageController extends Controller
 
         $blogPage->update($validatedData);
 
-        $blogPage->parentSlug = $blogPage->parent?->slug;
+        if($blogPage->parent_id){
+            $blogPage->parentSlug = $this->getParentSlug($blogPage);
+        }
 
         if ($request->filled('gallery_id') &&( $request->gallery_id !== $blogPage->galleries->first()?->id)) {
             GalleryService::removeAllGalleryAssociations($blogPage->id, BlogPage::class);
@@ -285,5 +283,20 @@ class PageController extends Controller
             $parentChanged = (is_null($blogPage->parent_id) && !is_null($request->parent_id)) || ((!is_null($blogPage->parent_id) && $blogPage->parent_id != $request->parent_id));
             BulkImportRedirectionService::addRedirectionForParentOrSlugChange($blogPage->slug, $validatedData['slug'], $parentSlug, $parentChanged, $oldParentSlug);
         }
+    }
+
+    /**
+     * Get the parent slug for a page
+     * @param BlogPage $page
+     * @return string
+     */
+    public function getParentSlug($page): string
+    {
+        $parentSlug = $page->parent->slug ?? null;
+        $parentSlugs = PageService::getSlugFromParents($page);
+        $parentSlug = collect($parentSlugs)->map(function ($parent) {
+            return is_object($parent) ? $parent->slug : (is_array($parent) ? $parent['slug'] : null);
+        })->filter()->implode('/');
+        return $parentSlug;
     }
 }
