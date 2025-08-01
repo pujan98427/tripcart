@@ -18,7 +18,6 @@ const emit = defineEmits<{
 }>();
 
 const togglePlanDetails = ref(false);
-const pricingType = ref("fixed");
 </script>
 
 <template>
@@ -37,19 +36,18 @@ const pricingType = ref("fixed");
                     class="flex items-center bg-white w-full gap-1.5 px-1 rounded border border-base-30"
                 >
                     <span
-                        v-if="pricingType === 'fixed'"
+                        v-if="props.travelInsurancePlan.pricingType === 'fixed'"
                         class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                     >
                         {{ props.currency }}
                     </span>
                     <Input
-                        id="custom_payment_price"
                         class="w-full border-transparent h-[42px] remove-spin-button"
                         type="number"
                         v-model="props.travelInsurancePlan.price"
                     />
                     <span
-                        v-if="pricingType === 'percentage'"
+                        v-if="props.travelInsurancePlan.pricingType === 'percentage'"
                         class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                     >
                         %
@@ -212,7 +210,6 @@ const pricingType = ref("fixed");
                                     {{ props.currency }}
                                 </span>
                                 <Input
-                                    id="custom_payment_price"
                                     class="w-full border-transparent h-[42px] remove-spin-button"
                                     type="number"
                                     v-model="props.travelInsurancePlan.price"
@@ -222,7 +219,6 @@ const pricingType = ref("fixed");
                                 class="flex items-center bg-white w-full gap-1.5 px-1 rounded border border-base-30 max-w-[184px]"
                             >
                                 <Input
-                                    id="custom_payment_price"
                                     class="w-full border-transparent h-[42px] remove-spin-button"
                                     type="number"
                                     v-model="props.travelInsurancePlan.price"

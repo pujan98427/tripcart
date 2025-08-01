@@ -63,7 +63,7 @@ const packageStore = usePackageStore();
 const useAuth = useAuthStore();
 
 function handleDeletePlan(id: number) {
-    travelInsurancePlans.value = travelInsurancePlans.value.filter(plan => plan.id !== id);
+    console.log(id);
 }
 
 function handleDuplicatePlan(id: number) {
