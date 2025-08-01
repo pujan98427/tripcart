@@ -41,7 +41,7 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perHour(20)->by($request->user()?->id ?: $request->ip());
         });
 
-        RateLimiter::for('api-key', function (Request $request) {
+        RateLimiter::for('private-api-key', function (Request $request) {
             $apiKey = $request->header('X-API-Key');
             if (!$apiKey) {
                 return Limit::none();
