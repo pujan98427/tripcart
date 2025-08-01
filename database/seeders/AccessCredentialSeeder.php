@@ -31,8 +31,8 @@ class AccessCredentialSeeder extends Seeder
                 $plainApiKey = Str::random(config('private_api.max_api_key_length', 32));
                 $plainApiSecret = Str::random(config('private_api.max_api_secret_length', 32));
 
-                $apiKeyToStore = base64_encode($plainApiKey);
-                $apiSecretToStore = base64_encode($plainApiSecret);
+                $apiKeyToStore = $plainApiKey;
+                $apiSecretToStore = $plainApiSecret;
 
                 $accessCredential = AccessCredential::create([
                     'agency_id'   => $agency->id,
