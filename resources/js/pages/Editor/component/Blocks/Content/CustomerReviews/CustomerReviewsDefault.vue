@@ -140,8 +140,8 @@ const filters = ref({
     search_type: null,
     search_review: null,
     show_disable_review: false,
-    sort_by: null,
-    sort_order: null,
+    sort_by: 'review_time',
+    sort_order: 'desc',
     page: 1,
     perPage: props.layout_settings[3].value,
 });

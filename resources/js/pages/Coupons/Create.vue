@@ -48,6 +48,7 @@ const createCoupon = async () => {
                 name: "edit-coupon",
                 params: { id: response.data.data.id },
             });
+            validationErrors.value = {};
         } else {
             toast.error(response?.data?.message);
         }
@@ -206,18 +207,19 @@ onBeforeMount(async () => {
                                     />
                                 </div>
                             </div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[200px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
-                                        for="coupon_amount"
+                            <div>
+                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                    <div
+                                        class="basis-[200px] inline-flex items-center gap-1.5"
                                     >
-                                        Amount
-                                        <span
-                                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                        <label
+                                            class="flex items-center gap-[4px] text-sm font-semibold text-base-100"
+                                            for="coupon_amount"
                                         >
+                                            Amount
+                                            <span
+                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
                                             <HelpToolSvg />
                                             <ToolTip
                                                 class="!z-[99999]"
@@ -229,23 +231,24 @@ onBeforeMount(async () => {
                                                 “10%” or “$10”)
                                             </ToolTip>
                                         </span>
-                                    </label>
-                                </div>
-                                <div class="relative flex items-center gap-1.5">
-                                    <div class="max-w-[200px] relative">
-                                        <Input
-                                            id="coupon_amount"
-                                            class="w-full pr-20"
-                                            placeholder="Amount"
-                                            type="number"
-                                            v-model="coupon.value"
-                                        />
+                                        </label>
                                     </div>
-                                    <div
-                                        class="absolute right-1 top-1/2 transform -translate-y-1/2 z-10"
-                                    >
-                                        <SelectField
-                                            :lists="[
+                                    <div class="">
+                                        <div class="relative max-w-[200px] relative flex items-center gap-1.5">
+                                            <div class="">
+                                                <Input
+                                                    id="coupon_amount"
+                                                    class="w-full pr-20"
+                                                    placeholder="Amount"
+                                                    type="number"
+                                                    v-model="coupon.value"
+                                                />
+                                            </div>
+                                            <div
+                                                class="absolute right-1 top-1/2 transform -translate-y-1/2 z-10"
+                                            >
+                                                <SelectField
+                                                    :lists="[
                                                 {
                                                     value: 'percentage',
                                                     label: '%',
@@ -255,19 +258,23 @@ onBeforeMount(async () => {
                                                     label: currency,
                                                 },
                                             ]"
-                                            valueKey="value"
-                                            nameKey="label"
-                                            v-model="coupon.value_type"
-                                            class="w-fit min-w-[64px]"
-                                            buttonClass="rounded-sm bg-[#eff1f5] text-base font-medium text-base-100 py-[6px] pl-3 pr-7 h-fit"
-                                            listClass="!w-fit"
+                                                    valueKey="value"
+                                                    nameKey="label"
+                                                    v-model="coupon.value_type"
+                                                    class="w-fit min-w-[64px]"
+                                                    buttonClass="rounded-sm bg-[#eff1f5] text-base font-medium text-base-100 py-[6px] pl-3 pr-7 h-fit"
+                                                    listClass="!w-fit"
+                                                />
+                                            </div>
+                                        </div>
+                                        <ValidationError
+                                            :errors="validationErrors.value"
                                         />
                                     </div>
+
                                 </div>
-                                <ValidationError
-                                    :errors="validationErrors.value"
-                                />
                             </div>
+
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
@@ -353,6 +360,7 @@ onBeforeMount(async () => {
                                     </v-select>
                                 </div>
                             </div>
+
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[200px] inline-flex items-center gap-1.5"
@@ -376,19 +384,24 @@ onBeforeMount(async () => {
                                         </span>
                                     </label>
                                 </div>
-                                <div class="flex items-center gap-1.5 flex-1">
-                                    <vue-date-picker
-                                        v-model="coupon.start_date"
-                                        :min-date="new Date()"
-                                        placeholder="Select Date"
-                                        :enable-time-picker="false"
-                                        class="w-full max-w-[320px] text-sm"
-                                        format="MMM d, yyyy"
-                                    />
+                                <div>
+                                    <div class="flex items-center gap-1.5 flex-1">
+                                        <vue-date-picker
+                                            v-model="coupon.start_date"
+                                            :min-date="new Date()"
+                                            placeholder="Select Date"
+                                            :enable-time-picker="false"
+                                            class="w-full max-w-[320px] text-sm"
+                                            format="MMM d, yyyy"
+                                        />
+
+                                    </div>
                                     <ValidationError
                                         :errors="validationErrors.start_date"
                                     />
                                 </div>
+
+
                             </div>
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
