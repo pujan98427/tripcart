@@ -7,34 +7,46 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import { ref } from "vue";
-import { TripTravelInsurance, TravelInsurancePlan, TravelInsuranceType } from "@/services/travelInsurance/type";
+import { ref, computed } from "vue";
+import {
+    TripTravelInsurance,
+    TravelInsurancePlan,
+    TravelInsuranceType,
+} from "@/services/travelInsurance/type";
+import InsurancePlan from "./component/InsurancePlan.vue";
 
 const tripTravelInsurance = ref<TripTravelInsurance>({
     id: 0,
     insuranceMandatory: false,
     insuranceType: "predefined",
-    selectedInsurance: [],
+    selectedInsurance: [1],
 });
 
-const travelInsurancePlans = ref<TravelInsurancePlan[]>([{
-    id: 1,
-    agencyId: 1,
-    title: "Basic SafeTrip Plan",
-    price: 100,
-    shortDescription: "",
-    pricingType: "",
-    fixedPrice: 0,
-    percentage: 0,
-    coverageDetails: {},
-    label: "",
-}]);
+console.log(tripTravelInsurance.value.selectedInsurance, 'asdfas');
+
+const travelInsurancePlans = ref<TravelInsurancePlan[]>([
+    {
+        id: 1,
+        agencyId: 1,
+        title: "Basic SafeTrip Plan",
+        price: 100,
+        shortDescription: "",
+        pricingType: "",
+        fixedPrice: 0,
+        percentage: 0,
+        coverageDetails: {},
+        label: "",
+    },
+]);
+
+const selectedInsurance = computed(() => {
+    return travelInsurancePlans.value.filter((plan) => tripTravelInsurance.value.selectedInsurance.includes(plan.id));
+});
 
 const travelInsuranceTypeOptions: TravelInsuranceType[] = [
     { id: "predefined", value: "predefined", label: "Predefined" },
-    { id: "affiliate_link", value: "affiliate_link", label: "Affiliate Link" }
+    { id: "affiliate_link", value: "affiliate_link", label: "Affiliate Link" },
 ];
-
 </script>
 
 <template>
@@ -73,7 +85,10 @@ const travelInsuranceTypeOptions: TravelInsuranceType[] = [
                     </label>
                 </div>
                 <div class="flex-1">
-                    <SwitchToggle v-model="tripTravelInsurance.insuranceMandatory" id="travel-insurance-mandatory" />
+                    <SwitchToggle
+                        v-model="tripTravelInsurance.insuranceMandatory"
+                        id="travel-insurance-mandatory"
+                    />
                 </div>
             </div>
             <div class="flex flex-col md:items-center md:flex-row gap-8">
@@ -135,9 +150,44 @@ const travelInsuranceTypeOptions: TravelInsuranceType[] = [
                         multiple
                         placeholder="Select Travel Insurance"
                         selectOnTab
-                        :reduce="option => option.id"
+                        :reduce="(option) => option.id"
                         label="title"
                     />
+                </div>
+            </div>
+            <div class="small-v-scroll overflow-scroll">
+                <div class="min-w-[1024px] border border-base-30 rounded-lg">
+                    <div class="rounded-lg bg-base-20 py-3">
+                        <div class="flex justify-between items-center">
+                            <div class="flex-1 min-w-0 px-6 ml-12">
+                                <span class="text-base-70 text-sm font-medium">
+                                    Name
+                                </span>
+                            </div>
+                            <div class="flex-1 min-w-0 px-6">
+                                <span class="text-base-70 text-sm font-medium">
+                                    Description
+                                </span>
+                            </div>
+                            <div class="flex-shrink-0 max-w-[224px] w-full px-5">
+                                <span class="text-base-70 text-sm font-medium">
+                                    Price
+                                </span>
+                            </div>
+                            <div
+                                class="flex-shrink-0 max-w-[93px] w-full text-center px-5"
+                            >
+                                <span class="text-base-70 text-sm font-medium">
+                                    Action
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 space-y-6">
+                        <template v-for="insurance in selectedInsurance" :key="insurance.id">
+                            <InsurancePlan :insurance="insurance" />
+                        </template>
+                    </div>
                 </div>
             </div>
         </div>

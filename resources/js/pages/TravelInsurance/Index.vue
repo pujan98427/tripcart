@@ -404,58 +404,60 @@ onMounted(async () => {
                                 </div>
                             </div>
                         </div>
-                        <div class="rounded-2xl border border-base-20 p-1.5">
-                            <div class="rounded-xl bg-base-20 px-6 py-4">
-                                <h2 class="text-xl text-base-90">
-                                    Add Your Travel Insurance Plan
-                                </h2>
-                            </div>
-                            <div class="px-2.5 pt-4 pb-2.5">
-                                <div class="rounded-lg bg-base-20 py-3">
-                                    <div class="flex justify-between items-center">
-                                        <div class="flex-1 min-w-0 flex items-center gap-1.5 px-6">
-                                            <span class="text-base-70 text-sm font-medium">
-                                                Title
-                                            </span>
-                                            <span
-                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="!z-[99999]"
-                                                    :centerMode="true"
-                                                    :bottomMode="true"
+                        <div class="small-v-scroll overflow-scroll">
+                            <div class="min-w-[1024px] rounded-2xl border border-base-20 p-1.5">
+                                <div class="rounded-xl bg-base-20 px-6 py-4">
+                                    <h2 class="text-xl text-base-90">
+                                        Add Your Travel Insurance Plan
+                                    </h2>
+                                </div>
+                                <div class="px-2.5 pt-4 pb-2.5">
+                                    <div class="rounded-lg bg-base-20 py-3">
+                                        <div class="flex justify-between items-center">
+                                            <div class="flex-1 min-w-0 flex items-center gap-1.5 px-6">
+                                                <span class="text-base-70 text-sm font-medium">
+                                                    Title
+                                                </span>
+                                                <span
+                                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                                 >
-                                                    Set the title for the section.
-                                                </ToolTip>
-                                            </span>
-                                        </div>
-                                        <div class="flex-shrink-0 max-w-[224px] w-full px-5">
-                                            <span class="text-base-70 text-sm font-medium">Price</span>
-                                        </div>
-                                        <div class="flex-shrink-0 max-w-[132px] w-full text-center px-5">
-                                            <span class="text-base-70 text-sm font-medium">Action</span>
+                                                    <HelpToolSvg />
+                                                    <ToolTip
+                                                        class="!z-[99999]"
+                                                        :centerMode="true"
+                                                        :bottomMode="true"
+                                                    >
+                                                        Set the title for the section.
+                                                    </ToolTip>
+                                                </span>
+                                            </div>
+                                            <div class="flex-shrink-0 max-w-[224px] w-full px-5">
+                                                <span class="text-base-70 text-sm font-medium">Price</span>
+                                            </div>
+                                            <div class="flex-shrink-0 max-w-[132px] w-full text-center px-5">
+                                                <span class="text-base-70 text-sm font-medium">Action</span>
+                                            </div>
                                         </div>
                                     </div>
+                                    <div class="space-y-6 mt-3">
+                                        <template v-for="plan in travelInsurancePlans" :key="plan.id">
+                                            <InsurancePlan
+                                                :currency="useAuth.user.currency"
+                                                :travelInsurancePlan="plan"
+                                                :pricingOptions="pricingOptions"
+                                                :editorTools="selectedEditorTools"
+                                                @delete="handleDeletePlan(plan.id)"
+                                                @duplicate="handleDuplicatePlan(plan.id)"
+                                            />
+                                        </template>
+                                    </div>
+                                    <Button :outline="true" classes="gap-2 inline-flex mt-6">
+                                        <span class="inline-flex">
+                                            <AddSvg />
+                                        </span>
+                                        Add New Insurance Plan
+                                    </Button>
                                 </div>
-                                <div class="space-y-6 mt-3">
-                                    <template v-for="plan in travelInsurancePlans" :key="plan.id">
-                                        <InsurancePlan
-                                            :currency="useAuth.user.currency"
-                                            :travelInsurancePlan="plan"
-                                            :pricingOptions="pricingOptions"
-                                            :editorTools="selectedEditorTools"
-                                            @delete="handleDeletePlan(plan.id)"
-                                            @duplicate="handleDuplicatePlan(plan.id)"
-                                        />
-                                    </template>
-                                </div>
-                                <Button :outline="true" classes="gap-2 inline-flex mt-6">
-                                    <span class="inline-flex">
-                                        <AddSvg />
-                                    </span>
-                                    Add New Insurance Plan
-                                </Button>
                             </div>
                         </div>
                     </div>
