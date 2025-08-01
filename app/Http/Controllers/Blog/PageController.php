@@ -76,11 +76,7 @@ class PageController extends Controller
             ->where('agency_id', userAgency('id'))
             ->first();
 
-        $parentSlug = null;
-        if ($page->parent_id) {
-            $parentSlug = $this->getParentSlug($page);
-        }
-        
+        $parentSlug = $this->getParentSlug($page);
 
         $page->description = $customFormService->decodeDescription(data_get($page, 'description'));
         return ApiResponse::success([
@@ -121,9 +117,7 @@ class PageController extends Controller
 
         $blogPage->update($validatedData);
 
-        if($blogPage->parent_id){
-            $blogPage->parentSlug = $this->getParentSlug($blogPage);
-        }
+        $blogPage->parentSlug = $this->getParentSlug($blogPage);
 
         if ($request->filled('gallery_id') &&( $request->gallery_id !== $blogPage->galleries->first()?->id)) {
             GalleryService::removeAllGalleryAssociations($blogPage->id, BlogPage::class);
@@ -290,8 +284,11 @@ class PageController extends Controller
      * @param BlogPage $page
      * @return string
      */
-    public function getParentSlug($page): string
+    public function getParentSlug($page): string|null
     {
+        if(!$page->parent_id){
+            return null;
+        }
         $parentSlug = $page->parent->slug ?? null;
         $parentSlugs = PageService::getSlugFromParents($page);
         $parentSlug = collect($parentSlugs)->map(function ($parent) {
