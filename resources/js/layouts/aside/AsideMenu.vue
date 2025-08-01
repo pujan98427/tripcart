@@ -457,6 +457,14 @@ const allMenuItems = [
                 onboarding: false,
             },
             {
+                label: "API Keys",
+                icon: false,
+                to: { name: "api-keys" },
+                title: "API Keys",
+                description: "",
+                onboarding: false,
+            },
+            {
                 label: "Import",
                 icon: false,
                 to: { name: "import" },

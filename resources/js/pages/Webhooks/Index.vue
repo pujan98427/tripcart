@@ -10,14 +10,103 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { useRouter } from "vue-router";
+import { ref, onMounted } from "vue";
+import { createToaster } from "@/toast";
+import EmptyCase from "@/components/EmptyCase.vue";
+import TableLoader from "@/components/TableLoader.vue";
 
 const router = useRouter();
+const toast = createToaster();
+
+// State management
+const loading = ref(false);
+const webhooks = ref([]);
+
+// Fetch webhooks
+const fetchWebhooks = async () => {
+    try {
+        loading.value = true;
+        // Replace with actual API call
+        const response = await fetch("/api/webhooks");
+        const data = await response.json();
+        webhooks.value = data.data || [];
+    } catch (error) {
+        console.error("Error fetching webhooks:", error);
+        toast.error("Error fetching webhooks");
+    } finally {
+        loading.value = false;
+    }
+};
+
+// Delete webhook
+const deleteWebhook = async (id) => {
+    if (!confirm("Are you sure you want to delete this webhook?")) {
+        return;
+    }
+    
+    try {
+        loading.value = true;
+        // Replace with actual API call
+        const response = await fetch(`/api/webhooks/${id}`, {
+            method: "DELETE"
+        });
+        
+        if (response.ok) {
+            toast.success("Webhook deleted successfully");
+            await fetchWebhooks();
+        } else {
+            throw new Error("Failed to delete webhook");
+        }
+    } catch (error) {
+        console.error("Error deleting webhook:", error);
+        toast.error("Error deleting webhook");
+    } finally {
+        loading.value = false;
+    }
+};
+
+// Toggle webhook status
+const toggleWebhookStatus = async (webhook) => {
+    try {
+        // Replace with actual API call
+        const response = await fetch(`/api/webhooks/${webhook.id}/toggle-status`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ is_active: !webhook.is_active })
+        });
+        
+        if (response.ok) {
+            webhook.is_active = !webhook.is_active;
+            toast.success(webhook.is_active ? "Webhook activated" : "Webhook deactivated");
+        } else {
+            throw new Error("Failed to update webhook status");
+        }
+    } catch (error) {
+        console.error("Error updating webhook status:", error);
+        toast.error("Error updating webhook status");
+    }
+};
+
+// Edit webhook
+const editWebhook = (webhook) => {
+    router.push({
+        name: "edit-webhook",
+        params: { id: webhook.id }
+    });
+};
 
 function addNewWebhook() {
     router.push({
         name: "create-webhook",
     });
 }
+
+// Initialize
+onMounted(() => {
+    fetchWebhooks();
+});
 </script>
 <template>
     <Layout>
@@ -69,12 +158,15 @@ function addNewWebhook() {
                 <div
                     class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden mt-4"
                 >
-                    <!-- <EmptyCase
-                     
-                        :title="emptyMessage.title"
+                    <TableLoader v-if="loading" />
+                    
+                    <EmptyCase v-else-if="webhooks.length === 0"
+                        :title="'No webhooks found'"
                     >
-                    </EmptyCase> -->
-                    <table class="w-full rounded-lg" >
+                      
+                    </EmptyCase>
+                    
+                    <table v-else class="w-full rounded-lg">
                         <thead class="w-full">
                             <tr class="rounded-t-2xl bg-base-10">
                                 <th
@@ -85,8 +177,6 @@ function addNewWebhook() {
                                 <th
                                     class="px-6  py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                 >
-                                   
-
                                     <span class=" ">Title </span>
                                 </th>
                                 <th
@@ -108,53 +198,44 @@ function addNewWebhook() {
                         </thead>
                         <tbody class="w-full">
                             <template
-                                v-for="i in 10"
+                                v-for="webhook in webhooks"
+                                :key="webhook.id"
                             >
                                 <tr
                                     class="odd:bg-base-150 rounded-2xl border-b even:bg-base-10 border-base-20 last:border-b-0"
                                 >
                                 <td class="px-6 py-4 text-sm text-base-70">
                                         <span class="whitespace-nowrap">
-                                            {{ i }}
+                                            {{ webhook.id }}
                                         </span>
                                     </td>
                                     <td
                                         class="px-6 py-4 tablet-md:min-w-[500px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
                                     >
                                         <span class="inline-block">
-                                            <router-link
-                                                :to="{
-                                                    name: 'update-reusable-block',
-                                                    params: {
-                                                        slug: '1234567890',
-                                                    },
-                                                }"
-                                                class="hover:text-primary-100 cursor-pointer"
-                                            >
-                                            https://tripcart.com/webhooks/1234567890
-                                            </router-link>
+                                            <span class="hover:text-primary-100 cursor-pointer">
+                                                {{ webhook.endpoint_url }}
+                                            </span>
                                         </span>
                                     </td>
 
                                     
                                     <td class="px-6 py-4 text-sm text-base-70">
                                         <span class="whitespace-nowrap">
-                                            3 events
+                                            {{ webhook.allowed_events ? webhook.allowed_events.length : 0 }} events
                                         </span>
                                     </td>
                                     <td class="px-6 py-4 text-sm text-base-70">
-                                       <SwitchToggle />
+                                       <SwitchToggle 
+                                           :model-value="webhook.is_active"
+                                           @update:model-value="toggleWebhookStatus(webhook)"
+                                       />
                                     </td>
 
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <span class="space-x-4">
-                                            <router-link
-                                                :to="{
-                                                    name: 'update-reusable-block',
-                                                    params: {
-                                                        slug: '1234567890',
-                                                    },
-                                                }"
+                                            <span
+                                                @click="editWebhook(webhook)"
                                                 class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                             >
                                                 <EditSvg />
@@ -166,11 +247,11 @@ function addNewWebhook() {
                                                     ></span>
                                                     Edit
                                                 </span>
-                                            </router-link>
+                                            </span>
                                         
                                             <span
+                                                @click="deleteWebhook(webhook.id)"
                                                 class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                            
                                             >
                                                 <DeleteSvg />
                                                 <span
