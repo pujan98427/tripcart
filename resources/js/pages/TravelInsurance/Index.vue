@@ -44,6 +44,18 @@ const travelInsurancePlans = ref<TravelInsurancePlan[]>([
         percentage: 10,
         coverageDetails: {},
         label: "",
+    },
+    {
+        id: 2,
+        agencyId: 1,
+        title: "Travel Insurance 2",
+        price: 10,
+        shortDescription: "",
+        pricingType: "percentage",
+        fixedPrice: 100,
+        percentage: 10,
+        coverageDetails: {},
+        label: "",
     }
 ]);
 
