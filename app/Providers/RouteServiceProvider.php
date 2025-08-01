@@ -41,6 +41,32 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perHour(20)->by($request->user()?->id ?: $request->ip());
         });
 
+        RateLimiter::for('api-key', function (Request $request) {
+            $apiKey = $request->header('X-API-Key');
+            if (!$apiKey) {
+                return Limit::none();
+            }
+
+            $limits = [];
+
+            $perMinute = config('private_api.throttle.max_requests_per_minute');
+            if ($perMinute) {
+                $limits[] = Limit::perMinute($perMinute)->by($apiKey);
+            }
+
+            $perHour = config('private_api.throttle.max_requests_per_hour');
+            if ($perHour) {
+                $limits[] = Limit::perHour($perHour)->by($apiKey);
+            }
+
+            $perDay = config('private_api.throttle.max_requests_per_day');
+            if ($perDay) {
+                $limits[] = Limit::perDay($perDay)->by($apiKey);
+            }
+
+            return $limits;
+        });
+
         $this->routes(function () {
             Route::middleware('web')->group(base_path('routes/webhooks.php'));
             Route::middleware('web')->group(base_path('routes/client.php'));

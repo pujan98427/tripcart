@@ -20,8 +20,7 @@ return [
     'throttle' => [
         'max_requests_per_minute' => env('PRIVATE_API_MAX_REQUESTS_PER_MINUTE', 60),
         'max_requests_per_hour'   => env('PRIVATE_API_MAX_REQUESTS_PER_HOUR', 3600),
-        'max_requests_per_day'    => env('PRIVATE_API_MAX_REQUESTS_PER_DAY', 72000),
-        'decay_seconds'           => env('PRIVATE_API_THROTTLE_DECAY_SECONDS', 60),
+        'max_requests_per_day'    => env('PRIVATE_API_MAX_REQUESTS_PER_DAY', 72000)
     ],
 
     // Available access types for API credentials, grouped by resource
