@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Input from "@/components/Input.vue";
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -18,6 +18,12 @@ const emit = defineEmits<{
 }>();
 
 const togglePlanDetails = ref(false);
+
+const displayPrice = computed(() => {
+    return props.travelInsurancePlan.pricingType === 'fixed' 
+        ? props.travelInsurancePlan.fixedPrice 
+        : props.travelInsurancePlan.percentage;
+});
 </script>
 
 <template>
@@ -44,7 +50,8 @@ const togglePlanDetails = ref(false);
                     <Input
                         class="w-full border-transparent h-[42px] remove-spin-button"
                         type="number"
-                        v-model="props.travelInsurancePlan.price"
+                        :value="displayPrice"
+                        disabled
                     />
                     <span
                         v-if="props.travelInsurancePlan.pricingType === 'percentage'"
@@ -221,6 +228,8 @@ const togglePlanDetails = ref(false);
                                 <Input
                                     class="w-full border-transparent h-[42px] remove-spin-button"
                                     type="number"
+                                    min="0"
+                                    max="100"
                                     v-model="props.travelInsurancePlan.percentage"
                                 />
                                 <span
