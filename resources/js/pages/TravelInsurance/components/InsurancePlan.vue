@@ -212,7 +212,7 @@ const togglePlanDetails = ref(false);
                                 <Input
                                     class="w-full border-transparent h-[42px] remove-spin-button"
                                     type="number"
-                                    v-model="props.travelInsurancePlan.price"
+                                    v-model="props.travelInsurancePlan.fixedPrice"
                                 />
                             </div>
                             <div
@@ -221,7 +221,7 @@ const togglePlanDetails = ref(false);
                                 <Input
                                     class="w-full border-transparent h-[42px] remove-spin-button"
                                     type="number"
-                                    v-model="props.travelInsurancePlan.price"
+                                    v-model="props.travelInsurancePlan.percentage"
                                 />
                                 <span
                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"

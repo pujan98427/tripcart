@@ -41,7 +41,7 @@ const travelInsurancePlans = ref<TravelInsurancePlan[]>([
         shortDescription: "",
         pricingType: "fixed",
         fixedPrice: 100,
-        percentage: 0,
+        percentage: 10,
         coverageDetails: {},
         label: "",
     }
