@@ -24,10 +24,21 @@ interface InsurancePlan {
     price: number;
 }
 
+interface PricingType {
+    label: string;
+    value: string;
+}
+
 const insurancePlans = ref<InsurancePlan[]>([
     {id: 1, title: "Travel Insurance", price: 100},
     {id: 2, title: "Travel Insurance", price: 250},
 ]);
+
+const pricingTypes = ref<PricingType[]>([
+    { label: "Fixed Per Person", value: "fixed" },
+    { label: "Percentage of Tour Cost", value: "percentage" },
+]);
+
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 const packageStore = usePackageStore();
 const useAuth = useAuthStore();
@@ -392,6 +403,8 @@ onMounted(async () => {
                                         <InsurancePlan
                                             :currency="packageStore.currency"
                                             :plan="plan"
+                                            :pricingTypes="pricingTypes"
+                                            :editorTools="selectedEditorTools"
                                             @delete="handleDeletePlan(plan.id)"
                                             @duplicate="handleDuplicatePlan(plan.id)"
                                         />
@@ -413,6 +426,6 @@ onMounted(async () => {
 </template>
 <style>
 .insurance-description .codex-editor__redactor { 
-    padding-bottom: 50px !important;
+    padding-bottom: 100px !important;
 }
 </style>
