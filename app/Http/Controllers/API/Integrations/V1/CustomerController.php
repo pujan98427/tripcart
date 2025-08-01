@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\API\Integrations\V1;
 
+use App\Http\Resources\API\Integrations\V1\CustomerResource;
+use App\Models\Client\ClientUser;
+
 class CustomerController extends BaseApiController
 {
     /**
@@ -9,12 +12,10 @@ class CustomerController extends BaseApiController
      *
      * @return \Illuminate\Http\JsonResponse
      */
-    public function index()
+    public function list()
     {
-        return $this->successResponse([
-            'message'   => 'Customers fetched successfully',
-            'agency_id' => $this->agencyId(),
-        ]);
+        $customers = ClientUser::with('clientUserAddress')->where('agency_id', $this->agencyId())->get();
+        return $this->successResponse(CustomerResource::collection($customers));
     }
 
     /**
