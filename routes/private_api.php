@@ -1,6 +1,10 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\API\Private\V1\BookingController;
+use App\Http\Controllers\API\Private\V1\CustomerController;
+use App\Http\Controllers\API\Private\V1\FormController;
+use App\Http\Controllers\API\Private\V1\PaymentController;
+use App\Http\Controllers\API\Private\V1\TourController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -10,10 +14,28 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware(['auth.api', 'throttle:private-api-key'])->group(function () {
-    Route::get('/bookings', [BookingController::class, 'index']);
-    Route::get('/bookings/{id}', [BookingController::class, 'show']);
-    
-    Route::get('/customers', [CustomerController::class, 'index']);
-    Route::get('/payments', [PaymentController::class, 'index']);
-    Route::get('/forms', [FormController::class, 'index']);
+    Route::group(['prefix' => 'customers'], function () {
+        Route::get('/', [CustomerController::class, 'index']);
+        Route::get('/{id}', [CustomerController::class, 'show']);
+    });
+
+    Route::group(['prefix' => 'bookings'], function () {
+        Route::get('/', [BookingController::class, 'index']);
+        Route::get('/{id}', [BookingController::class, 'show']);
+    });
+
+    Route::group(['prefix' => 'payments'], function () {
+        Route::get('/', [PaymentController::class, 'index']);
+        Route::get('/{id}', [PaymentController::class, 'show']);
+    });
+
+    Route::group(['prefix' => 'forms'], function () {
+        Route::get('/', [FormController::class, 'index']);
+        Route::get('/{id}', [FormController::class, 'show']);
+    });
+
+    Route::group(['prefix' => 'tours'], function () {
+        Route::get('/', [TourController::class, 'index']);
+        Route::get('/{id}', [TourController::class, 'show']);
+    });
 });
