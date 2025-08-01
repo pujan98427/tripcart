@@ -21,12 +21,12 @@ Route::middleware(['auth.api', 'throttle:private-api-key'])->group(function () {
 
     Route::group(['prefix' => 'bookings'], function () {
         Route::get('/', [BookingController::class, 'list']);
-        Route::get('/{id}', [BookingController::class, 'show']);
+        Route::get('/{slug}', [BookingController::class, 'show']);
     });
 
     Route::group(['prefix' => 'payments'], function () {
-        Route::get('/', [PaymentController::class, 'index']);
-        Route::get('/{id}', [PaymentController::class, 'show']);
+        Route::get('/', [PaymentController::class, 'list']);
+        Route::get('/{code}', [PaymentController::class, 'show']);
     });
 
     Route::group(['prefix' => 'forms'], function () {

@@ -2,10 +2,80 @@
 
 namespace App\Http\Controllers\API\Integrations\V1;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Resources\API\Integrations\V1\PaymentResource;
+use App\Models\Payment;
 
-class PaymentController extends Controller
+class PaymentController extends BaseApiController
 {
-    //
+    /**
+     * Build the base payment query with eager loading and agency scoping.
+     *
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    protected function paymentQuery()
+    {
+        return Payment::with([
+                'paymentGateway:id,name',
+                'booking' => function ($query) {
+                    $query->where('agency_id', $this->agencyId())
+                        ->select([
+                            'id',
+                            'slug',
+                            'subtotal',
+                            'discount',
+                            'coupon_discount',
+                            'amount',
+                            'booking_fee',
+                            'paid_amount',
+                            'customer_note',
+                            'trip_id',
+                            'agency_id',
+                            'starts_at',
+                            'ends_at'
+                        ])
+                        ->with([
+                            'travellers:id,booking_id,full_name,email,phone,dob,nationality',
+                            'trip:id,type,name'
+                        ]);
+                }
+            ])
+            ->whereHas('booking', function ($query) {
+                $query->where('agency_id', $this->agencyId());
+            });
+    }
+
+    /**
+     * List all payments or show a specific payment if 'code' is provided.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function list()
+    {
+        $code = request('code');
+        if ($code) {
+            return $this->show($code);
+        }
+
+        $payments = $this->paymentQuery()->get();
+
+        return $this->successResponse(PaymentResource::collection($payments));
+    }
+
+    /**
+     * Show a specific payment by encoded code.
+     *
+     * @param string $code
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function show($code)
+    {
+        $paymentId = decode($code);
+        $payment = $this->paymentQuery()->where('id', $paymentId)->first();
+
+        if (!$payment) {
+            return $this->errorResponse('Payment not found.', 404);
+        }
+
+        return $this->successResponse(new PaymentResource($payment));
+    }
 }
