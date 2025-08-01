@@ -33,6 +33,11 @@ class BookingTraveller extends Model
         'form_info' => 'array'
     ];
 
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class, 'id', 'booking_id');
+    }
+
     public function category(): HasOne
     {
         return $this->hasOne(TripPriceCategory::class, 'id', 'trip_price_category_id');
