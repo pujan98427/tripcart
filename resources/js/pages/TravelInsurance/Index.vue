@@ -17,26 +17,45 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { ref } from "vue";
 import Button from "@/components/Button.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
+import { TravelInsuranceSettings, TravelInsurancePlan, PricingOptions } from "@/services/travelInsurance/type";
 
-interface InsurancePlan {
-    id: number;
-    title: string;
-    price: number;
-}
+const travelInsuranceSettings = ref<TravelInsuranceSettings>({
+    id: 0,
+    agencyId: 0,
+    sectionTitle: "",
+    description: {},
+    travelInsuranceQuestion: "",
+    yesLabel: "",
+    noLabel: "",
+    insurancePlansTitle: "",
+    viewDetailsButtonLabel: "",
+    displayPerDayPriceBreakdown: false,
+});
 
-interface PricingType {
-    label: string;
-    value: string;
-}
-
-const insurancePlans = ref<InsurancePlan[]>([
-    {id: 1, title: "Travel Insurance", price: 100},
-    {id: 2, title: "Travel Insurance", price: 250},
+const travelInsurancePlans = ref<TravelInsurancePlan[]>([
+    {
+        id: 1,
+        agencyId: 1,
+        title: "Travel Insurance",
+        price: 100,
+        shortDescription: "",
+        pricingType: "fixed",
+        fixedPrice: 100,
+        percentage: 0,
+        coverageDetails: {},
+        label: "",
+    }
 ]);
 
-const pricingTypes = ref<PricingType[]>([
-    { label: "Fixed Per Person", value: "fixed" },
-    { label: "Percentage of Tour Cost", value: "percentage" },
+const pricingOptions = ref<PricingOptions[]>([
+    {
+        label: "Fixed Per Person",
+        value: "fixed",
+    },
+    {
+        label: "Percentage of Trip Cost",
+        value: "percentage",
+    },
 ]);
 
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
@@ -44,7 +63,7 @@ const packageStore = usePackageStore();
 const useAuth = useAuthStore();
 
 function handleDeletePlan(id: number) {
-    insurancePlans.value = insurancePlans.value.filter(plan => plan.id !== id);
+    travelInsurancePlans.value = travelInsurancePlans.value.filter(plan => plan.id !== id);
 }
 
 function handleDuplicatePlan(id: number) {
@@ -148,6 +167,7 @@ onMounted(async () => {
                                         </div>
                                         <div class="flex-1">
                                             <Input
+                                                v-model="travelInsuranceSettings.sectionTitle"
                                                 id="travel-insurance-title"
                                                 class="w-full"
                                                 placeholder="Travel Insurance Title"
@@ -181,7 +201,10 @@ onMounted(async () => {
                                         <div
                                             class="flex-1 border-t border-b border-base-30 px-6 py-3 insurance-description"
                                         >
-                                            <Editor :tools="selectedEditorTools" />
+                                            <Editor
+                                                v-model="travelInsuranceSettings.description"
+                                                :tools="selectedEditorTools"
+                                            />
                                         </div>
                                     </div>
                                     <div
@@ -241,6 +264,7 @@ onMounted(async () => {
                                         </div>
                                         <div class="flex-1">
                                             <Input
+                                                v-model="travelInsuranceSettings.yesLabel"
                                                 id="travel-insurance-yes-label"
                                                 class="w-full"
                                                 placeholder="Yes Label"
@@ -273,6 +297,7 @@ onMounted(async () => {
                                         </div>
                                         <div class="flex-1">
                                             <Input
+                                                v-model="travelInsuranceSettings.noLabel"
                                                 id="travel-insurance-no-label"
                                                 class="w-full"
                                                 placeholder="No Label"
@@ -305,6 +330,7 @@ onMounted(async () => {
                                         </div>
                                         <div class="flex-1">
                                             <Input
+                                                v-model="travelInsuranceSettings.insurancePlansTitle"
                                                 id="travel-insurance-plans-title"
                                                 class="w-full"
                                                 placeholder="Travel Insurance Plans Title"
@@ -337,6 +363,7 @@ onMounted(async () => {
                                         </div>
                                         <div class="flex-1">
                                             <Input
+                                                v-model="travelInsuranceSettings.viewDetailsButtonLabel"
                                                 id="travel-insurance-view-details-label"
                                                 class="w-full"
                                                 placeholder="View Details Button Label"
@@ -358,6 +385,7 @@ onMounted(async () => {
                                         <div class="flex-1">
                                             <SwitchToggle
                                                 id="travel-insurance-display-per-day-price-breakdown"
+                                                v-model="travelInsuranceSettings.displayPerDayPriceBreakdown"
                                             />
                                         </div>
                                     </div>
@@ -399,11 +427,11 @@ onMounted(async () => {
                                     </div>
                                 </div>
                                 <div class="space-y-6 mt-3">
-                                    <template v-for="plan in insurancePlans" :key="plan.id">
+                                    <template v-for="plan in travelInsurancePlans" :key="plan.id">
                                         <InsurancePlan
-                                            :currency="packageStore.currency"
-                                            :plan="plan"
-                                            :pricingTypes="pricingTypes"
+                                            :currency="useAuth.user.currency"
+                                            :travelInsurancePlan="plan"
+                                            :pricingOptions="pricingOptions"
                                             :editorTools="selectedEditorTools"
                                             @delete="handleDeletePlan(plan.id)"
                                             @duplicate="handleDuplicatePlan(plan.id)"
@@ -419,6 +447,8 @@ onMounted(async () => {
                             </div>
                         </div>
                     </div>
+                    <div class="border-b border-base-30"></div>
+                    <Button>Save</Button>
                 </div>
             </section>
         </main>

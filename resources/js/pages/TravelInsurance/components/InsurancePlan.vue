@@ -9,25 +9,8 @@ import ToolTip from "@/components/ToolTip.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import Editor from "@/components/Editor.vue";
-
-defineProps({
-    currency: {
-        type: String,
-        required: true,
-    },
-    plan: {
-        type: Object,
-        required: true,
-    },
-    pricingTypes: {
-        type: Array,
-        required: true,
-    },
-    editorTools: {
-        type: Object,
-        required: true,
-    },
-});
+import { PricingOptions, TravelInsurancePlan } from "@/services/travelInsurance/type";
+const props  = defineProps<{ travelInsurancePlan: TravelInsurancePlan, pricingOptions: PricingOptions[], currency: string, editorTools: object }>();
 
 const emit = defineEmits<{
     (e: "delete"): void;
@@ -46,7 +29,7 @@ const pricingType = ref("fixed");
                     class="w-full"
                     placeholder="Title"
                     type="string"
-                    v-model="plan.title"
+                    v-model="props.travelInsurancePlan.title"
                 />
             </div>
             <div class="flex-shrink-0 max-w-[224px] w-full px-5">
@@ -57,13 +40,13 @@ const pricingType = ref("fixed");
                         v-if="pricingType === 'fixed'"
                         class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                     >
-                        {{ currency }}
+                        {{ props.currency }}
                     </span>
                     <Input
                         id="custom_payment_price"
                         class="w-full border-transparent h-[42px] remove-spin-button"
                         type="number"
-                        v-model="plan.price"
+                        v-model="props.travelInsurancePlan.price"
                     />
                     <span
                         v-if="pricingType === 'percentage'"
@@ -184,7 +167,8 @@ const pricingType = ref("fixed");
                         </div>
                         <div class="flex-1 max-w-[512px] bg-white text-sm">
                             <v-select
-                                :options="pricingTypes"
+                                v-model="props.travelInsurancePlan.pricingType"
+                                :options="props.pricingOptions"
                                 class="w-full"
                                 placeholder="Pricing Type"
                                 :clearable="false"
@@ -225,13 +209,13 @@ const pricingType = ref("fixed");
                                 <span
                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                                 >
-                                    {{ currency }}
+                                    {{ props.currency }}
                                 </span>
                                 <Input
                                     id="custom_payment_price"
                                     class="w-full border-transparent h-[42px] remove-spin-button"
                                     type="number"
-                                    v-model="plan.price"
+                                    v-model="props.travelInsurancePlan.price"
                                 />
                             </div>
                             <div
@@ -241,7 +225,7 @@ const pricingType = ref("fixed");
                                     id="custom_payment_price"
                                     class="w-full border-transparent h-[42px] remove-spin-button"
                                     type="number"
-                                    v-model="plan.price"
+                                    v-model="props.travelInsurancePlan.price"
                                 />
                                 <span
                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
@@ -276,7 +260,7 @@ const pricingType = ref("fixed");
                         <div
                             class="flex-1 rounded bg-white border border-base-30 pl-10 pr-6 py-3 insurance-description"
                         >
-                            <Editor :tools="editorTools" />
+                            <Editor :tools="props.editorTools" />
                         </div>
                     </div>
                     <div
