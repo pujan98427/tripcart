@@ -1,10 +1,10 @@
 <?php
 
-use App\Http\Controllers\API\Private\V1\BookingController;
-use App\Http\Controllers\API\Private\V1\CustomerController;
-use App\Http\Controllers\API\Private\V1\FormController;
-use App\Http\Controllers\API\Private\V1\PaymentController;
-use App\Http\Controllers\API\Private\V1\TourController;
+use App\Http\Controllers\API\Integrations\V1\BookingController;
+use App\Http\Controllers\API\Integrations\V1\CustomerController;
+use App\Http\Controllers\API\Integrations\V1\FormController;
+use App\Http\Controllers\API\Integrations\V1\PaymentController;
+use App\Http\Controllers\API\Integrations\V1\TourController;
 use Illuminate\Support\Facades\Route;
 
 /*
