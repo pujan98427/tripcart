@@ -46,6 +46,9 @@ class CustomerController extends BaseApiController
      */
     public function list()
     {
+        if(request()->has('email')){
+            return $this->show(request()->get('email'));
+        }
         $customers = $this->customerQuery()->get();
 
         return $this->successResponse(CustomerResource::collection($customers));
@@ -54,12 +57,12 @@ class CustomerController extends BaseApiController
     /**
      * Display the specified customer.
      *
-     * @param  int|string  $id
+     * @param  int|string  $email
      * @return \Illuminate\Http\JsonResponse
      */
-    public function show($id)
+    public function show($email)
     {
-        $customer = $this->customerQuery()->find($id);
+        $customer = $this->customerQuery()->where('email', $email)->first();
 
         if (!$customer) {
             return $this->errorResponse('Customer not found.', 404);

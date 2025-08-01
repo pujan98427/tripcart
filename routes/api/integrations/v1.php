@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth.api', 'throttle:private-api-key'])->group(function () {
     Route::group(['prefix' => 'customers'], function () {
         Route::get('/', [CustomerController::class, 'list']);
-        Route::get('/{id}', [CustomerController::class, 'show']);
+        Route::get('/{email}', [CustomerController::class, 'show']);
     });
 
     Route::group(['prefix' => 'bookings'], function () {
