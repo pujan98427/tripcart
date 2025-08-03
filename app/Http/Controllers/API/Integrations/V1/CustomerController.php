@@ -49,9 +49,20 @@ class CustomerController extends BaseApiController
         if(request()->has('email')){
             return $this->show(request()->get('email'));
         }
-        $customers = $this->customerQuery()->get();
+        $perPage = request()->get('per_page', 15);
+        $customers = $this->customerQuery()->paginate($perPage);
 
-        return $this->successResponse(CustomerResource::collection($customers));
+        return $this->successResponse([
+            'items' => CustomerResource::collection($customers->items()),
+            'pagination' => [
+                'current_page' => $customers->currentPage(),
+                'last_page' => $customers->lastPage(),
+                'per_page' => $customers->perPage(),
+                'total' => $customers->total(),
+                'from' => $customers->firstItem(),
+                'to' => $customers->lastItem(),
+            ],
+        ]);
     }
 
     /**

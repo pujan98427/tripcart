@@ -56,9 +56,20 @@ class PaymentController extends BaseApiController
             return $this->show($code);
         }
 
-        $payments = $this->paymentQuery()->get();
+        $perPage = request()->get('per_page', 15);
+        $payments = $this->paymentQuery()->paginate($perPage);
 
-        return $this->successResponse(PaymentResource::collection($payments));
+        return $this->successResponse([
+            'items' => PaymentResource::collection($payments->items()),
+            'pagination' => [
+                'current_page' => $payments->currentPage(),
+                'last_page' => $payments->lastPage(),
+                'per_page' => $payments->perPage(),
+                'total' => $payments->total(),
+                'from' => $payments->firstItem(),
+                'to' => $payments->lastItem(),
+            ],
+        ]);
     }
 
     /**

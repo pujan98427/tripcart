@@ -84,8 +84,20 @@ class TourController extends BaseApiController
         if(request()->has('slug')){
             return $this->show(request()->slug);
         }
-        $tours = $this->tourQuery()->get();
-        return $this->successResponse(TourResource::collection($tours));
+        $perPage = request()->get('per_page', 15);
+        $tours = $this->tourQuery()->paginate($perPage);
+
+        return $this->successResponse([
+            'items' => TourResource::collection($tours->items()),
+            'pagination' => [
+                'current_page' => $tours->currentPage(),
+                'last_page' => $tours->lastPage(),
+                'per_page' => $tours->perPage(),
+                'total' => $tours->total(),
+                'from' => $tours->firstItem(),
+                'to' => $tours->lastItem(),
+            ],
+        ]);
     }
 
     /**

@@ -47,8 +47,20 @@ class BookingController extends BaseApiController
         if(request()->has('code')){
             return $this->show(request()->get('code'));
         }
-        $bookings = $this->bookingQuery()->get();
-        return $this->successResponse(BookingResource::collection($bookings));
+        $perPage = request()->get('per_page', 15);
+        $bookings = $this->bookingQuery()->paginate($perPage);
+
+        return $this->successResponse([
+            'items' => BookingResource::collection($bookings->items()),
+            'pagination' => [
+                'current_page' => $bookings->currentPage(),
+                'last_page' => $bookings->lastPage(),
+                'per_page' => $bookings->perPage(),
+                'total' => $bookings->total(),
+                'from' => $bookings->firstItem(),
+                'to' => $bookings->lastItem(),
+            ],
+        ]);
     }
 
     /**
