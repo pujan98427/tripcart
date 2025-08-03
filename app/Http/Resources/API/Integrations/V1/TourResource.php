@@ -10,52 +10,141 @@ class TourResource extends JsonResource
     public function toArray(Request $request): array
     {
         $tripDefaultPrice = $this->prices->where('is_default', 1)->first();
+
         $galleries = $this->getGalleryImages($this);
-        $multiPackagePricing = [];
-        $groupDiscounts = [];
 
-        // Group Discounts Calculation
+        $multiPackagePricing = $this->getMultiPackagePricing($tripDefaultPrice);
+        $groupDiscounts = $this->getGroupDiscounts();
+
+        $tripGroupSizeTitles = optional($this->prices->first())->groupSizeTitles() ?? [];
+        $includeExcludes = $this->formatIncludeExcludes();
+        $hasIncludeExcludes = $includeExcludes &&
+            (
+                $this->listHasItems($includeExcludes['includes_list'] ?? null) ||
+                $this->listHasItems($includeExcludes['excludes_list'] ?? null)
+            );
+
+        return [
+            'slug'                 => $this->slug,
+            'name'                 => $this->name,
+            'type'                 => $this->type,
+            'duration_type'        => $this->duration_type,
+            'duration_value_day'   => $this->duration_value_day,
+            'hours'                => $this->hours,
+            'minutes'              => $this->minutes,
+            'title'                => $this->name,
+            'description'          => $this->description ? editorNodeToJson($this->description) : null,
+            'excerpt'              => $this->excerpt,
+            'age_range'            => $this->age_range,
+            'itinerary_title'      => $this->itinerary_title,
+            'itineraries'          => $this->itineraries->map(function ($item) {
+                return $this->formatItinerary($item);
+            }),
+            'pricing'              => $this->formatPricing($tripDefaultPrice),
+            'multiPackagePricing'  => $multiPackagePricing,
+            'hasIncludeExcludes'   => $hasIncludeExcludes,
+            'includeExcludes'      => $includeExcludes,
+            'faq_section_title'    => $this->faq_section_title,
+            'faqs'                 => $this->faqFormat($this->faqs),
+            'other_info'           => $this->other_info ? editorNodeToJson($this->other_info) : null,
+            'galleries'            => collect($galleries)->map(function ($gallery) {
+                return $this->formatGallery($gallery);
+            }),
+            'groupDiscounts'       => $groupDiscounts,
+            'cutOfDetail'          => $this->formatCutOfDetail(),
+            'difficulty_level'     => $this->formatDifficultyLevel(),
+            'group_size_titles'    => $tripGroupSizeTitles,
+            'custom_booking_link'  => $this->formatCustomBookingLink(),
+            'rating_reviews'       => $this->ratingReviews,
+            'show_review'          => $this->show_review,
+            'tour_label'           => $this->tour_label,
+            'altitude_chart_desc'  => $this->altitude_chart_desc,
+            'customCategory'       => $this->customCategory->groupBy('customTourCategory.title'),
+        ];
+    }
+
+    // --- Feature: Pricing & Discounts ---
+
+    protected function getGroupDiscounts()
+    {
         if ($this->package_type === 'single' && $this->prices && $this->prices->isNotEmpty()) {
-            $groupDiscounts = $this->prices
-                ->filter(fn($price) => $price->groupDiscounts->isNotEmpty() && $price->TripPriceCategory)
-                ->mapWithKeys(function ($price) {
-                    $categoryLabel = $price->TripPriceCategory->label;
-                    $discounts = $price->groupDiscounts
-                        ->where('is_active', true)
-                        ->map(fn($groupDiscount) => [
-                            'min_person' => $groupDiscount->min_person,
-                            'max_person' => $groupDiscount->max_person,
-                            'price'      => $groupDiscount->price,
-                            'group_name' => $groupDiscount->group_name,
-                        ])->values();
-                    return [$categoryLabel => $discounts];
-                })->toArray();
+            return $this->getSinglePackageGroupDiscounts();
         } elseif ($this->prices && $this->prices->isNotEmpty()) {
-            $this->prices
-                ->filter(fn($price) =>
-                    $price->groupDiscounts->isNotEmpty() &&
-                    $price->tripPackage &&
-                    $price->tripPriceCategory
-                )
-                ->each(function ($price) use (&$groupDiscounts, &$multiPackagePricing, $tripDefaultPrice) {
-                    $packageSlug = $price->tripPackage->slug;
-                    $categoryLabel = $price->tripPriceCategory->label;
+            return $this->getMultiPackageGroupDiscounts();
+        }
+        return [];
+    }
 
-                    $groupDiscounts[$packageSlug][$categoryLabel] = $price->groupDiscounts
-                        ->where('is_active', true)
-                        ->map(fn($groupDiscount) => [
+    protected function getSinglePackageGroupDiscounts()
+    {
+        return $this->prices
+            ->filter(function ($price) {
+                return $price->groupDiscounts->isNotEmpty() && $price->TripPriceCategory;
+            })
+            ->mapWithKeys(function ($price) {
+                $categoryLabel = $price->TripPriceCategory->label;
+                $discounts = $price->groupDiscounts
+                    ->where('is_active', true)
+                    ->map(function ($groupDiscount) {
+                        return [
                             'min_person' => $groupDiscount->min_person,
                             'max_person' => $groupDiscount->max_person,
                             'price'      => $groupDiscount->price,
                             'group_name' => $groupDiscount->group_name,
-                        ])->values();
+                        ];
+                    })->values();
+                return [$categoryLabel => $discounts];
+            })
+            ->toArray();
+    }
 
+    protected function getMultiPackageGroupDiscounts()
+    {
+        $groupDiscounts = [];
+        $tripDefaultPrice = $this->prices->where('is_default', 1)->first();
+
+        $this->prices
+            ->filter(function ($price) {
+                return $price->groupDiscounts->isNotEmpty()
+                    && $price->tripPackage
+                    && $price->tripPriceCategory;
+            })
+            ->each(function ($price) use (&$groupDiscounts) {
+                $packageSlug = $price->tripPackage->slug;
+                $categoryLabel = $price->tripPriceCategory->label;
+
+                $groupDiscounts[$packageSlug][$categoryLabel] = $price->groupDiscounts
+                    ->where('is_active', true)
+                    ->map(function ($groupDiscount) {
+                        return [
+                            'min_person' => $groupDiscount->min_person,
+                            'max_person' => $groupDiscount->max_person,
+                            'price'      => $groupDiscount->price,
+                            'group_name' => $groupDiscount->group_name,
+                        ];
+                    })->values();
+            });
+
+        return $groupDiscounts;
+    }
+
+    protected function getMultiPackagePricing($tripDefaultPrice)
+    {
+        $multiPackagePricing = [];
+
+        if ($this->prices && $this->prices->isNotEmpty()) {
+            $this->prices
+                ->filter(function ($price) {
+                    return $price->tripPackage && $price->tripPriceCategory;
+                })
+                ->each(function ($price) use (&$multiPackagePricing, $tripDefaultPrice) {
                     if (
                         $price->trip_price_category_id &&
                         $tripDefaultPrice &&
                         $tripDefaultPrice->trip_price_category_id &&
                         $price->trip_price_category_id == $tripDefaultPrice->trip_price_category_id
                     ) {
+                        $packageSlug = $price->tripPackage->slug;
                         $multiPackagePricing[$packageSlug] = [
                             'starting_price'      => $price->crossed_price ?? $price->selling_price,
                             'discount_price'      => $price->selling_price,
@@ -67,46 +156,22 @@ class TourResource extends JsonResource
                 });
         }
 
-        $tripGroupSizeTitles = $this->prices->first()?->groupSizeTitles() ?? [];
-        $includeExcludes = $this->formatIncludeExcludes();
-        $hasIncludeExcludes = $includeExcludes
-            && ($this->listHasItems($includeExcludes['includes_list'] ?? null)
-                || $this->listHasItems($includeExcludes['excludes_list'] ?? null));
+        return $multiPackagePricing;
+    }
 
+    protected function formatPricing($tripDefaultPrice)
+    {
         return [
-            'slug'               => $this->slug,
-            'name'               => $this->name,
-            'type'               => $this->type,
-            'duration_type'      => $this->duration_type,
-            'duration_value_day' => $this->duration_value_day,
-            'hours'              => $this->hours,
-            'minutes'            => $this->minutes,
-            'title'              => $this->name,
-            'description'        => $this->description ? editorNodeToJson($this->description) : null,
-            'excerpt'            => $this->excerpt,
-            'age_range'          => $this->age_range,
-            'itinerary_title'    => $this->itinerary_title,
-            'itineraries'        => $this->itineraries->map(fn($item) => $this->formatItinerary($item)),
-            'pricing'            => $this->formatPricing($tripDefaultPrice),
-            'multiPackagePricing'=> $multiPackagePricing,
-            'hasIncludeExcludes' => $hasIncludeExcludes,
-            'includeExcludes'    => $includeExcludes,
-            'faq_section_title'  => $this->faq_section_title,
-            'faqs'               => $this->faqFormat($this->faqs),
-            'other_info'         => $this->other_info ? editorNodeToJson($this->other_info) : null,
-            'galleries'          => collect($galleries)->map(fn($gallery) => $this->formatGallery($gallery)),
-            'groupDiscounts'     => $groupDiscounts,
-            'cutOfDetail'        => $this->formatCutOfDetail(),
-            'difficulty_level'   => $this->formatDifficultyLevel(),
-            'group_size_titles'  => $tripGroupSizeTitles,
-            'custom_booking_link'=> $this->formatCustomBookingLink(),
-            'rating_reviews'     => $this->ratingReviews,
-            'show_review'        => $this->show_review,
-            'tour_label'         => $this->tour_label,
-            'altitude_chart_desc'=> $this->altitude_chart_desc,
-            'customCategory'     => $this->customCategory->groupBy('customTourCategory.title'),
+            'starting_price'      => $tripDefaultPrice?->crossed_price ?? $tripDefaultPrice?->selling_price,
+            'discount_price'      => $tripDefaultPrice?->selling_price,
+            'discount_percentage' => ($tripDefaultPrice && $tripDefaultPrice->crossed_price && $tripDefaultPrice->selling_price)
+                ? round(($tripDefaultPrice->crossed_price - $tripDefaultPrice->selling_price) / $tripDefaultPrice->crossed_price * 100)
+                : 0,
+            'categoryLabel'       => $tripDefaultPrice?->TripPriceCategory->label,
         ];
     }
+
+    // --- Feature: Itinerary ---
 
     protected function formatItinerary($item)
     {
@@ -132,17 +197,7 @@ class TourResource extends JsonResource
         ];
     }
 
-    protected function formatPricing($tripDefaultPrice)
-    {
-        return [
-            'starting_price'      => $tripDefaultPrice?->crossed_price ?? $tripDefaultPrice?->selling_price,
-            'discount_price'      => $tripDefaultPrice?->selling_price,
-            'discount_percentage' => ($tripDefaultPrice && $tripDefaultPrice->crossed_price && $tripDefaultPrice->selling_price)
-                ? round(($tripDefaultPrice->crossed_price - $tripDefaultPrice->selling_price) / $tripDefaultPrice->crossed_price * 100)
-                : 0,
-            'categoryLabel'       => $tripDefaultPrice?->TripPriceCategory->label,
-        ];
-    }
+    // --- Feature: Include/Exclude ---
 
     protected function formatIncludeExcludes()
     {
@@ -164,55 +219,76 @@ class TourResource extends JsonResource
         ];
     }
 
-    protected function formatGallery($gallery)
+    protected function listHasItems($listJson): bool
     {
-        return [
-            'image'            => $gallery['image'] ?? null,
-            'image_title'      => $gallery['image_title'] ?? null,
-            'image_caption'    => $gallery['image_caption'] ?? null,
-            'image_width'      => $gallery['image_width'] ?? null,
-            'image_height'     => $gallery['image_height'] ?? null,
-            'thumbnail_image'  => $gallery['thumbnail_image'] ?? null,
-            'mobile_thumbnail' => $gallery['mobile_thumbnail'] ?? null,
-        ];
-    }
+        if (!$listJson) {
+            return false;
+        }
 
-    protected function formatCutOfDetail()
-    {
-        if ($this->cutOfDetail && $this->cutOfDetail->cutoff_time) {
-            return [
-                'cutoff_time' => $this->cutOfDetail->cutoff_time,
-                'cutoff_type' => $this->cutOfDetail->cutoff_type,
+        $list = json_decode($listJson);
+        if (!$list || !isset($list->blocks)) {
+            return false;
+        }
+
+        $allItems = collect($list->blocks)
+            ->filter(fn($block) =>
+                isset($block->type)
+                && in_array($block->type, ['unorderedList', 'orderedList'])
+                && isset($block->data->items)
+            )
+            ->flatMap(fn($block) => $block->data->items)
+            ->all();
+
+        if (!empty($allItems)) {
+            $list->blocks = [
+                [
+                    "id" => uniqid(),
+                    "type" => "unorderedList",
+                    "data" => [
+                        "style" => "unordered",
+                        "items" => $allItems,
+                    ],
+                ],
             ];
         }
-        return null;
+
+        return !empty($allItems);
     }
 
-    protected function formatDifficultyLevel()
+    protected function predefinedInclusions()
     {
-        if (!$this->difficultyLevel) {
-            return null;
+        $items = $this->predefinedIncludes?->pluck('title')->toArray() ?? [];
+        if (empty($items)) {
+            return [];
         }
+
         return [
-            'title'       => $this->difficultyLevel->title,
-            'slug'        => $this->difficultyLevel->slug,
-            'icon'        => $this->difficultyLevel->icon,
-            'description' => $this->difficultyLevel->description ? editorNodeToJson($this->difficultyLevel->description) : null,
+            "type" => "unorderedList",
+            "data" => [
+                "style" => "unordered",
+                "items" => $items,
+            ],
         ];
     }
 
-    protected function formatCustomBookingLink()
+    protected function predefinedExclusions()
     {
-        if (!$this->customBookingLink) {
-            return null;
+        $items = $this->predefinedExcludes?->pluck('title')->toArray() ?? [];
+
+        if (empty($items)) {
+            return [];
         }
+
         return [
-            'enabled'         => $this->customBookingLink->enabled,
-            'type'            => $this->customBookingLink->type,
-            'open_in_new_tab' => $this->customBookingLink->open_in_new_tab,
-            'html_code'       => $this->customBookingLink->html_code,
+            "type" => "unorderedList",
+            "data" => [
+                "style" => "unordered",
+                "items" => $items,
+            ],
         ];
     }
+
+    // --- Feature: Gallery ---
 
     protected function getGalleryImages($trip)
     {
@@ -251,6 +327,27 @@ class TourResource extends JsonResource
 
         return $galleries->unique('id');
     }
+
+    protected function formatGallery($gallery)
+    {
+        return [
+            'image'            => $gallery['image'] ?? null,
+            'image_title'      => $gallery['image_title'] ?? null,
+            'image_caption'    => $gallery['image_caption'] ?? null,
+            'image_width'      => $gallery['image_width'] ?? null,
+            'image_height'     => $gallery['image_height'] ?? null,
+            'thumbnail_image'  => $gallery['thumbnail_image'] ?? null,
+            'mobile_thumbnail' => $gallery['mobile_thumbnail'] ?? null,
+        ];
+    }
+
+    protected function getFullStorageImagePath($path)
+    {
+        // Implement this based on your storage setup if needed
+        return $path;
+    }
+
+    // --- Feature: FAQ ---
 
     protected function faqFormat($faqs)
     {
@@ -303,86 +400,42 @@ class TourResource extends JsonResource
         }
     }
 
-    protected function listHasItems($listJson): bool
+    // --- Feature: Miscellaneous ---
+
+    protected function formatCutOfDetail()
     {
-        if (!$listJson) {
-            return false;
-        }
-
-        $list = json_decode($listJson);
-        if (!$list || !isset($list->blocks)) {
-            return false;
-        }
-
-        $allItems = collect($list->blocks)
-            ->filter(fn($block) =>
-                isset($block->type)
-                && in_array($block->type, ['unorderedList', 'orderedList'])
-                && isset($block->data->items)
-            )
-            ->flatMap(fn($block) => $block->data->items)
-            ->all();
-
-        if (!empty($allItems)) {
-            $list->blocks = [
-                [
-                    "id" => uniqid(),
-                    "type" => "unorderedList",
-                    "data" => [
-                        "style" => "unordered",
-                        "items" => $allItems,
-                    ],
-                ],
+        if ($this->cutOfDetail && $this->cutOfDetail->cutoff_time) {
+            return [
+                'cutoff_time' => $this->cutOfDetail->cutoff_time,
+                'cutoff_type' => $this->cutOfDetail->cutoff_type,
             ];
         }
-
-        return !empty($allItems);
+        return null;
     }
 
-    protected function predefinedInclusions(): string
+    protected function formatDifficultyLevel()
     {
-        $items = $this->predefinedIncludes?->pluck('title')->toArray() ?? [];
-
-        if (empty($items)) {
-            return '';
+        if (!$this->difficultyLevel) {
+            return null;
         }
-
-        return json_encode([
-            "time" => now()->timestamp,
-            "blocks" => [
-                [
-                    "id" => uniqid(),
-                    "type" => "unorderedList",
-                    "data" => [
-                        "style" => "unordered",
-                        "items" => $items,
-                    ],
-                ],
-            ],
-            "version" => "2.30.6",
-        ]);
-    }
-
-    protected function predefinedExclusions()
-    {
-        $items = $this->predefinedExcludes?->pluck('title')->toArray() ?? [];
-
-        if (empty($items)) {
-            return [];
-        }
-
         return [
-            "type" => "unorderedList",
-            "data" => [
-                "style" => "unordered",
-                "items" => $items,
-            ],
+            'title'       => $this->difficultyLevel->title,
+            'slug'        => $this->difficultyLevel->slug,
+            'icon'        => $this->difficultyLevel->icon,
+            'description' => $this->difficultyLevel->description ? editorNodeToJson($this->difficultyLevel->description) : null,
         ];
     }
 
-    protected function getFullStorageImagePath($path)
+    protected function formatCustomBookingLink()
     {
-        // Implement this based on your storage setup if needed
-        return $path;
+        if (!$this->customBookingLink) {
+            return null;
+        }
+        return [
+            'enabled'         => $this->customBookingLink->enabled,
+            'type'            => $this->customBookingLink->type,
+            'open_in_new_tab' => $this->customBookingLink->open_in_new_tab,
+            'html_code'       => $this->customBookingLink->html_code,
+        ];
     }
 }
