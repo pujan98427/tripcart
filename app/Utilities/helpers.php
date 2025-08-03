@@ -1636,3 +1636,38 @@ if (!function_exists('checkEditorNodeHasValue')) {
     }
 }
 
+
+
+if (!function_exists('editorNodeToJson')) {
+    /**
+     * Converts the given Editor.js JSON description to an array of blocks with type and data, or null if invalid.
+     *
+     * @param string|array|null $description
+     * @return array|null
+     */
+    function editorNodeToJson($description = null)
+    {
+        if (empty($description)) {
+            return null;
+        }
+
+        // Accept both JSON string and array input
+        if (is_string($description)) {
+            $decoded = json_decode($description);
+        } elseif (is_array($description)) {
+            $decoded = (object)$description;
+        } else {
+            return null;
+        }
+
+        if ($decoded && isset($decoded->blocks) && is_array($decoded->blocks)) {
+            return array_map(function($block) {
+                return [
+                    'type' => $block->type ?? null,
+                    'data' => $block->data ?? null
+                ];
+            }, $decoded->blocks);
+        }
+        return null;
+    }
+}

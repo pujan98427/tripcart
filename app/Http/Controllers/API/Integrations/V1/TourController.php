@@ -63,7 +63,11 @@ class TourController extends BaseApiController
         }
 
         return Trip::with($with)
-            ->where('agency_id', $this->agencyId());
+            ->where([
+                ['is_published', true],
+                ['is_active', true],
+                ['agency_id', $this->agencyId()],
+            ]);
     }
 
     /**
