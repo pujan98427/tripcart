@@ -101,7 +101,6 @@ class TourResource extends JsonResource
     protected function getMultiPackageGroupDiscounts()
     {
         $groupDiscounts = [];
-        $tripDefaultPrice = $this->prices->where('is_default', 1)->first();
 
         $this->prices
             ->filter(function ($price) {
