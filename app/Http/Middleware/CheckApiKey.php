@@ -28,8 +28,8 @@ class CheckApiKey
         }
 
         $credential = AccessCredential::where([
-                ['api_key', '=', $apiKey],
-                ['api_secret', '=', $apiSecret],
+                ['api_key', '=', encode($apiKey)],
+                ['api_secret', '=', encode($apiSecret)],
                 ['is_active', '=', true]
             ])->first();
 
