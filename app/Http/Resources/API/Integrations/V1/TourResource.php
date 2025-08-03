@@ -75,47 +75,46 @@ class TourResource extends JsonResource
         }
 
         $altitudeCharts = $this->altitudeCharts;
-        $dayGroups = [];
 
-        foreach ($altitudeCharts as $chart) {
-            if (empty($chart->locations)) continue;
+        // Group altitude chart locations by day using collection methods
+        $dayGroups = collect($altitudeCharts)
+            ->filter(fn($chart) => !empty($chart->locations))
+            ->flatMap(function ($chart) {
+                $day = $chart->itinerary->day;
+                $trekInfos = collect($chart->itinerary->infos);
+                $trekDistance = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-distance')?->value ?? '';
+                $trekDuration = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-duration')?->value ?? '';
 
-            $day = $chart->itinerary->day;
-            $dayGroups[$day] = $dayGroups[$day] ?? [];
-
-            $trekInfos = collect($chart->itinerary->infos);
-            $trekDistance = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-distance')?->value ?? '';
-            $trekDuration = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-duration')?->value ?? '';
-
-            foreach ($chart->locations as $location) {
-                $dayGroups[$day][] = [
-                    'location'     => $location,
-                    'trekDistance' => $trekDistance,
-                    'trekDuration' => $trekDuration
-                ];
-            }
-        }
-
-        $mappedAltitudeChart = [];
-        foreach ($dayGroups as $day => $locations) {
-            $singleLocation = count($locations) === 1;
-            foreach ($locations as $item) {
-                $location = $item['location'];
-                if (!empty($location['name'])) {
-                    $xLabel = $this->type === 'single day'
-                        ? ($singleLocation ? "{$day}" : "{$day} {$location['name']}")
-                        : ($singleLocation ? "Day {$day}" : "Day {$day} {$location['name']}");
-
-                    $mappedAltitudeChart[] = [
-                        'x'        => $xLabel,
-                        'y'        => $location['altitude'],
-                        'place'    => $location['name'],
-                        'duration' => $item['trekDuration'],
-                        'distance' => $item['trekDistance'],
+                return collect($chart->locations)->map(function ($location) use ($day, $trekDistance, $trekDuration) {
+                    return [
+                        'day'         => $day,
+                        'location'    => $location,
+                        'trekDistance'=> $trekDistance,
+                        'trekDuration'=> $trekDuration
                     ];
-                }
-            }
-        }
+                });
+            })
+            ->groupBy('day');
+
+        // Map altitude chart data using collection methods
+        $mappedAltitudeChart = $dayGroups->flatMap(function ($locations, $day) {
+            $singleLocation = count($locations) === 1;
+            return collect($locations)->filter(function ($item) {
+                return !empty($item['location']['name']);
+            })->map(function ($item) use ($day, $singleLocation) {
+                $location = $item['location'];
+                $xLabel = $this->type === 'single day'
+                    ? ($singleLocation ? "{$day}" : "{$day} {$location['name']}")
+                    : ($singleLocation ? "Day {$day}" : "Day {$day} {$location['name']}");
+                return [
+                    'x'        => $xLabel,
+                    'y'        => $location['altitude'],
+                    'place'    => $location['name'],
+                    'duration' => $item['trekDuration'],
+                    'distance' => $item['trekDistance'],
+                ];
+            });
+        })->values();
 
         return [
             'config'         => $altitudeChartConfigs,
