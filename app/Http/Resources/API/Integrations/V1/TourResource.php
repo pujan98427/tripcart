@@ -4,6 +4,7 @@ namespace App\Http\Resources\API\Integrations\V1;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Collection;
 
 class TourResource extends JsonResource
 {
@@ -17,32 +18,37 @@ class TourResource extends JsonResource
         // Group Discounts Calculation
         if ($this->package_type === 'single') {
             if ($this->prices && $this->prices->isNotEmpty()) {
-                foreach ($this->prices as $price) {
-                    if ($price->groupDiscounts->isNotEmpty() && $price->TripPriceCategory) {
+                $groupDiscounts = $this->prices
+                    ->filter(fn($price) => $price->groupDiscounts->isNotEmpty() && $price->TripPriceCategory)
+                    ->mapWithKeys(function ($price) {
                         $categoryLabel = $price->TripPriceCategory->label;
-                        $groupDiscounts[$categoryLabel] = $price->groupDiscounts
-                            ->where('is_active', true)
-                            ->map(fn($groupDiscount) => [
-                                'min_person' => $groupDiscount->min_person,
-                                'max_person' => $groupDiscount->max_person,
-                                'price'      => $groupDiscount->price,
-                                'group_name' => $groupDiscount->group_name,
-                            ])->values();
-                    }
-                }
+                        return [
+                            $categoryLabel => $price->groupDiscounts
+                                ->where('is_active', true)
+                                ->map(fn($groupDiscount) => [
+                                    'min_person' => $groupDiscount->min_person,
+                                    'max_person' => $groupDiscount->max_person,
+                                    'price'      => $groupDiscount->price,
+                                    'group_name' => $groupDiscount->group_name,
+                                ])->values()
+                        ];
+                    })->toArray();
             }
         } else {
             if ($this->prices && $this->prices->isNotEmpty()) {
-                foreach ($this->prices as $price) {
-                    if (
+                $this->prices
+                    ->filter(fn($price) =>
                         $price->groupDiscounts->isNotEmpty() &&
                         $price->tripPackage &&
                         $price->tripPriceCategory
-                    ) {
+                    )
+                    ->each(function ($price) use (&$groupDiscounts, &$multiPackagePricing, $tripDefaultPrice) {
                         $packageSlug = $price->tripPackage->slug;
                         $categoryLabel = $price->tripPriceCategory->label;
 
-                        $groupDiscounts[$packageSlug] ??= [];
+                        if (!isset($groupDiscounts[$packageSlug])) {
+                            $groupDiscounts[$packageSlug] = [];
+                        }
                         $groupDiscounts[$packageSlug][$categoryLabel] = $price->groupDiscounts
                             ->where('is_active', true)
                             ->map(fn($groupDiscount) => [
@@ -66,8 +72,7 @@ class TourResource extends JsonResource
                                     : 0,
                             ];
                         }
-                    }
-                }
+                    });
             }
         }
 
@@ -199,23 +204,23 @@ class TourResource extends JsonResource
             ];
         });
 
-        $itinerary_gallery = collect();
-        foreach ($trip->itineraries as $itinerary) {
-            foreach ($itinerary->galleries as $gallery) {
-                $thumbnail_image = data_get($gallery, 'pivot.thumbnail_path') ?: ($gallery->image ? $gallery->full_path : null);
-                $mobileThumbnail = $gallery->mobile_thumbnail ?? null;
-                $itinerary_gallery->push([
-                    'id'               => $gallery->id,
-                    'image'            => $gallery->image ? $gallery->full_path : null,
-                    'image_title'      => $gallery->title,
-                    'image_caption'    => $gallery->caption,
-                    'image_width'      => $gallery->width,
-                    'image_height'     => $gallery->height,
-                    'thumbnail_image'  => $thumbnail_image,
-                    'mobile_thumbnail' => $mobileThumbnail,
-                ]);
-            }
-        }
+        $itinerary_gallery = $trip->itineraries
+            ->flatMap(function ($itinerary) {
+                return $itinerary->galleries->map(function ($gallery) {
+                    $thumbnail_image = data_get($gallery, 'pivot.thumbnail_path') ?: ($gallery->image ? $gallery->full_path : null);
+                    $mobileThumbnail = $gallery->mobile_thumbnail ?? null;
+                    return [
+                        'id'               => $gallery->id,
+                        'image'            => $gallery->image ? $gallery->full_path : null,
+                        'image_title'      => $gallery->title,
+                        'image_caption'    => $gallery->caption,
+                        'image_width'      => $gallery->width,
+                        'image_height'     => $gallery->height,
+                        'thumbnail_image'  => $thumbnail_image,
+                        'mobile_thumbnail' => $mobileThumbnail,
+                    ];
+                });
+            });
 
         $galleries = $trip_gallery->isNotEmpty()
             ? $trip_gallery->merge($itinerary_gallery)
@@ -229,7 +234,7 @@ class TourResource extends JsonResource
         $formatted_faqs = [];
         $is_last_item_child = false;
 
-        foreach ($faqs as $i => $faqItem) {
+        collect($faqs)->each(function ($faqItem, $i) use (&$formatted_faqs, &$is_last_item_child, $faqs) {
             $faq = $faqItem->faq ?? null;
             if ($faq && $faq->type === 'faq') {
                 if ($i === 0) {
@@ -271,7 +276,7 @@ class TourResource extends JsonResource
                     'child'       => [],
                 ];
             }
-        }
+        });
 
         return $formatted_faqs;
     }
@@ -287,16 +292,16 @@ class TourResource extends JsonResource
             return false;
         }
 
-        $allItems = [];
-        foreach ($list->blocks as $block) {
-            if (
-                isset($block->type)
-                && in_array($block->type, ['unorderedList', 'orderedList'])
-                && isset($block->data->items)
-            ) {
-                $allItems = array_merge($allItems, $block->data->items);
-            }
-        }
+        $allItems = collect($list->blocks)
+            ->filter(function ($block) {
+                return isset($block->type)
+                    && in_array($block->type, ['unorderedList', 'orderedList'])
+                    && isset($block->data->items);
+            })
+            ->flatMap(function ($block) {
+                return $block->data->items;
+            })
+            ->all();
 
         if (!empty($allItems)) {
             $list->blocks = [
@@ -309,7 +314,6 @@ class TourResource extends JsonResource
                     ],
                 ],
             ];
-            // $listJson = json_encode($list); // Not used, so can be omitted
         }
 
         return !empty($allItems);
