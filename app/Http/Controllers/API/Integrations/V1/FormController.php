@@ -3,9 +3,64 @@
 namespace App\Http\Controllers\API\Integrations\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\API\Integrations\V1\LeadResource;
+use App\Models\Lead;
 use Illuminate\Http\Request;
 
-class FormController extends Controller
+class FormController extends BaseApiController
 {
-    //
+    /**
+     * Prepare the base query for bookings with required relationships and fields.
+     *
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    protected function formQuery()
+    {
+        return Lead::where('agency_id', $this->agencyId());
+    }
+
+    /**
+     * List all bookings for the current agency.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function list()
+    {
+        if(request()->has('code')){
+            return $this->show(request()->get('code'));
+        }
+        $perPage = request()->get('per_page', 15);
+        $leads = $this->formQuery()->paginate($perPage);
+
+        return $this->successResponse([
+            'items' => LeadResource::collection($leads->items()),
+            'pagination' => [
+                'current_page' => $leads->currentPage(),
+                'last_page' => $leads->lastPage(),
+                'per_page' => $leads->perPage(),
+                'total' => $leads->total(),
+                'from' => $leads->firstItem(),
+                'to' => $leads->lastItem(),
+            ],
+        ]);
+    }
+
+    /**
+     * Show a single booking by code for the current agency.
+     *
+     * @param string $code
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function show($code)
+    {
+        $lead = $this->formQuery()
+            ->where('code', $code)
+            ->first();
+
+        if (!$lead) {
+            return $this->errorResponse('Lead not found', 404);
+        }
+
+        return $this->successResponse(new LeadResource($lead));
+    }
 }

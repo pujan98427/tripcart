@@ -30,8 +30,8 @@ Route::middleware(['auth.api', 'throttle:private-api-key'])->group(function () {
     });
 
     Route::group(['prefix' => 'forms'], function () {
-        Route::get('/', [FormController::class, 'index']);
-        Route::get('/{id}', [FormController::class, 'show']);
+        Route::get('/{type}', [FormController::class, 'list']);
+        Route::get('/{type}/{code}', [FormController::class, 'show']);
     });
 
     Route::group(['prefix' => 'tours'], function () {
