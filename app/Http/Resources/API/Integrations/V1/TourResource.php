@@ -60,7 +60,7 @@ class TourResource extends JsonResource
             'tour_label'           => $this->tour_label,
             'altitude_chart_desc'  => $this->altitude_chart_desc,
             'customCategory'       => $this->customCategory->groupBy('customTourCategory.title'),
-            'custom_tour_tabs'     => $this->customTourTabs?->map(function ($item) {
+            'custom_tour_data'     => $this->customTourTabs?->map(function ($item) {
                 return [
                     'title' => $item->tourTab->name,
                     'description' => $item->description? editorNodeToJson($item->description) : null,
