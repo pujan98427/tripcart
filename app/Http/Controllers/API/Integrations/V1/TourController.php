@@ -56,6 +56,9 @@ class TourController extends BaseApiController
                 $query->orderBy('order');
             },
             'customCategory.customTourCategory:id,title,icon',
+            'altitudeCharts.itinerary.infos.itineraryInfo' => function ($query) {
+                $query->whereIn('slug', ['trek-distance', 'trek-duration'])->where('status', true);
+            },
         ];
 
         if (!empty($withExtra)) {

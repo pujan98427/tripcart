@@ -1671,3 +1671,35 @@ if (!function_exists('editorNodeToJson')) {
         return null;
     }
 }
+
+
+
+
+if (!function_exists('editorNodeListToJson')) {
+    /**
+     * Converts the given Editor.js JSON description to an array or object, or null if invalid.
+     *
+     * @param string|array|object|null $description
+     * @return array|object|null
+     */
+    function editorNodeListToJson($description = null)
+    {
+        if (empty($description)) {
+            return null;
+        }
+
+        // If string, try to decode JSON
+        if (is_string($description)) {
+            $decoded = json_decode($description, true);
+            $blocks = collect($decoded['blocks'])->map(function ($block) {
+                return [
+                    'type' => $block['type'],
+                    'data' => $block['data'] ?? null
+                ];
+            });
+            return $blocks;
+        }
+
+        return null;
+    }
+}
