@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\API\Integrations\V1;
 
+use App\Models\Widget\AltitudeChartConfig;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -10,12 +11,9 @@ class TourResource extends JsonResource
     public function toArray(Request $request): array
     {
         $tripDefaultPrice = $this->prices->where('is_default', 1)->first();
-
         $galleries = $this->getGalleryImages($this);
-
         $multiPackagePricing = $this->getMultiPackagePricing($tripDefaultPrice);
         $groupDiscounts = $this->getGroupDiscounts();
-
         $tripGroupSizeTitles = optional($this->prices->first())->groupSizeTitles() ?? [];
         $includeExcludes = $this->formatIncludeExcludes();
         $hasIncludeExcludes = $includeExcludes &&
@@ -24,7 +22,7 @@ class TourResource extends JsonResource
                 $this->listHasItems($includeExcludes['excludes_list'] ?? null)
             );
 
-        return [            
+        return [
             'slug'                 => $this->slug,
             'name'                 => $this->name,
             'type'                 => $this->type,
@@ -37,9 +35,7 @@ class TourResource extends JsonResource
             'excerpt'              => $this->excerpt,
             'age_range'            => $this->age_range,
             'itinerary_title'      => $this->itinerary_title,
-            'itineraries'          => $this->itineraries->map(function ($item) {
-                return $this->formatItinerary($item);
-            }),
+            'itineraries'          => $this->itineraries->map(fn($item) => $this->formatItinerary($item)),
             'pricing'              => $this->formatPricing($tripDefaultPrice),
             'multiPackagePricing'  => $multiPackagePricing,
             'hasIncludeExcludes'   => $hasIncludeExcludes,
@@ -47,9 +43,7 @@ class TourResource extends JsonResource
             'faq_section_title'    => $this->faq_section_title,
             'faqs'                 => $this->faqFormat($this->faqs),
             'other_info'           => $this->other_info ? editorNodeToJson($this->other_info) : null,
-            'galleries'            => collect($galleries)->map(function ($gallery) {
-                return $this->formatGallery($gallery);
-            }),
+            'galleries'            => collect($galleries)->map(fn($gallery) => $this->formatGallery($gallery)),
             'groupDiscounts'       => $groupDiscounts,
             'cutOfDetail'          => $this->formatCutOfDetail(),
             'difficulty_level'     => $this->formatDifficultyLevel(),
@@ -58,14 +52,74 @@ class TourResource extends JsonResource
             'rating_reviews'       => $this->ratingReviews,
             'show_review'          => $this->show_review,
             'tour_label'           => $this->tour_label,
-            'altitude_chart_desc'  => $this->altitude_chart_desc,
             'customCategory'       => $this->customCategory->groupBy('customTourCategory.title'),
             'custom_tour_data'     => $this->customTourTabs?->map(function ($item) {
                 return [
                     'title' => $item->tourTab->name,
-                    'description' => $item->description? editorNodeToJson($item->description) : null,
+                    'description' => $item->description ? editorNodeToJson($item->description) : null,
                 ];
             }) ?? [],
+            'altitude_charts'      => $this->getAltitudeChart(),
+            'altitude_chart_desc'  => $this->altitude_chart_desc,
+        ];
+    }
+
+    protected function getAltitudeChart()
+    {
+        $altitudeChartConfigs = AltitudeChartConfig::select('position', 'theme_color', 'altitude_unit')
+            ->where(['agency_id' => $this->agency_id, 'is_enabled' => true])
+            ->first();
+
+        if (!$altitudeChartConfigs) {
+            return [];
+        }
+
+        $altitudeCharts = $this->altitudeCharts;
+        $dayGroups = [];
+
+        foreach ($altitudeCharts as $chart) {
+            if (empty($chart->locations)) continue;
+
+            $day = $chart->itinerary->day;
+            $dayGroups[$day] = $dayGroups[$day] ?? [];
+
+            $trekInfos = collect($chart->itinerary->infos);
+            $trekDistance = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-distance')?->value ?? '';
+            $trekDuration = $trekInfos->firstWhere('itineraryInfo.slug', 'trek-duration')?->value ?? '';
+
+            foreach ($chart->locations as $location) {
+                $dayGroups[$day][] = [
+                    'location'     => $location,
+                    'trekDistance' => $trekDistance,
+                    'trekDuration' => $trekDuration
+                ];
+            }
+        }
+
+        $mappedAltitudeChart = [];
+        foreach ($dayGroups as $day => $locations) {
+            $singleLocation = count($locations) === 1;
+            foreach ($locations as $item) {
+                $location = $item['location'];
+                if (!empty($location['name'])) {
+                    $xLabel = $this->type === 'single day'
+                        ? ($singleLocation ? "{$day}" : "{$day} {$location['name']}")
+                        : ($singleLocation ? "Day {$day}" : "Day {$day} {$location['name']}");
+
+                    $mappedAltitudeChart[] = [
+                        'x'        => $xLabel,
+                        'y'        => $location['altitude'],
+                        'place'    => $location['name'],
+                        'duration' => $item['trekDuration'],
+                        'distance' => $item['trekDistance'],
+                    ];
+                }
+            }
+        }
+
+        return [
+            'config'         => $altitudeChartConfigs,
+            'altitudeChart'  => $mappedAltitudeChart
         ];
     }
 
@@ -84,21 +138,17 @@ class TourResource extends JsonResource
     protected function getSinglePackageGroupDiscounts()
     {
         return $this->prices
-            ->filter(function ($price) {
-                return $price->groupDiscounts->isNotEmpty() && $price->TripPriceCategory;
-            })
+            ->filter(fn($price) => $price->groupDiscounts->isNotEmpty() && $price->TripPriceCategory)
             ->mapWithKeys(function ($price) {
                 $categoryLabel = $price->TripPriceCategory->label;
                 $discounts = $price->groupDiscounts
                     ->where('is_active', true)
-                    ->map(function ($groupDiscount) {
-                        return [
-                            'min_person' => $groupDiscount->min_person,
-                            'max_person' => $groupDiscount->max_person,
-                            'price'      => $groupDiscount->price,
-                            'group_name' => $groupDiscount->group_name,
-                        ];
-                    })->values();
+                    ->map(fn($groupDiscount) => [
+                        'min_person' => $groupDiscount->min_person,
+                        'max_person' => $groupDiscount->max_person,
+                        'price'      => $groupDiscount->price,
+                        'group_name' => $groupDiscount->group_name,
+                    ])->values();
                 return [$categoryLabel => $discounts];
             })
             ->toArray();
@@ -109,25 +159,23 @@ class TourResource extends JsonResource
         $groupDiscounts = [];
 
         $this->prices
-            ->filter(function ($price) {
-                return $price->groupDiscounts->isNotEmpty()
-                    && $price->tripPackage
-                    && $price->tripPriceCategory;
-            })
+            ->filter(fn($price) =>
+                $price->groupDiscounts->isNotEmpty()
+                && $price->tripPackage
+                && $price->tripPriceCategory
+            )
             ->each(function ($price) use (&$groupDiscounts) {
                 $packageSlug = $price->tripPackage->slug;
                 $categoryLabel = $price->tripPriceCategory->label;
 
                 $groupDiscounts[$packageSlug][$categoryLabel] = $price->groupDiscounts
                     ->where('is_active', true)
-                    ->map(function ($groupDiscount) {
-                        return [
-                            'min_person' => $groupDiscount->min_person,
-                            'max_person' => $groupDiscount->max_person,
-                            'price'      => $groupDiscount->price,
-                            'group_name' => $groupDiscount->group_name,
-                        ];
-                    })->values();
+                    ->map(fn($groupDiscount) => [
+                        'min_person' => $groupDiscount->min_person,
+                        'max_person' => $groupDiscount->max_person,
+                        'price'      => $groupDiscount->price,
+                        'group_name' => $groupDiscount->group_name,
+                    ])->values();
             });
 
         return $groupDiscounts;
@@ -139,9 +187,7 @@ class TourResource extends JsonResource
 
         if ($this->prices && $this->prices->isNotEmpty()) {
             $this->prices
-                ->filter(function ($price) {
-                    return $price->tripPackage && $price->tripPriceCategory;
-                })
+                ->filter(fn($price) => $price->tripPackage && $price->tripPriceCategory)
                 ->each(function ($price) use (&$multiPackagePricing, $tripDefaultPrice) {
                     if (
                         $price->trip_price_category_id &&
