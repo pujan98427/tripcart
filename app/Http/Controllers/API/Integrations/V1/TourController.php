@@ -59,6 +59,7 @@ class TourController extends BaseApiController
             'altitudeCharts.itinerary.infos.itineraryInfo' => function ($query) {
                 $query->whereIn('slug', ['trek-distance', 'trek-duration'])->where('status', true);
             },
+            'customTourTabs.tourTab:id,name',
         ];
 
         if (!empty($withExtra)) {

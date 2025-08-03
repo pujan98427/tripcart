@@ -24,7 +24,7 @@ class TourResource extends JsonResource
                 $this->listHasItems($includeExcludes['excludes_list'] ?? null)
             );
 
-        return [
+        return [            
             'slug'                 => $this->slug,
             'name'                 => $this->name,
             'type'                 => $this->type,
@@ -60,6 +60,12 @@ class TourResource extends JsonResource
             'tour_label'           => $this->tour_label,
             'altitude_chart_desc'  => $this->altitude_chart_desc,
             'customCategory'       => $this->customCategory->groupBy('customTourCategory.title'),
+            'custom_tour_tabs'     => $this->customTourTabs?->map(function ($item) {
+                return [
+                    'title' => $item->tourTab->name,
+                    'description' => $item->description? editorNodeToJson($item->description) : null,
+                ];
+            }) ?? [],
         ];
     }
 
