@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\API\Integrations\V1;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -20,6 +21,7 @@ class LeadResource extends JsonResource
             'email' => $this->email,
             'slug' => $this->slug,
             'other_details' => json_decode($this->other_details, true),
+            'date' => $this->date ? Carbon::parse($this->date)->format('Y-m-d H:i:s') : null,
         ];
     }
 }
