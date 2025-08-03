@@ -3,6 +3,7 @@
 namespace App\Http\Resources\API\Integrations\V1;
 
 use App\Models\Widget\AltitudeChartConfig;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -49,7 +50,15 @@ class TourResource extends JsonResource
             'difficulty_level'     => $this->formatDifficultyLevel(),
             'group_size_titles'    => $tripGroupSizeTitles,
             'custom_booking_link'  => $this->formatCustomBookingLink(),
-            'rating_reviews'       => $this->ratingReviews,
+            'rating_reviews'       => $this->ratingReviews?->map(fn($item) => [
+                    "type" => $item->type,
+                    "username" => $item->user->name ?? null,
+                    "rating" => $item->rating ?? null,
+                    "title" => $item->title ?? null,
+                    "description" => $item->description ?? null,
+                    "user_avatar" => $item->user_avatar ?? null,
+                    "review_time" => $item->review_time ? Carbon::parse($item->review_time)->format('Y-m-d H:i:s') : null,
+            ]),
             'show_review'          => $this->show_review,
             'tour_label'           => $this->tour_label,
             'customCategory'       => $this->customCategory->groupBy('customTourCategory.title'),
