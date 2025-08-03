@@ -16,7 +16,25 @@ class FormController extends BaseApiController
      */
     protected function formQuery()
     {
-        return Lead::where('agency_id', $this->agencyId());
+        $leadQuery = Lead::where('agency_id', $this->agencyId());
+
+        $type = request()->get('type');
+        switch ($type) {
+            case 'inquiry':
+                $leadQuery->whereHas('inquiryForm', function ($query) {
+                    $query->where('agency_id', $this->agencyId());
+                });
+                break;
+            case 'sold-out':
+                $leadQuery->whereHas('soldOutForm', function ($query) {
+                    $query->where('agency_id', $this->agencyId());
+                });
+                break;
+            default:
+                break;
+        }
+
+        return $leadQuery;
     }
 
     /**
@@ -26,9 +44,8 @@ class FormController extends BaseApiController
      */
     public function list()
     {
-        if(request()->has('code')){
-            return $this->show(request()->get('code'));
-        }
+        if(request()->has('code')) return $this->show(request()->get('code'));
+        
         $perPage = request()->get('per_page', 15);
         $leads = $this->formQuery()->paginate($perPage);
 
@@ -54,7 +71,7 @@ class FormController extends BaseApiController
     public function show($code)
     {
         $lead = $this->formQuery()
-            ->where('code', $code)
+            ->where('id', decode($code))
             ->first();
 
         if (!$lead) {
