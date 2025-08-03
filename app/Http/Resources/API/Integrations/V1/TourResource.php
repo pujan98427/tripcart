@@ -25,13 +25,12 @@ class TourResource extends JsonResource
 
         return [
             'slug'                 => $this->slug,
-            'name'                 => $this->name,
+            'title'                => $this->name,
             'type'                 => $this->type,
             'duration_type'        => $this->duration_type,
             'duration_value_day'   => $this->duration_value_day,
             'hours'                => $this->hours,
             'minutes'              => $this->minutes,
-            'title'                => $this->name,
             'description'          => $this->description ? editorNodeToJson($this->description) : null,
             'excerpt'              => $this->excerpt,
             'age_range'            => $this->age_range,
