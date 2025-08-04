@@ -47,7 +47,7 @@ class FormController extends BaseApiController
         if(request()->has('code')){
             return $this->show(request()->get('code'));
         }
-        if(!$this->hasAccessTo('form.view_all')){
+        if(!$this->hasAccessTo('enquiry_form.view_all')){
             return $this->errorResponse('You are not authorized to access this resource.', 403);
         }
         $perPage = request()->get('per_page', 15);
@@ -74,7 +74,7 @@ class FormController extends BaseApiController
      */
     public function show($code)
     {
-        if(!$this->hasAccessTo('form.view_one')){
+        if(!$this->hasAccessTo('enquiry_form.view_one')){
             return $this->errorResponse('You are not authorized to access this resource.', 403);
         }
         $lead = $this->formQuery()
