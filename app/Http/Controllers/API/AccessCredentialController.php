@@ -32,6 +32,13 @@ class AccessCredentialController extends BaseApiController
         return $this->successResponse(encode($plainApiSecret), 'Secret generated successfully.');
     }
 
+    public function generateApiKeyAndSecret()
+    {
+        $plainApiKey = Str::random(config('api_integrations.max_api_key_length', 32));
+        $plainApiSecret = Str::random(config('api_integrations.max_api_secret_length', 32));
+        return $this->successResponse(['api_key' => encode($plainApiKey), 'api_secret' => encode($plainApiSecret)], 'API Key and Secret generated successfully.');
+    }
+
     /**
      * List all API access credentials for the current agency.
      *

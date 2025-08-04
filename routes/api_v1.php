@@ -696,6 +696,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::prefix('api-access-credentials')->group(function () {
         Route::get('/access-type-lists', [AccessCredentialController::class, 'accessTypeLists']);
         Route::get('/generate-secret', [AccessCredentialController::class, 'generateSecret']);
+        Route::get('/generate-api-key-and-secret', [AccessCredentialController::class, 'generateApiKeyAndSecret']);
         Route::get('/', [AccessCredentialController::class, 'index']);
         Route::post('/', [AccessCredentialController::class, 'store']);
         Route::delete('/{id}', [AccessCredentialController::class, 'destroy']);

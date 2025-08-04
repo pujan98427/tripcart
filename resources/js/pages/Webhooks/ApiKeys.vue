@@ -25,6 +25,15 @@ const toast = createToaster();
 const showModal = ref(false);
 const isEditing = ref(false);
 const loading = ref(false);
+const loadingEffect = ref({
+    generateApiKeyAndSecret: false,
+    generateApiSecret: false,
+    createApiKey: false,
+    updateApiKey: false,
+    deleteApiKey: false,
+    fetchApiKeys: false,
+    fetchAccessTypeLists: false,
+});
 const apiKeys = ref([]);
 const selectedApiKey = ref(null);
 const accessTypeLists = ref([]);
@@ -55,24 +64,40 @@ const resetForm = () => {
 
 // Generate API Secret
 const generateApiSecret = async () => {
-    loading.value = true;
+    loadingEffect.value.generateApiSecret = true;
     try {
         const response = await fetch("/api/v1/api-access-credentials/generate-secret");
         const { data } = await response.json();
         formData.value.api_secret = data;
-        toast.success("API Secret generated successfully");
     } catch (error) {
         console.error("Error generating API secret:", error);
         toast.error("Error generating API secret");
     } finally {
-        loading.value = false;
+        loadingEffect.value.generateApiSecret = false;
     }
 };
 
+const generateApiKeyAndSecret = async () => {
+    loadingEffect.value.generateApiKeyAndSecret = true;
+    try {
+        const response = await fetch("/api/v1/api-access-credentials/generate-api-key-and-secret");
+        const { data } = await response.json();
+        formData.value.api_key = data.api_key;
+        formData.value.api_secret = data.api_secret;
+    } catch (error) {
+        console.error("Error generating API key and secret:", error);
+        toast.error("Error generating API key and secret");
+    } finally {
+        loadingEffect.value.generateApiKeyAndSecret = false;
+    }
+};
+
+
+
 // Fetch API Keys
 const fetchApiKeys = async () => {
+    loadingEffect.value.fetchApiKeys = true;
     try {
-        loading.value = true;
         const response = await fetch("/api/v1/api-access-credentials");
         const data = await response.json();
         apiKeys.value = data.data || [];
@@ -80,84 +105,22 @@ const fetchApiKeys = async () => {
         console.error("Error fetching API keys:", error);
         toast.error("Error fetching API keys");
     } finally {
-        loading.value = false;
+        loadingEffect.value.fetchApiKeys = false;
     }
 };
-
-// Create API Key
-const createApiKey = async () => {
-    try {
-        loading.value = true;
-        // Replace with actual API call
-        const response = await fetch("/api/v1/api-access-credentials", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({...formData.value})
-        });
-        
-        if (response.ok) {
-            toast.success("API Key created successfully");
-            showModal.value = false;
-            resetForm();
-            await fetchApiKeys();
-        } else {
-            throw new Error("Failed to create API key");
-        }
-    } catch (error) {
-        console.error("Error creating API key:", error);
-        toast.error("Error creating API key");
-    } finally {
-        loading.value = false;
-    }
-};
-
-// Update API Key
-const updateApiKey = async () => {
-    try {
-        loading.value = true;
-        // Replace with actual API call
-        const response = await fetch(`/api/v1/api-access-credentials/${selectedApiKey.value.id}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({...formData.value})
-        });
-        
-        if (response.ok) {
-            toast.success("API Key updated successfully");
-            showModal.value = false;
-            resetForm();
-            await fetchApiKeys();
-        } else {
-            throw new Error("Failed to update API key");
-        }
-    } catch (error) {
-        console.error("Error updating API key:", error);
-        toast.error("Error updating API key");
-    } finally {
-        loading.value = false;
-    }
-};
-
 // Delete API Key
 const deleteApiKey = async (id) => {
     if (!confirm("Are you sure you want to delete this API key?")) {
         return;
     }
-    
+    loadingEffect.value.deleteApiKey = true;
     try {
-        loading.value = true;
-        // Replace with actual API call
         const response = await fetch(`/api/v1/api-access-credentials/${id}`, {
             method: "DELETE"
-        });
-        
+        });        
         if (response.ok) {
-            toast.success("API Key deleted successfully");
             await fetchApiKeys();
+            toast.success("API Key deleted successfully");
         } else {
             throw new Error("Failed to delete API key");
         }
@@ -165,7 +128,7 @@ const deleteApiKey = async (id) => {
         console.error("Error deleting API key:", error);
         toast.error("Error deleting API key");
     } finally {
-        loading.value = false;
+        loadingEffect.value.deleteApiKey = false;
     }
 };
 
@@ -180,15 +143,43 @@ const editApiKey = (apiKey) => {
 // Add new API Key
 const addApiKey = () => {
     resetForm();
+    generateApiKeyAndSecret();
     showModal.value = true;
 };
 
 // Save API Key (create or update)
-const saveApiKey = () => {
+const saveApiKey = async () => {
+    if(formData.value.name == "" && formData.value.api_key == "" && formData.value.api_secret == ""){
+        toast.error("Please enter API key name, API key and API secret");
+        return;
+    }
+    let url = "/api/v1/api-access-credentials";
     if (isEditing.value) {
-        updateApiKey();
-    } else {
-        createApiKey();
+        url = `/api/v1/api-access-credentials/${selectedApiKey.value.uuid}`;
+    }
+
+    loadingEffect.value.createApiKey = true;
+    try {
+        const response = await fetch(url, {
+            method: isEditing.value ? "PUT" : "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({...formData.value})
+        });
+        
+        if (response.ok) {
+            toast.success(isEditing.value ? "API Key updated successfully" : "API Key created successfully");
+            await fetchApiKeys();
+            showModal.value = false;
+        } else {
+            throw new Error("Failed to update API key");
+        }
+    } catch (error) {
+        console.error(isEditing.value ? "Error updating API key:" : "Error creating API key:", error);
+        toast.error(isEditing.value ? "Error updating API key" : "Error creating API key");
+    } finally {
+        loadingEffect.value.createApiKey = false;
     }
 };
 
@@ -230,12 +221,15 @@ const isAllSelected = (category) => {
 
 // Fetch access type lists
 const fetchAccessTypeLists = async () => {
+    loadingEffect.value.fetchAccessTypeLists = true;
     try {
         const response = await fetch("/api/v1/api-access-credentials/access-type-lists");
         const data = await response.json();
         accessTypeLists.value = data.data || [];
     } catch (error) {
         console.error("Error fetching access type lists:", error);
+    } finally {
+        loadingEffect.value.fetchAccessTypeLists = false;
     }
 };
 
@@ -265,11 +259,12 @@ onMounted(async () => {
                         <Button
                             classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                             @click="addApiKey"
+                            :disabled="loadingEffect.generateApiKeyAndSecret"
                         >
                             <span class="inline-flex">
                                 <AddSvg />
                             </span>
-                            Add API Key
+                            {{ loadingEffect.generateApiKeyAndSecret ? 'Generating...' : 'Add API Key' }}
                         </Button>
                       
                     </div>
@@ -281,7 +276,7 @@ onMounted(async () => {
                     class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden mt-4"
                 >
                 
-                    <TableLoader v-if="loading" />
+                    <TableLoader v-if="loadingEffect.fetchApiKeys" />
                 
                     <EmptyCase v-else-if="apiKeys.length === 0"
                         :title="'No API Keys found'"
@@ -520,11 +515,11 @@ onMounted(async () => {
                     <div class="border-b border-base-30"></div>
                     <div class="flex gap-3">
                         <Button
-                            :disabled="loading"
+                            :disabled="loadingEffect.createApiKey || loadingEffect.updateApiKey"
                             class="px-6 py-2 flex items-center gap-1"
                             type="submit"
                         >
-                            <span v-if="loading" class="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></span>
+                            <span v-if="loadingEffect.createApiKey || loadingEffect.updateApiKey" class="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></span>
                             {{ isEditing ? 'Update' : 'Save' }}
                         </Button>
                       
