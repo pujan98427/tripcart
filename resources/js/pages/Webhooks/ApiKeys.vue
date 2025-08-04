@@ -238,19 +238,6 @@ const isAllSelected = (category) => {
     );
 };
 
-// Get selected events for API
-const getSelectedEvents = () => {
-    // const selectedEvents = [];
-    // Object.keys(formData.access_type_lists).forEach(category => {
-    //     formData.access_type_lists[category].events.forEach(event => {
-    //         if (event.checked) {
-    //             selectedEvents.push(event.event);
-    //         }
-    //     });
-    // });
-    // return selectedEvents;
-};
-
 // Fetch access type lists
 const fetchAccessTypeLists = async () => {
     try {
