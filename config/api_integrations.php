@@ -59,10 +59,6 @@ return [
                     'event' => 'enquiry_form.view_one',
                 ],
                 [
-                    'title' => 'View enquiry form submissions',
-                    'event' => 'enquiry_form.view_submissions',
-                ],
-                [
                     'title' => 'View all enquiry forms',
                     'event' => 'enquiry_form.view_all',
                 ],
