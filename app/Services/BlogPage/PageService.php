@@ -38,7 +38,6 @@ class PageService
     public static function getSlugFromParents(BlogPage $blogPage): string
     {
         $slugs = self::getAncestors($blogPage)->pluck('slug')->implode('/');
-        \Log::info("Slugs: $slugs");
         return $slugs;
     }
 
@@ -63,24 +62,5 @@ class PageService
         }
 
         return $ancestors;
-    }
-
-    /**
-     * Recursively fetch all descendants (children, grandchildren, etc.)
-     *
-     * @param BlogPage $page
-     * @return \Illuminate\Support\Collection
-     */
-    public static function getAllDescendants(BlogPage $page)
-    {
-        $descendants = collect();
-
-        $children = BlogPage::where('parent_id', $page->id)->get();
-        foreach ($children as $child) {
-            $descendants->push($child);
-            $descendants = $descendants->merge(self::getAllDescendants($child));
-        }
-
-        return $descendants;
     }
 }
