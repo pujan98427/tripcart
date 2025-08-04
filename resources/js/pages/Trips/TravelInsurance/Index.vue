@@ -21,10 +21,10 @@ const travelInsurancePlans = ref<TravelInsurancePlan[]>([
     {
         id: 1,
         agencyId: 1,
-        title: "Basic SafeTrip Plan",
+        title: "Provide flexible lodging options short description",
         price: 100,
-        shortDescription: "",
-        pricingType: "",
+        shortDescription: "Short Description",
+        pricingType: "fixed",
         fixedPrice: 0,
         percentage: 0,
         coverageDetails: {},
@@ -35,8 +35,8 @@ const travelInsurancePlans = ref<TravelInsurancePlan[]>([
         agencyId: 1,
         title: "Premium Voyager Plan",
         price: 200,
-        shortDescription: "",
-        pricingType: "",
+        shortDescription: "Provide flexible lodging options to suit every guest's preference. From budget to luxury, let customers upgrade their experience at checkout and increase your revenue with upsells. You can add accommodation from global accommodation setting.",
+        pricingType: "percentage",
         fixedPrice: 0,
         percentage: 0,
         coverageDetails: {},
@@ -230,7 +230,7 @@ const deleteInsurancePlan = (id: number) => {
                         <draggable
                             v-model="localInsuranceOrder"
                             tag="div"
-                            class="p-3 space-y-6"
+                            class="space-y-6"
                             item-key="id"
                             handle=".handle"
                             @update="arrangeInsurance"
