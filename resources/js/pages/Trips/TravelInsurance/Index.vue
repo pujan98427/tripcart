@@ -246,13 +246,13 @@ onMounted(async () => {
                             @update="arrangeInsurance"
                             @end="drag = false"
                             @start="drag = true"
+                            animation="200"
                         >
                             <template #item="{ element: column, index }">
                                 <transition-group
                                     tag="div"
                                     class="space-y-3"
                                     name="slide-up"
-                                    :animation="200"
                                     appear
                                     :key="column.id"
                                 >
