@@ -12,17 +12,9 @@ import {
     TripTravelInsurance,
     TravelInsurancePlan,
     TravelInsuranceType,
+    InsuranceOrder,
 } from "@/services/travelInsurance/type";
 import InsurancePlan from "./component/InsurancePlan.vue";
-
-const tripTravelInsurance = ref<TripTravelInsurance>({
-    id: 0,
-    insuranceMandatory: false,
-    insuranceType: "predefined",
-    selectedInsurance: [1],
-});
-
-console.log(tripTravelInsurance.value.selectedInsurance, 'asdfas');
 
 const travelInsurancePlans = ref<TravelInsurancePlan[]>([
     {
@@ -37,16 +29,40 @@ const travelInsurancePlans = ref<TravelInsurancePlan[]>([
         coverageDetails: {},
         label: "",
     },
+    {
+        id: 2,
+        agencyId: 1,
+        title: "Premium Voyager Plan",
+        price: 200,
+        shortDescription: "",
+        pricingType: "",
+        fixedPrice: 0,
+        percentage: 0,
+        coverageDetails: {},
+        label: "",
+    },
 ]);
+
+const tripTravelInsurance = ref<TripTravelInsurance>({
+    id: 0,
+    insuranceMandatory: false,
+    insuranceType: "predefined",
+    selectedInsurance: [],
+    insuranceOrder: [],
+});
 
 const selectedInsurance = computed(() => {
     return travelInsurancePlans.value.filter((plan) => tripTravelInsurance.value.selectedInsurance.includes(plan.id));
 });
 
+
 const travelInsuranceTypeOptions: TravelInsuranceType[] = [
     { id: "predefined", value: "predefined", label: "Predefined" },
     { id: "affiliate_link", value: "affiliate_link", label: "Affiliate Link" },
 ];
+const arrangeInsurance = (newInsuranceOrder: InsuranceOrder[]) => {
+    tripTravelInsurance.value.insuranceOrder = newInsuranceOrder;
+}
 </script>
 
 <template>
@@ -184,9 +200,11 @@ const travelInsuranceTypeOptions: TravelInsuranceType[] = [
                         </div>
                     </div>
                     <div class="p-4 space-y-6">
-                        <template v-for="insurance in selectedInsurance" :key="insurance.id">
-                            <InsurancePlan :insurance="insurance" />
-                        </template>
+                        <InsurancePlan
+                            :selectedInsurance="selectedInsurance"
+                            :insuranceOrder="selectedInsurance.map((plan) => ({ id: plan.id }))"
+                            @arrangeInsurance="arrangeInsurance"
+                        />
                     </div>
                 </div>
             </div>
