@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\BlogPage;
 use App\Models\Agency;
-use App\Models\FeatureRedirection;
 use App\Services\BlogPage\PageService;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -18,23 +17,33 @@ class BlogPageParentRedirectionSeeder extends Seeder
     public function run(): void
     {
         $pages = BlogPage::whereNotNull('parent_id')->get();
+
         foreach ($pages as $page) {
-            $parentSlug = PageService::getSlugFromParents($page);
-            if($page->parent_id){
-                $oldParentSlug = $page->parent->slug;
-                if($oldParentSlug !== $parentSlug){
-                    $agency = Agency::with(['feature', 'feature.redirections'])->find($page->agency_id);
-                    $fromUrl = $this->getFullUrl($agency, $page->slug, $oldParentSlug);
-                    $toUrl = $this->getFullUrl($agency, $page->slug, $parentSlug);
-                    $redirection = $this->buildRedirection($fromUrl, $toUrl);
-                    $this->handleRedirectionCreation($redirection, $agency);
-                } else if($oldParentSlug && $parentSlug &&$oldParentSlug === $parentSlug){
-                    $agency = Agency::with(['feature', 'feature.redirections'])->find($page->agency_id);
-                    $fromUrl = $this->getFullUrl($agency, $page->slug);
-                    $toUrl = $this->getFullUrl($agency, $page->slug, $parentSlug);
-                    $redirection = $this->buildRedirection($fromUrl, $toUrl);
-                    $this->handleRedirectionCreation($redirection, $agency);
-                }
+            $agency = Agency::with(['feature', 'feature.redirections'])->find($page->agency_id);
+            if (!$agency || !$page->parent_id) {
+                continue;
+            }
+
+            $oldParentSlug = $page->parent->slug ?? null;
+            $newParentSlug = PageService::getSlugFromParents($page);
+
+            // Skip if no valid slugs to compare
+            if (!$oldParentSlug || !$newParentSlug) {
+                continue;
+            }
+
+            // Only use oldParentSlug in fromUrl if it differs from newParentSlug
+            $fromUrl = $this->getFullUrl(
+                $agency,
+                $page->slug,
+                $oldParentSlug !== $newParentSlug ? $oldParentSlug : null
+            );
+
+            $toUrl = $this->getFullUrl($agency, $page->slug, $newParentSlug);
+
+            if ($fromUrl !== $toUrl) {
+                $redirection = $this->buildRedirection($fromUrl, $toUrl);
+                $this->handleRedirectionCreation($redirection, $agency);
             }
         }
     }
