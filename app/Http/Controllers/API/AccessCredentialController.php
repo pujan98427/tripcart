@@ -19,8 +19,10 @@ class AccessCredentialController extends BaseApiController
     public function accessTypeLists(): JsonResponse
     {
         try {
-            $accessTypeLists = config('api_integrations.access_type_lists', []);
-            return $this->successResponse($accessTypeLists, 'Access type lists fetched successfully.');
+            return $this->successResponse([
+                'max_keys' => config('api_integrations.max_api_keys', 5),
+                'lists' => config('api_integrations.access_type_lists', []),
+            ], 'Access type lists fetched successfully.');
         } catch (Exception $e) {
             return $this->errorResponse(
                 'Failed to fetch access type lists.',

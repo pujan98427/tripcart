@@ -41,6 +41,7 @@ const loadingEffect = ref({
 const apiKeys = ref<any[]>([]);
 const selectedApiKey = ref<any>(null);
 const accessTypeLists = ref<any[]>([]);
+const maxKeys = ref<number>(5);
 
 const formData = ref({
   name: "",
@@ -213,7 +214,8 @@ async function fetchAccessTypeListsData() {
   loadingEffect.value.fetchAccessTypeLists = true;
   try {
     const { data } = await getAccessTypeLists();
-    accessTypeLists.value = data.data || [];
+    accessTypeLists.value = data.data.lists || [];
+    maxKeys.value = data.data.max_keys || 5;
   } catch (error) {
     console.error("Error fetching access type lists:", error);
   } finally {
@@ -241,7 +243,7 @@ onMounted(async () => {
             <Button
               classes="py-[11px] gap-2 inline-flex px-6 text-sm"
               @click="handleAddApiKey"
-              :disabled="loadingEffect.generateApiKeyAndSecret"
+              :disabled="loadingEffect.generateApiKeyAndSecret || apiKeys.length >= maxKeys"
             >
               <span class="inline-flex">
                 <AddSvg />
