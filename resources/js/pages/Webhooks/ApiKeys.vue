@@ -204,10 +204,20 @@ const saveApiKey = () => {
 
 // Toggle event category
 const toggleEventCategory = (category) => {
-    // const allChecked = formData.access_type_lists[category].events.every(event => event.checked);
-    // formData.access_type_lists[category].events.forEach(event => {
-    //     event.checked = !allChecked;
-    // });
+    const events = accessTypeLists.value[category].events.map(event => event.event);
+    const allSelected = events.every(event =>
+        formData.value.access_type.includes(event)
+    );
+    if (allSelected) {
+        formData.value.access_type = formData.value.access_type.filter(
+            event => !events.includes(event)
+        );
+    } else {
+        formData.value.access_type = Array.from(new Set([
+            ...formData.value.access_type,
+            ...events
+        ]));
+    }
 };
 
 // Toggle individual event
