@@ -18,6 +18,21 @@ abstract class BaseApiController extends Controller
     }
 
     /**
+     * Get the access type associated with the current request.
+     *
+     * @return array|null
+     */
+    protected function accessType(): array|null
+    {
+        return request()->attributes->get('access_type');
+    }
+
+    protected function hasAccessTo(string $accessType): bool
+    {
+        return in_array($accessType, $this->accessType());
+    }
+
+    /**
      * Return a standardized success JSON response.
      *
      * @param  mixed   $data

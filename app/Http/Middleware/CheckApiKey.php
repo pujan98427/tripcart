@@ -40,6 +40,7 @@ class CheckApiKey
         }
 
         $request->attributes->set('agency_id', $credential->agency_id);
+        $request->attributes->set('access_type', $credential->access_type);
 
         return $next($request);
     }

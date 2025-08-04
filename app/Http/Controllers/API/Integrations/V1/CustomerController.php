@@ -46,8 +46,15 @@ class CustomerController extends BaseApiController
      */
     public function list()
     {
+        
         if(request()->has('email')){
+            if(!$this->hasAccessTo('customer.view_one')){
+                return $this->errorResponse('You are not authorized to access this resource.', 403);
+            }
             return $this->show(request()->get('email'));
+        }
+        if(!$this->hasAccessTo('customer.view_all')){
+            return $this->errorResponse('You are not authorized to access this resource.', 403);
         }
         $perPage = request()->get('per_page', 15);
         $customers = $this->customerQuery()->paginate($perPage);
@@ -73,6 +80,9 @@ class CustomerController extends BaseApiController
      */
     public function show($email)
     {
+        if(!$this->hasAccessTo('customer.view_one')){
+            return $this->errorResponse('You are not authorized to access this resource.', 403);
+        }
         $customer = $this->customerQuery()->where('email', $email)->first();
 
         if (!$customer) {
