@@ -199,22 +199,10 @@ class BulkImportRedirectionService
                 $scheme = $parsedUrl['scheme'] ?? 'http';
                 $host = $parsedUrl['host'] ?? '';
                 $newToUrl = "$scheme://$host/$cleanPath/";
-                // $newToUrl = $finalUrl;
             }
 
             if($newToUrl && $newToUrl !== $toUrl){
-                // $feature->redirections()->create([
-                //     'agency_id' => $agency->id,
-                //     'feature_id' => $feature->id,
-                //     'from' => $toUrl,
-                //     'to' => $newToUrl,
-                //     'type' => json_encode([
-                //         'name' => "301 - Permanent Redirect",
-                //         'value' => "301" 
-                //     ]),
-                // ]);
                 self::handleRedirectionCreation(self::buildRedirection($toUrl, $newToUrl));
-                
             }
         }
     }
@@ -261,11 +249,9 @@ class BulkImportRedirectionService
             }
         }
 
-        \Log::info($redirection['from'] . ' - ' . $redirection['to']);
         if($redirection['from'] === $redirection['to']){
             return;
         }
-        // return;
         // Create the redirection
         $feature->redirections()->create([
             'agency_id' => $agency->id,

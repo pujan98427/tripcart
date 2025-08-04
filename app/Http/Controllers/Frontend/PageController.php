@@ -139,7 +139,7 @@ class PageController extends Controller
     public function show(Request $request, $any)
     {
         $segments            = explode('/', trim($any, '/'));
-        $slug                 = end($segments);
+        $slug                = end($segments);
         $agency              = agency();
         $seo                 = data_get($agency, "seo");
 

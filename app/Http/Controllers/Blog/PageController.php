@@ -88,14 +88,15 @@ class PageController extends Controller
     public function update(PageRequest $request, string $slug): JsonResponse
     {
         $blogPage                   = BlogPage::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
+        if(!$blogPage){
+            return ApiResponse::error([], 'Blog page not found');
+        }
         $validatedData              = $request->validated();
         $validatedData["agency_id"] = userAgency('id');
 
         $isSameParent = $request->parent_id && $blogPage->parent_id && $request->parent_id === $blogPage->parent_id;
         $parentChanged = $blogPage->parent_id !== $request->parent_id;
         $slugChanged = $blogPage->slug !== $validatedData['slug'];
-
-        
         // If the slug is changed and is a parent of another page        
         if (
             BlogPage::where('parent_id', $blogPage->id)->exists()
@@ -121,6 +122,7 @@ class PageController extends Controller
 
         $blogPage->update($validatedData);
 
+        // Return the parent slug with the updated slug
         $blogPage->parentSlug = PageService::getSlugFromParents($blogPage);
 
         if ($request->filled('gallery_id') &&( $request->gallery_id !== $blogPage->galleries->first()?->id)) {
@@ -266,7 +268,7 @@ class PageController extends Controller
      * @param bool $isSameParent
      * @return void
      */
-    public function handleRedirectionForParentChange(Request $request, BlogPage $blogPage, array $validatedData, bool $isSameParent = false)
+    public function handleRedirectionForParentChange(Request $request, BlogPage $blogPage, array $validatedData, bool $isSameParent = false): void
     {
         $originalFullPath = $this->getParentSlug($blogPage);
 
@@ -282,6 +284,7 @@ class PageController extends Controller
         if ($originalFullPath !== $newFullPath) {
             BulkImportRedirectionService::addRedirectionForParentOrSlugChange($originalFullPath, $newFullPath);
         }
+        // If the parent is changed, add a redirection for the new parent with changes in existing urls where the parent is changed
         if(!$isSameParent){
             $oldFullSlug = $this->getParentSlug($blogPage);
             $newFullSlug = $this->getParentSlug($simulatedPage);
