@@ -31,7 +31,7 @@ const travelInsurancePlans = ref<TravelInsurancePlan[]>([
         fixedPrice: 0,
         percentage: 0,
         coverageDetails: {},
-        label: "",
+        label: "Recommended",
     },
     {
         id: 2,
@@ -207,7 +207,7 @@ onMounted(async () => {
                 </div>
             </div>
             <div class="small-v-scroll overflow-x-auto overflow-y-hidden">
-                <div class="min-w-[1024px] border border-base-30 rounded-lg">
+                <div class="min-w-[960px] border border-base-30 rounded-lg">
                     <div class="rounded-lg bg-base-20 py-3">
                         <div class="flex justify-between items-center">
                             <div class="flex-1 min-w-0 pl-6 ml-12">
@@ -238,8 +238,8 @@ onMounted(async () => {
                     </div>
                     <div class="p-4 space-y-6">
                         <draggable
+                            v-if="localInsuranceOrder.length > 0"
                             v-model="localInsuranceOrder"
-                            tag="div"
                             class="space-y-6"
                             item-key="id"
                             handle=".handle"
@@ -268,6 +268,11 @@ onMounted(async () => {
                                 </transition-group>
                             </template>
                         </draggable>
+                        <div v-else class="flex items-center justify-center h-full">
+                            <div class="text-base-70 text-sm font-medium">
+                                No Travel Insurance Plan Added
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

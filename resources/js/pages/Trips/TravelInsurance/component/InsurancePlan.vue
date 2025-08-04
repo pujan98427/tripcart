@@ -144,6 +144,7 @@ const togglePlanDetails = ref(false);
                     </div>
                     <div class="flex-1">
                         <Input
+                            v-model="props.insurancePlan.label"
                             id="travel-plan-label"
                             class="w-full"
                             placeholder="Label"
