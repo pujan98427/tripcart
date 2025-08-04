@@ -36,7 +36,11 @@ export type TripTravelInsurance = {
     selectedInsurances: number[];
     insuranceOrder: InsuranceOrder[];
     defaultInsurance: string;
+    affiliateLink: string;
+    affiliateDescription: string;
+    affiliateLabel: string;
 } 
+
 export type InsuranceOrder = {
     id: number;
 }
