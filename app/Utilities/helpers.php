@@ -1000,7 +1000,7 @@ if (!function_exists('setGeoLocation')) {
             $redisService = new ClientRedisService;
 
             if (isset($data['country_code'])) {
-                Log::info('countryCode: ' . $data['country_code']);
+                Log::info('countryCode: ' . $data['country_code']. ' for IP: ' . $ip);
                 $currencies = $redisService->get('currencies');
 
                 if (!$currencies) {
