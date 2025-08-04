@@ -43,11 +43,10 @@ const togglePlanDetails = ref(false);
         </div>
         <div class="flex-1 min-w-0 pr-2">
             <Input
-                :value="props.insurancePlan.shortDescription"
-                :placeholder="props.insurancePlan.shortDescription"
+                v-model="props.insurancePlan.shortDescription"
+                placeholder="Short Description"
                 type="string"
                 class="w-full"
-                disabled
             />
         </div>
         <div class="flex-shrink-0 max-w-[224px] px-5">
@@ -61,10 +60,9 @@ const togglePlanDetails = ref(false);
                     {{ props.currency }}
                 </span>
                 <Input
+                    v-model="props.insurancePlan.price"
                     class="w-full border-transparent h-[42px] remove-spin-button"
                     type="number"
-                    :value="props.insurancePlan.price"
-                    disabled
                 />
                 <span
                     v-if="props.insurancePlan.pricingType === 'percentage'"
