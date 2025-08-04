@@ -541,6 +541,15 @@ let routes = [
         },
     },
     {
+        path: "/app/api-keys",
+        name: "api-keys",
+        component: importPageFromDir("Webhooks", "ApiKeys"),
+        meta: {
+            title: "API Keys",
+            auth: true,
+        },
+    },
+    {
         path: "/:pathMatch(.*)*",
         name: "NotFound",
     },
