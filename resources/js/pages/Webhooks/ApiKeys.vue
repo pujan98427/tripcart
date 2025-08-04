@@ -66,7 +66,7 @@ async function handleGenerateApiSecret() {
   loadingEffect.value.generateApiSecret = true;
   try {
     const { data } = await generateApiSecretService();
-    formData.value.api_secret = data;
+    formData.value.api_secret = data.data;
   } catch (error) {
     console.error("Error generating API secret:", error);
     toast.error("Error generating API secret");
@@ -79,8 +79,8 @@ async function handleGenerateApiKeyAndSecret() {
   loadingEffect.value.generateApiKeyAndSecret = true;
   try {
     const { data } = await generateApiKeyAndSecretService();
-    formData.value.api_key = data.api_key;
-    formData.value.api_secret = data.api_secret;
+    formData.value.api_key = data.data.api_key;
+    formData.value.api_secret = data.data.api_secret;
   } catch (error) {
     console.error("Error generating API key and secret:", error);
     toast.error("Error generating API key and secret");

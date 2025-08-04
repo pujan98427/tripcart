@@ -30,14 +30,14 @@ class AccessCredentialController extends BaseApiController
     public function generateSecret()
     {
         $plainApiSecret = Str::random(config('api_integrations.max_api_secret_length', 32));
-        return $this->successResponse(encode($plainApiSecret), 'Secret generated successfully.');
+        return $this->successResponse($plainApiSecret, 'Secret generated successfully.');
     }
 
     public function generateApiKeyAndSecret()
     {
         $plainApiKey = Str::random(config('api_integrations.max_api_key_length', 32));
         $plainApiSecret = Str::random(config('api_integrations.max_api_secret_length', 32));
-        return $this->successResponse(['api_key' => encode($plainApiKey), 'api_secret' => encode($plainApiSecret)], 'API Key and Secret generated successfully.');
+        return $this->successResponse(['api_key' => $plainApiKey, 'api_secret' => $plainApiSecret], 'API Key and Secret generated successfully.');
     }
 
     /**
@@ -67,8 +67,8 @@ class AccessCredentialController extends BaseApiController
     public function store(AccessCredentialRequest $request)
     {
         try {
-            $request->validated();
             $accessCredential = AccessCredential::create([
+                'uuid' => Str::uuid(),
                 'agency_id' => $this->userAgencyId(),
                 'name' => $request->name,
                 'access_type' => $request->access_type,
