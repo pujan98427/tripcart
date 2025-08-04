@@ -1,2 +1,0 @@
-import{_ as o}from"./SelectedReviewList.vue_vue_type_script_setup_true_lang-07a8f296-1753959336199.js";import"./app-a9308a6c-1753959336199.js";import"./preload-helper-f61836a9-1753959336199.js";import"./_commonjsHelpers-de833af9-1753959336199.js";import"./DeleteSvg-ddfe3c1e-1753959336199.js";import"./GoogleRating-659258a6-1753959336199.js";import"./StarSvg.vue_vue_type_script_setup_true_lang-549223b8-1753959336199.js";import"./GoogleFullSvg-5f7c5b14-1753959336199.js";export{o as default};
-//# sourceMappingURL=SelectedReviewList-96224f8a-1753959336199.js.map
