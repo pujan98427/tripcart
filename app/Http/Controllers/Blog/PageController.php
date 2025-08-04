@@ -258,33 +258,6 @@ class PageController extends Controller
     }
 
     /**
-     * Handle redirection for parent change
-     * @param Request $request
-     * @param BlogPage $blogPage
-     * @return void
-     */
-    public function handleRedirectionForParentChangeOld(Request $request, BlogPage $blogPage, $validatedData, $isSameParent = false)
-    {
-        $parentSlug = null;
-        $oldParentSlug = null;
-        if($isSameParent){
-            $parentSlug = $blogPage->parent->slug;
-            BulkImportRedirectionService::addRedirectionForParentOrSlugChange($blogPage->slug, $validatedData['slug'], $parentSlug, true, $parentSlug);
-        }else {
-            // TODO:: work on the redirection when  parent or slug is changed
-            if ($request->parent_id) {
-                $parent = BlogPage::find($request->parent_id);
-                $parentSlug = $parent?->slug;
-            }
-            if ($blogPage->parent_id) {
-                $oldParentSlug = $blogPage->parent->slug;
-            }
-            $parentChanged = (is_null($blogPage->parent_id) && !is_null($request->parent_id)) || ((!is_null($blogPage->parent_id) && $blogPage->parent_id != $request->parent_id));
-            BulkImportRedirectionService::addRedirectionForParentOrSlugChange($blogPage->slug, $validatedData['slug'], $parentSlug, $parentChanged, $oldParentSlug);
-        }
-    }
-
-    /**
      * Handle redirection for parent or slug change
      *
      * @param Request $request
@@ -311,11 +284,8 @@ class PageController extends Controller
         }
         if(!$isSameParent){
             $oldFullSlug = $this->getParentSlug($blogPage);
-            \Log::info("Old Full Slug: " . $oldFullSlug);
             $newFullSlug = $this->getParentSlug($simulatedPage);
-            \Log::info("New Full Slug: " . $newFullSlug);
             BulkImportRedirectionService::addRedirectionForNewHost($oldFullSlug, $newFullSlug);
-            // BulkImportRedirectionService::addRedirectionForParentOrSlugChange($oldFullSlug, $newFullSlug);
         }
     }
 

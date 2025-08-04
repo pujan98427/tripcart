@@ -150,21 +150,6 @@ class BulkImportRedirectionService
     }
 
     // Remove this if the other function is working
-    public static function addRedirectionForParentOrSlugChangeOld($oldSlug, $newSlug, $newParentSlug, $isParentChanged = true, $oldParentSlug = null)
-    {
-        // If the parent is changed, and there was an old parent, set oldUrl using oldParentSlug
-        $oldUrl = self::getFullUrl($oldParentSlug, $oldSlug);
-        $newUrl = self::getFullUrl($isParentChanged ? $newParentSlug : null, $newSlug);
-
-        self::handleRedirectionCreation(self::buildRedirection($oldUrl, $newUrl));
-
-        // Check if any redirection with just slug update exists, then update the redirection urls
-        $tempToUrl = self::getFullUrl(null, $newSlug);
-        if ($tempToUrl !== $newUrl) {
-            self::handleRedirectionCreation(self::buildRedirection($tempToUrl, $newUrl));
-        }
-    }
-
     public static function addRedirectionForParentOrSlugChange($oldFullPath, $newFullPath)
     {
         self::handleRedirectionCreation(self::buildRedirection(self::getFullUrl(null, $oldFullPath), self::getFullUrl(null, $newFullPath)));
