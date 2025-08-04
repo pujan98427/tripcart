@@ -20,7 +20,6 @@ class CurrencySwitcher extends Component
     public function mount()
     {
         $this->selectedCurrencyKey = sessionID()."-selected-currency";
-        Log::info('selectedCurrencyKey: ' . $this->selectedCurrencyKey);
         $agency = userAgency() ?? agency();
         $currencySetting = $agency ? $agency->currencySetting : null;
         $this->displayCurrencySwitcher = $currencySetting->display_currency_switcher ?? false;
