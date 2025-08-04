@@ -699,6 +699,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('/generate-api-key-and-secret', [AccessCredentialController::class, 'generateApiKeyAndSecret']);
         Route::get('/', [AccessCredentialController::class, 'index']);
         Route::post('/', [AccessCredentialController::class, 'store']);
+        Route::patch('/{uuid}', [AccessCredentialController::class, 'update']);
         Route::delete('/{id}', [AccessCredentialController::class, 'destroy']);
     });
 });

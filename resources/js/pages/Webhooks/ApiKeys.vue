@@ -149,31 +149,49 @@ const addApiKey = () => {
 
 // Save API Key (create or update)
 const saveApiKey = async () => {
-    if(formData.value.name == "" && formData.value.api_key == "" && formData.value.api_secret == ""){
+    // Improved validation: require all three fields, not just all empty
+    if (!formData.value.name || !formData.value.api_key || !formData.value.api_secret) {
         toast.error("Please enter API key name, API key and API secret");
         return;
     }
     let url = "/api/v1/api-access-credentials";
+    let method = "POST";
     if (isEditing.value) {
         url = `/api/v1/api-access-credentials/${selectedApiKey.value.uuid}`;
+        method = "PATCH";
     }
 
     loadingEffect.value.createApiKey = true;
     try {
         const response = await fetch(url, {
-            method: isEditing.value ? "PUT" : "POST",
+            method: method,
             headers: {
                 "Content-Type": "application/json",
+                "X-Requested-With": "XMLHttpRequest",
             },
-            body: JSON.stringify({...formData.value})
+            credentials: "same-origin", 
+            body: JSON.stringify({ ...formData.value })
         });
-        
+
+        if (response.status === 419) {
+            toast.error("Session expired or CSRF token missing. Please refresh the page and try again.");
+            return;
+        }
+
         if (response.ok) {
             toast.success(isEditing.value ? "API Key updated successfully" : "API Key created successfully");
             await fetchApiKeys();
             showModal.value = false;
         } else {
-            throw new Error("Failed to update API key");
+            // Try to extract error message from response
+            let errorMsg = "Failed to update API key";
+            try {
+                const errorData = await response.json();
+                if (errorData && errorData.message) {
+                    errorMsg = errorData.message;
+                }
+            } catch (e) {}
+            throw new Error(errorMsg);
         }
     } catch (error) {
         console.error(isEditing.value ? "Error updating API key:" : "Error creating API key:", error);

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Http\Requests\API\AccessCredentialRequest;
 use App\Http\Resources\API\AccessCredentialResource;
 use App\Models\AccessCredential;
 use Exception;
@@ -58,6 +59,57 @@ class AccessCredentialController extends BaseApiController
         } catch (Exception $e) {
             return $this->errorResponse(
                 'Failed to fetch access credentials.',
+                $this->errorCode($e)
+            );
+        }
+    }
+
+    public function store(AccessCredentialRequest $request)
+    {
+        try {
+            $request->validated();
+            $accessCredential = AccessCredential::create([
+                'agency_id' => $this->userAgencyId(),
+                'name' => $request->name,
+                'access_type' => $request->access_type,
+                'api_key' => $request->api_key,
+                'api_secret' => $request->api_secret,
+            ]);
+            return $this->successResponse(
+                new AccessCredentialResource($accessCredential),
+                'Access credential created successfully.'
+            );
+        } catch (Exception $e) {
+            return $this->errorResponse(
+                'Failed to create access credential.',
+                $this->errorCode($e)
+            );
+        }
+    }
+
+    public function update(AccessCredentialRequest $request, $uuid)
+    {
+        try {
+            $accessCredential = AccessCredential::where('uuid', $uuid)->first();
+            if (!$accessCredential) {
+                return $this->errorResponse(
+                    'Access credential not found.',
+                    $this->errorCode(new Exception('Access credential not found.'))
+                );
+            }
+            $accessCredential->update([
+                'name' => $request->name,
+                'access_type' => $request->access_type,
+                'api_key' => $request->api_key,
+                'api_secret' => $request->api_secret,
+            ]);
+            return $this->successResponse(
+                new AccessCredentialResource($accessCredential),
+                'Access credential updated successfully.'
+            );
+        } catch (Exception $e) {
+            return $this->errorResponse(
+                'Failed to update access credential.',
                 $this->errorCode($e)
             );
         }
