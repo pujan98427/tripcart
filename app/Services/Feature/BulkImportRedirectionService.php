@@ -149,7 +149,8 @@ class BulkImportRedirectionService
         self::handleRedirectionCreation($redirection);
     }
 
-    public static function addRedirectionForParentOrSlugChange($oldSlug, $newSlug, $newParentSlug, $isParentChanged = true, $oldParentSlug = null)
+    // Remove this if the other function is working
+    public static function addRedirectionForParentOrSlugChangeOld($oldSlug, $newSlug, $newParentSlug, $isParentChanged = true, $oldParentSlug = null)
     {
         // If the parent is changed, and there was an old parent, set oldUrl using oldParentSlug
         $oldUrl = self::getFullUrl($oldParentSlug, $oldSlug);
@@ -161,6 +162,17 @@ class BulkImportRedirectionService
         $tempToUrl = self::getFullUrl(null, $newSlug);
         if ($tempToUrl !== $newUrl) {
             self::handleRedirectionCreation(self::buildRedirection($tempToUrl, $newUrl));
+        }
+    }
+
+    public static function addRedirectionForParentOrSlugChange($oldFullPath, $newFullPath)
+    {
+        self::handleRedirectionCreation(self::buildRedirection(self::getFullUrl(null, $oldFullPath), self::getFullUrl(null, $newFullPath)));
+
+        // Also redirect from slug-only URL to full new path if needed
+        $tempToUrl = '/' . trim($newFullPath, '/');
+        if ($tempToUrl !== '/' . trim($newFullPath, '/')) {
+            self::handleRedirectionCreation(self::buildRedirection(self::getFullUrl(null, $tempToUrl), self::getFullUrl(null, $newFullPath)));
         }
     }
 
@@ -181,21 +193,42 @@ class BulkImportRedirectionService
         foreach($oldHostRedirections as $redirection){
             $toUrl = $redirection['to'];
             $newToUrl = null;
-            if($toUrl && str_contains($toUrl, $oldHost)){
-                $newToUrl = str_replace($oldHost, $newHost, $toUrl);
+            if ($toUrl && str_contains($toUrl, $oldHost)) {
+                $newToUrl = str_replace("/$oldHost/", "/$newHost/", $toUrl);
+                
+                // Remove repetitive slugs in the path, e.g., nepal/nepal/ktm -> nepal/ktm
+                $parsedUrl = parse_url($newToUrl);
+                $path = $parsedUrl['path'] ?? '';
+                $segments = preg_split('~/+~', trim($path, '/'));
+
+                $filtered = [];
+                foreach ($segments as $segment) {
+                    if (end($filtered) !== $segment) {
+                        $filtered[] = $segment;
+                    }
+                }
+
+                $cleanPath = implode('/', $filtered);
+
+                // Reconstruct full URL
+                $scheme = $parsedUrl['scheme'] ?? 'http';
+                $host = $parsedUrl['host'] ?? '';
+                $newToUrl = "$scheme://$host/$cleanPath/";
+                // $newToUrl = $finalUrl;
             }
 
             if($newToUrl && $newToUrl !== $toUrl){
-                $feature->redirections()->create([
-                    'agency_id' => $agency->id,
-                    'feature_id' => $feature->id,
-                    'from' => $toUrl,
-                    'to' => $newToUrl,
-                    'type' => json_encode([
-                        'name' => "301 - Permanent Redirect",
-                        'value' => "301" 
-                    ]),
-                ]);
+                // $feature->redirections()->create([
+                //     'agency_id' => $agency->id,
+                //     'feature_id' => $feature->id,
+                //     'from' => $toUrl,
+                //     'to' => $newToUrl,
+                //     'type' => json_encode([
+                //         'name' => "301 - Permanent Redirect",
+                //         'value' => "301" 
+                //     ]),
+                // ]);
+                self::handleRedirectionCreation(self::buildRedirection($toUrl, $newToUrl));
                 
             }
         }
@@ -243,9 +276,11 @@ class BulkImportRedirectionService
             }
         }
 
+        \Log::info($redirection['from'] . ' - ' . $redirection['to']);
         if($redirection['from'] === $redirection['to']){
             return;
         }
+        // return;
         // Create the redirection
         $feature->redirections()->create([
             'agency_id' => $agency->id,

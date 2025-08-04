@@ -165,6 +165,10 @@ class PageController extends Controller
         if ($page && gettype($page) == 'object' && get_class($page) == BlogPage::class) {
             if ((bool) $page['published'] == !$isPreview) {
                 $parentSlugs = PageService::getBreadcrumbFromParents($page);
+                // Avoid showing the pages with the urls that doesn't exist
+                if(count($parentSlugs) > 1 && request()->url() != userDomain() . "/" . $parentSlugs[count($parentSlugs)-1]['slug'] . "/$slug"){
+                    abort(404);
+                }
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
                 ];
