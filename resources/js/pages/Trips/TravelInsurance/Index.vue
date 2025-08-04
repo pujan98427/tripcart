@@ -177,41 +177,41 @@ onMounted(async () => {
                     />
                 </div>
             </div>
-            <div class="flex flex-col md:items-center md:flex-row gap-8">
-                <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                    >
-                        Choose Travel Insurance
-                    </label>
-                    <span
-                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                    >
-                        <HelpToolSvg />
-                        <ToolTip
-                            class="!z-[99999]"
-                            :centerMode="true"
-                            :bottomMode="true"
-                        >
-                            Set the title for the section.
-                        </ToolTip>
-                    </span>
-                </div>
-                <div class="flex-1 max-w-[512px]">
-                    <v-select
-                        v-model="tripTravelInsurance.selectedInsurances"
-                        :options="travelInsurancePlans"
-                        class="w-full text-[12px] font-medium"
-                        clearable
-                        multiple
-                        placeholder="Select Travel Insurance"
-                        selectOnTab
-                        :reduce="(option) => option.id"
-                        label="title"
-                    />
-                </div>
-            </div>
             <template v-if="tripTravelInsurance.insuranceType === 'predefined'">
+                <div class="flex flex-col md:items-center md:flex-row gap-8">
+                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                        <label
+                            class="text-sm font-semibold text-base-100"
+                        >
+                            Choose Travel Insurance
+                        </label>
+                        <span
+                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                            <HelpToolSvg />
+                            <ToolTip
+                                class="!z-[99999]"
+                                :centerMode="true"
+                                :bottomMode="true"
+                            >
+                                Set the title for the section.
+                            </ToolTip>
+                        </span>
+                    </div>
+                    <div class="flex-1 max-w-[512px]">
+                        <v-select
+                            v-model="tripTravelInsurance.selectedInsurances"
+                            :options="travelInsurancePlans"
+                            class="w-full text-[12px] font-medium"
+                            clearable
+                            multiple
+                            placeholder="Select Travel Insurance"
+                            selectOnTab
+                            :reduce="(option) => option.id"
+                            label="title"
+                        />
+                    </div>
+                </div>
                 <div
                     class="small-v-scroll max-[1280px]:overflow-x-auto max-[1280px]:overflow-y-hidden"
                 >
