@@ -7,7 +7,7 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, onMounted } from "vue";
 import {
     TripTravelInsurance,
     TravelInsurancePlan,
@@ -16,6 +16,9 @@ import {
 } from "@/services/travelInsurance/type";
 import draggable from "vuedraggable";
 import InsurancePlan from "./component/InsurancePlan.vue";
+import { usePackageStore } from "@/store/usePackageStore";
+import { useAuthStore } from "@/store/useAuthStore";
+import { getSelectedTools } from "@/editorjs/editorTools";
 
 const travelInsurancePlans = ref<TravelInsurancePlan[]>([
     {
@@ -88,6 +91,13 @@ watch(
 const deleteInsurancePlan = (id: number) => {
     console.log(id);
 };
+const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
+const packageStore = usePackageStore();
+const useAuth = useAuthStore();
+
+onMounted(async () => {
+    await packageStore.fetchCurrency(useAuth.user.currency);
+});
 </script>
 
 <template>
@@ -196,16 +206,16 @@ const deleteInsurancePlan = (id: number) => {
                     />
                 </div>
             </div>
-            <div class="small-v-scroll overflow-scroll">
+            <div class="small-v-scroll overflow-x-auto overflow-y-hidden">
                 <div class="min-w-[1024px] border border-base-30 rounded-lg">
                     <div class="rounded-lg bg-base-20 py-3">
                         <div class="flex justify-between items-center">
-                            <div class="flex-1 min-w-0 px-6 ml-12">
+                            <div class="flex-1 min-w-0 pl-6 ml-12">
                                 <span class="text-base-70 text-sm font-medium">
                                     Name
                                 </span>
                             </div>
-                            <div class="flex-1 min-w-0 px-6">
+                            <div class="flex-1 min-w-0">
                                 <span class="text-base-70 text-sm font-medium">
                                     Description
                                 </span>
@@ -248,7 +258,9 @@ const deleteInsurancePlan = (id: number) => {
                                 >
                                     <InsurancePlan
                                         v-if="getInsurance(column.id)"
+                                        :currency="useAuth.user.currency"
                                         :key="column.id"
+                                        :editorTools="selectedEditorTools"
                                         :insurancePlan="getInsurance(column.id)"
                                         :tripTravelInsurance="tripTravelInsurance"
                                         @deleteInsurancePlan="deleteInsurancePlan"
