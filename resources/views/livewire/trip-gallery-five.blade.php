@@ -93,7 +93,7 @@
                     return;
                 }
                 const script = document.createElement('script');
-                script.src = "{{ isDevEnv() ? asset('js/fslightbox.js') :  secure_asset('js/fslightbox.js') }}";
+                script.src = "{{ isDevEnv() ? asset('js/fslightbox.js') . '?v=' . config('app.app_version') :  secure_asset('js/fslightbox.js') . '?v=' . config('app.app_version') }}";
                 script.defer = true;
                 script.onload = () => {
                     console.log('FsLightbox script loaded');
