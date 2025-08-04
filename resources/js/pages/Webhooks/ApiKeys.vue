@@ -128,7 +128,7 @@ const resetForm = () => {
 const generateApiSecret = async () => {
     try {
         loading.value = true;
-        const response = await fetch("/api/api-keys/generate-secret", {
+        const response = await fetch("/api/v1/api-access-credentials/generate-secret", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -155,7 +155,7 @@ const fetchApiKeys = async () => {
     try {
         loading.value = true;
         // Replace with actual API call
-        const response = await fetch("/api/api-keys");
+        const response = await fetch("/api/v1/api-access-credentials");
         const data = await response.json();
         apiKeys.value = data.data || [];
     } catch (error) {
@@ -171,7 +171,7 @@ const createApiKey = async () => {
     try {
         loading.value = true;
         // Replace with actual API call
-        const response = await fetch("/api/api-keys", {
+        const response = await fetch("/api/v1/api-access-credentials", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -206,7 +206,7 @@ const updateApiKey = async () => {
     try {
         loading.value = true;
         // Replace with actual API call
-        const response = await fetch(`/api/api-keys/${selectedApiKey.value.id}`, {
+        const response = await fetch(`/api/v1/api-access-credentials/${selectedApiKey.value.id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -245,7 +245,7 @@ const deleteApiKey = async (id) => {
     try {
         loading.value = true;
         // Replace with actual API call
-        const response = await fetch(`/api/api-keys/${id}`, {
+        const response = await fetch(`/api/v1/api-access-credentials/${id}`, {
             method: "DELETE"
         });
         

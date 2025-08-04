@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\API\AccessCredentialController;
 use App\Http\Controllers\ReusableBlockController;
 use App\Http\Controllers\SocialSharingController;
 use App\Http\Controllers\Auth\OAuthController;
@@ -691,6 +692,11 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
             Route::post('/', [CheckoutFormTravelerController::class, 'store'])->name('store');
             Route::post('/settings', [CheckoutFormTravelerController::class, 'updateSettings'])->name('settings');
         });
+    });
+    Route::prefix('api-access-credentials')->group(function () {
+        Route::get('/', [AccessCredentialController::class, 'index']);
+        Route::post('/', [AccessCredentialController::class, 'store']);
+        Route::delete('/{id}', [AccessCredentialController::class, 'destroy']);
     });
 });
 
