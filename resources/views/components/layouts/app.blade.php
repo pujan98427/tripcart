@@ -20,8 +20,8 @@
     @vite(["resources/scss/app.scss","resources/scss/frontend.scss"])
 
      @push('delayed-scripts')
-     loadScript("{{ Vite::asset('resources/js/carousel.js') }}", "carousel");
-     loadScript("{{ Vite::asset('resources/js/instant.js') }}", "instant");
+     loadScript("{{ Vite::asset('resources/js/carousel.js') }}?v={{ config('app.app_version') }}", "carousel");
+     loadScript("{{ Vite::asset('resources/js/instant.js') }}?v={{ config('app.app_version') }}", "instant");
     @endpush
     @stack('styles')
     @livewire("custom-css")

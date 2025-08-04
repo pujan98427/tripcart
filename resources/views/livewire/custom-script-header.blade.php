@@ -7,7 +7,7 @@
 
             const script = document.createElement('script');
             script.setAttribute('fetchpriority', 'high');
-            script.src = "{{ isDevEnv() ? asset('js/jquery.min.js') :  secure_asset('js/jquery.min.js') }}";
+            script.src = "{{ isDevEnv() ? asset('js/jquery.min.js') . '?v=' . config('app.app_version') :  secure_asset('js/jquery.min.js') . '?v=' . config('app.app_version') }}";
             script.onload = () => {
             };
             document.head.appendChild(script);

@@ -316,6 +316,6 @@
 
     </script>
     @push('delayed-scripts')
-        loadScript("{{ Vite::asset('resources/js/carousel.js') }}", "carousel");
+        loadScript("{{ Vite::asset('resources/js/carousel.js') }}?v={{ config('app.app_version') }}", "carousel");
     @endpush
 @endpush
