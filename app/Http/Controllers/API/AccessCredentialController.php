@@ -67,6 +67,13 @@ class AccessCredentialController extends BaseApiController
     public function store(AccessCredentialRequest $request)
     {
         try {
+            $count = AccessCredential::where('agency_id', $this->userAgencyId())->count();
+            if ($count >= config('api_integrations.max_api_keys')) {
+                return $this->errorResponse(
+                    'Maximum number of API keys reached.',
+                    $this->errorCode(new Exception('Maximum number of API keys reached.'))
+                );
+            }
             $accessCredential = AccessCredential::create([
                 'uuid' => Str::uuid(),
                 'agency_id' => $this->userAgencyId(),

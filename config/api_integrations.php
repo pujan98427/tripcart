@@ -14,7 +14,7 @@ return [
     'max_api_secret_length' => env('API_MAX_SECRET_LENGTH', 32),
 
     // Maximum number of API keys allowed per agency
-    'max_api_keys'          => env('API_MAX_KEYS', 10),
+    'max_api_keys'          => env('API_MAX_KEYS', 5),
 
     // Throttling rules for API usage per key
     'throttle' => [
