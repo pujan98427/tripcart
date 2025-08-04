@@ -1,10 +1,10 @@
 @push('styles')
     {{-- Font Preload Links --}}
-    <link rel="preload" href="{{$bodyFontLink}}" as="style" onload="this.onload=null;this.rel='stylesheet'" data-font-link="body-font" crossorigin>
+    <link rel="preload" href="{{$bodyFontLink}}?v={{ config('app.app_version') }}" as="style" onload="this.onload=null;this.rel='stylesheet'" data-font-link="body-font" crossorigin>
     <noscript><link rel="stylesheet" href="{{$bodyFontLink}}" data-font-link="body-font"></noscript>
     
     @if($headingFontLink !== $bodyFontLink)
-        <link rel="preload" href="{{$headingFontLink}}" as="style" onload="this.onload=null;this.rel='stylesheet'" data-font-link="heading-font" crossorigin>
+        <link rel="preload" href="{{$headingFontLink}}?v={{ config('app.app_version') }}" as="style" onload="this.onload=null;this.rel='stylesheet'" data-font-link="heading-font" crossorigin>
         <noscript><link rel="stylesheet" href="{{$headingFontLink}}" data-font-link="heading-font"></noscript>
     @endif
     
