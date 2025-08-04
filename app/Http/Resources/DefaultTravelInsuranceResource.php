@@ -14,7 +14,7 @@ class DefaultTravelInsuranceResource extends JsonResource
     {
         return [
             'settings' => [
-                'id' => null,
+                'slug' => null,
                 'sectionTitle' => '',
                 'description' => '',
                 'travelInsuranceQuestion' => '',

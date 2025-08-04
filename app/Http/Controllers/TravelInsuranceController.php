@@ -12,6 +12,7 @@ use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class TravelInsuranceController extends Controller
 {
@@ -26,8 +27,9 @@ class TravelInsuranceController extends Controller
         if (!$travelInsurance) {
             return response()->json(new DefaultTravelInsuranceResource(null));
         }
-
-        return response()->json(new TravelInsuranceResource($travelInsurance));
+        return ApiResponse::success([
+            'travelInsurance' => new TravelInsuranceResource($travelInsurance)
+        ], 'Travel insurance settings retrieved successfully');
     }
 
     public function store(TravelInsuranceRequest $request): JsonResponse
@@ -35,10 +37,14 @@ class TravelInsuranceController extends Controller
         $agency = userAgency();
         $data = $request->validated();
 
+        // Generate slug for settings if not exists
+        $settingsSlug = $data['settings']['slug'] ?? Str::slugify(TravelInsurance::class, $data['settings']['sectionTitle']);
+
         // Update or create travel insurance settings
         $travelInsurance = TravelInsurance::updateOrCreate(
             ['agency_id' => $agency->id],
             [
+                'slug' => $settingsSlug,
                 'section_title' => $data['settings']['sectionTitle'],
                 'description' => $data['settings']['description'] ?? '',
                 'question' => $data['settings']['travelInsuranceQuestion'] ?? '',
@@ -50,41 +56,52 @@ class TravelInsuranceController extends Controller
             ]
         );
 
-        // Delete existing plans and create new ones
-        $travelInsurance->plans()->delete();
-
+        // Handle plans - update existing or create new
         foreach ($data['plans'] ?? [] as $planData) {
-            // Only create plans that have valid data (frontend sends all plans including fresh ones)
-            TravelInsurancePlan::create([
-                'agency_id' => $agency->id,
-                'travel_insurance_id' => $travelInsurance->id,
-                'title' => $planData['title'],
-                'short_description' => $planData['shortDescription'] ?? '',
-                'pricing_type' => $planData['pricingType'],
-                'fixed_price' => $planData['pricingType'] === 'fixed' ? $planData['fixedPrice'] : 0,
-                'percentage' => $planData['pricingType'] === 'percentage' ? $planData['percentage'] : 0,
-                'coverage_details' => $planData['coverageDetails'] ?? '',
-                'label' => $planData['label'] ?? '',
-            ]);
+            if (!empty($planData['slug'])) {
+                // Update existing plan
+                TravelInsurancePlan::where('slug', $planData['slug'])
+                    ->where('agency_id', $agency->id)
+                    ->update([
+                        'title' => $planData['title'],
+                        'short_description' => $planData['shortDescription'] ?? '',
+                        'pricing_type' => $planData['pricingType'],
+                        'fixed_price' => $planData['pricingType'] === 'fixed' ? $planData['fixedPrice'] : 0,
+                        'percentage' => $planData['pricingType'] === 'percentage' ? $planData['percentage'] : 0,
+                        'coverage_details' => $planData['coverageDetails'] ?? '',
+                        'label' => $planData['label'] ?? '',
+                    ]);
+            } else {
+                // Create new plan with generated slug
+                $planSlug = Str::slugify(TravelInsurancePlan::class, $planData['title']);
+                TravelInsurancePlan::create([
+                    'agency_id' => $agency->id,
+                    'travel_insurance_id' => $travelInsurance->id,
+                    'slug' => $planSlug,
+                    'title' => $planData['title'],
+                    'short_description' => $planData['shortDescription'] ?? '',
+                    'pricing_type' => $planData['pricingType'],
+                    'fixed_price' => $planData['pricingType'] === 'fixed' ? $planData['fixedPrice'] : 0,
+                    'percentage' => $planData['pricingType'] === 'percentage' ? $planData['percentage'] : 0,
+                    'coverage_details' => $planData['coverageDetails'] ?? '',
+                    'label' => $planData['label'] ?? '',
+                ]);
+            }
         }
 
         return ApiResponse::success([], 'Travel insurance settings saved successfully');
     }
 
-    public function deletePlan(Request $request): JsonResponse
+    public function deletePlan($slug): JsonResponse
     {
-        $validator = Validator::make($request->all(), [
-            'planId' => 'required|integer|exists:travel_insurance_plans,id',
-        ]);
-
-        if ($validator->fails()) {
-            return ApiResponse::error($validator->errors()->toArray(), 'Validation failed', 422);
-        }
-
         $agency = userAgency();
-        $plan = TravelInsurancePlan::where('id', $request->planId)
+        $plan = TravelInsurancePlan::where('slug', $slug)
             ->where('agency_id', $agency->id)
             ->first();
+
+        if (!$plan) {
+            return ApiResponse::error([], 'Plan not found', 404);
+        }
 
         if (!$plan) {
             return ApiResponse::error([], 'Plan not found', 404);
@@ -98,7 +115,7 @@ class TravelInsuranceController extends Controller
     public function duplicatePlan(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'planId' => 'required|integer|exists:travel_insurance_plans,id',
+            'planSlug' => 'required|string|exists:travel_insurance_plans,slug',
         ]);
 
         if ($validator->fails()) {
@@ -106,7 +123,7 @@ class TravelInsuranceController extends Controller
         }
 
         $agency = userAgency();
-        $originalPlan = TravelInsurancePlan::where('id', $request->planId)
+        $originalPlan = TravelInsurancePlan::where('slug', $request->planSlug)
             ->where('agency_id', $agency->id)
             ->first();
 
@@ -116,6 +133,7 @@ class TravelInsuranceController extends Controller
 
         $duplicatedPlan = $originalPlan->replicate();
         $duplicatedPlan->title = $originalPlan->title . ' (Copy)';
+        $duplicatedPlan->slug = Str::slugify(TravelInsurancePlan::class, $duplicatedPlan->title);
         $duplicatedPlan->save();
 
         return ApiResponse::success([

@@ -699,7 +699,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::prefix('travel-insurance')->group(function () {
         Route::get('/', [\App\Http\Controllers\TravelInsuranceController::class, 'index']);
         Route::post('/', [\App\Http\Controllers\TravelInsuranceController::class, 'store']);
-        Route::delete('/plan', [\App\Http\Controllers\TravelInsuranceController::class, 'deletePlan']);
+        Route::delete('/plan/{slug}', [\App\Http\Controllers\TravelInsuranceController::class, 'deletePlan']);
         Route::post('/plan/duplicate', [\App\Http\Controllers\TravelInsuranceController::class, 'duplicatePlan']);
     });
 });
