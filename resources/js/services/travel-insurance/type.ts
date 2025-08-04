@@ -1,8 +1,7 @@
 export type TravelInsuranceSettings = {
-    id: number;
-    agencyId: number;
+    id: number | null;
     sectionTitle: string;
-    description: object;
+    description: object | string; // Allow both object and string for editor data
     travelInsuranceQuestion: string;
     yesLabel: string;
     noLabel: string;
@@ -12,15 +11,15 @@ export type TravelInsuranceSettings = {
 }
 
 export type TravelInsurancePlan = {
-    id: number;
-    agencyId: number;
+    id: number | null;
+    tempId: string | null; // For distinguishing fresh data
     title: string;
     price: number;
     shortDescription: string;
     pricingType: string;
     fixedPrice: number;
     percentage: number;
-    coverageDetails: object;
+    coverageDetails: object | string; // Allow both object and string for editor data
     label: string;
 }
 
@@ -35,7 +34,7 @@ export type TripTravelInsurance = {
     insuranceType: string;
     selectedInsurance: number[];
     insuranceOrder: InsuranceOrder[];
-} 
+}
 export type InsuranceOrder = {
     id: number;
 }
@@ -43,4 +42,4 @@ export type TravelInsuranceType = {
     id: string;
     value: string;
     label: string;
-}
+} 
