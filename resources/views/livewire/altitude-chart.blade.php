@@ -112,12 +112,12 @@
             return new Promise((resolve) => {
                 // First load Chart.js
                 const chartScript = document.createElement('script');
-                chartScript.src = "{{ isDevEnv() ? asset('js/chart.min.js') :  secure_asset('js/chart.min.js') }}";
+                chartScript.src = "{{ isDevEnv() ? asset('js/chart.min.js') . '?v=' . config('app.app_version') :  secure_asset('js/chart.min.js') . '?v=' . config('app.app_version') }}";
                 chartScript.async = true;
                 chartScript.onload = () => {
                     // Then load DataLabels plugin after Chart.js is loaded
                     const dataLabelsScript = document.createElement('script');
-                    dataLabelsScript.src = "{{ isDevEnv() ? asset('js/chartjs-plugin-datalabels.min.js') :  secure_asset('js/chartjs-plugin-datalabels.min.js') }}";
+                    dataLabelsScript.src = "{{ isDevEnv() ? asset('js/chartjs-plugin-datalabels.min.js') . '?v=' . config('app.app_version') :  secure_asset('js/chartjs-plugin-datalabels.min.js') . '?v=' . config('app.app_version') }}";
                     dataLabelsScript.async = true;
                     dataLabelsScript.onload = () => {
                         // Wait a moment to ensure plugins are registered

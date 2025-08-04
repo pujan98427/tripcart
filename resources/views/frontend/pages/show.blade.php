@@ -121,7 +121,7 @@
 @endsection
 
 @push("scripts")
-<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js?v={{ config('app.app_version') }}"></script>
 <script>
     let page = 2;
     let hasMorePages = true;

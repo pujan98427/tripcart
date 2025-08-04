@@ -482,7 +482,6 @@
     @endif
 </section>
 
-{{-- <script src="{{ asset("noUiSlider/dist/nouislider.min.js") }}" defer></script> --}}
 <script>
    let noUiSliderLoaded = false;
 
@@ -495,12 +494,12 @@ async function loadNoUiSlider() {
         // Load CSS
         const link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = "{{ asset('noUiSlider/dist/nouislider.min.css') }}";
+        link.href = "{{ asset('noUiSlider/dist/nouislider.min.css') . '?v=' . config('app.app_version') }}";
         document.head.appendChild(link);
 
         // Load JS
         const script = document.createElement('script');
-        script.src = "{{ isDevEnv() ? asset('noUiSlider/dist/nouislider.min.js') :  secure_asset('noUiSlider/dist/nouislider.min.js') }}";
+        script.src = "{{ isDevEnv() ? asset('noUiSlider/dist/nouislider.min.js') . '?v=' . config('app.app_version') :  secure_asset('noUiSlider/dist/nouislider.min.js') . '?v=' . config('app.app_version') }}";
         script.onload = () => {
             noUiSliderLoaded = true;
             resolve();
