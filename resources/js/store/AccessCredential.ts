@@ -28,6 +28,8 @@ const apiKeys = ref<Array<any>>([]);
 const selectedApiKey = ref<any>(null);
 const accessTypeLists = ref<Array<any>>([]);
 const maxKeys = ref<number>(5);
+const showDeleteModal = ref(false);
+const itemToDelete = ref<any>(null);
 
 const formData = ref({
   name: "",
@@ -49,6 +51,10 @@ function resetForm() {
   selectedApiKey.value = null;
 }
 
+const cancelDelete = (): void => {
+    showDeleteModal.value = false;
+    itemToDelete.value = null;
+};
 async function handleGenerateApiSecret() {
   loadingEffect.value.generateApiSecret = true;
   try {
@@ -89,15 +95,25 @@ const fetchApiKeysList = async () => {
   }
 };
 
-async function handleDeleteApiKey(index: number) {
-  const uuid = apiKeys.value[index].uuid;
-  if (!confirm(`Are you sure you want to delete this ${apiKeys.value[index].name} API key?`)) return;
+function openDeleteModal(index: number) {
+  itemToDelete.value = { index, item: apiKeys.value[index] };
+  showDeleteModal.value = true;
+}
+
+async function handleDeleteApiKey() {
+  if (!itemToDelete.value) return;
+  
+  const { index, item } = itemToDelete.value;
+  const uuid = item.uuid;
+  
   loadingEffect.value.deleteApiKey = true;
   try {
     const response = await deleteApiKeyService(uuid);
     if (response.status === 200) {
       apiKeys.value.splice(index, 1);
       toast.success("API Key deleted successfully");
+      showDeleteModal.value = false;
+      itemToDelete.value = null;
     } else {
       throw new Error("Failed to delete API key");
     }
@@ -215,6 +231,7 @@ onMounted(async () => {
 });
 
 return {
+    showDeleteModal,
     showModal,
     isEditing,
     loadingEffect,
@@ -224,6 +241,8 @@ return {
     maxKeys,
     formData,
     resetForm,
+    cancelDelete,
+    openDeleteModal,
     handleGenerateApiSecret,
     handleGenerateApiKeyAndSecret,
     fetchApiKeysList,

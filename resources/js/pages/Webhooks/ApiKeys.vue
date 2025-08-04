@@ -13,6 +13,7 @@ import { useAccessCredential } from "@/store/AccessCredential";
 import EmptyCase from "@/components/EmptyCase.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import { storeToRefs } from "pinia";
+import DeleteModal from "@/components/DeleteModal.vue";
 
 
 const store = useAccessCredential();
@@ -24,15 +25,18 @@ const {
     apiKeys,
     maxKeys,
     showModal,
+    showDeleteModal,
 } = storeToRefs(store);
 
 const {
     handleAddApiKey,
     handleSaveApiKey,
     handleGenerateApiSecret,
+    openDeleteModal,
     handleDeleteApiKey,
     handleEditApiKey,
     isAllSelected,
+    cancelDelete,
     toggleEventCategory,
     toggleEvent,
 } = store;
@@ -162,7 +166,7 @@ const {
                                             </span>
                                         </span>
                                         <span
-                                            @click="handleDeleteApiKey(index)"
+                                            @click="openDeleteModal(index)"
                                             class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                         >
                                             <DeleteSvg />
@@ -333,5 +337,12 @@ const {
                 </div>
             </form>
         </Modal>
+        <DeleteModal
+            v-if="showDeleteModal"
+            :submitting="loadingEffect.deleteApiKey"
+            title="Delete API Key"
+            @confirmDelete="handleDeleteApiKey"
+            @cancelDelete="cancelDelete"
+        />
     </Layout>
 </template>
