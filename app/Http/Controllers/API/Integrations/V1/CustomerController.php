@@ -48,9 +48,6 @@ class CustomerController extends BaseApiController
     {
         
         if(request()->has('email')){
-            if(!$this->hasAccessTo('customer.view_one')){
-                return $this->errorResponse('You are not authorized to access this resource.', 403);
-            }
             return $this->show(request()->get('email'));
         }
         if(!$this->hasAccessTo('customer.view_all')){

@@ -45,9 +45,6 @@ class FormController extends BaseApiController
     public function list()
     {
         if(request()->has('code')){
-            if(!$this->hasAccessTo('form.view_one')){
-                return $this->errorResponse('You are not authorized to access this resource.', 403);
-            }
             return $this->show(request()->get('code'));
         }
         if(!$this->hasAccessTo('form.view_all')){

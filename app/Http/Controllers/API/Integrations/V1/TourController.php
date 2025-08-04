@@ -82,9 +82,6 @@ class TourController extends BaseApiController
     public function list()
     {
         if(request()->has('slug')){
-            if(!$this->hasAccessTo('tour.view_one')){
-                return $this->errorResponse('You are not authorized to access this resource.', 403);
-            }
             return $this->show(request()->get('slug'));
         }
         if(!$this->hasAccessTo('tour.view_all')){
