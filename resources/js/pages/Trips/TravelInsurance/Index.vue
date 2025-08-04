@@ -207,8 +207,8 @@ onMounted(async () => {
                     />
                 </div>
             </div>
-            <div class="small-v-scroll overflow-x-auto overflow-y-hidden">
-                <div class="min-w-[960px] border border-base-30 rounded-lg">
+            <div class="small-v-scroll max-[1280px]:overflow-x-auto max-[1280px]:overflow-y-hidden">
+                <div class="min-w-[860px] border border-base-30 rounded-lg">
                     <div class="rounded-lg bg-base-20 py-3">
                         <div class="flex justify-between items-center">
                             <div class="flex-1 min-w-0 pl-6 ml-12">
