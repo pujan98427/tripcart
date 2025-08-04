@@ -17,26 +17,18 @@ class BlogPageParentRedirectionSeeder extends Seeder
      */
     public function run(): void
     {
-        $a = FeatureRedirection::where('id', '>', 1192)->get();
-        foreach($a as $aa)
-        {
-            $aa->delete();
-        }        
-        // return;
         $pages = BlogPage::whereNotNull('parent_id')->get();
         foreach ($pages as $page) {
             $parentSlug = PageService::getSlugFromParents($page);
             if($page->parent_id){
                 $oldParentSlug = $page->parent->slug;
                 if($oldParentSlug !== $parentSlug){
-                    \Log::info("Diff parent: " . $page->slug . ' - ' . $parentSlug . ' - ' . $oldParentSlug);
                     $agency = Agency::with(['feature', 'feature.redirections'])->find($page->agency_id);
                     $fromUrl = $this->getFullUrl($agency, $page->slug, $oldParentSlug);
                     $toUrl = $this->getFullUrl($agency, $page->slug, $parentSlug);
                     $redirection = $this->buildRedirection($fromUrl, $toUrl);
                     $this->handleRedirectionCreation($redirection, $agency);
                 } else if($oldParentSlug && $parentSlug &&$oldParentSlug === $parentSlug){
-                    \Log::info("Same Parent: " . $page->slug . ' - ' . $parentSlug . ' - ' . $oldParentSlug);
                     $agency = Agency::with(['feature', 'feature.redirections'])->find($page->agency_id);
                     $fromUrl = $this->getFullUrl($agency, $page->slug);
                     $toUrl = $this->getFullUrl($agency, $page->slug, $parentSlug);
