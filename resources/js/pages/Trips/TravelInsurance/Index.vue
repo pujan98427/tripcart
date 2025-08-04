@@ -19,6 +19,7 @@ import InsurancePlan from "./component/InsurancePlan.vue";
 import { usePackageStore } from "@/store/usePackageStore";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getSelectedTools } from "@/editorjs/editorTools";
+import Button from "@/components/Button.vue";
 
 const travelInsurancePlans = ref<TravelInsurancePlan[]>([
     {
@@ -276,6 +277,8 @@ onMounted(async () => {
                     </div>
                 </div>
             </div>
+            <div class="border-b border-base-30"></div>
+                    <Button>Save</Button>
         </div>
     </div>
 </template>
