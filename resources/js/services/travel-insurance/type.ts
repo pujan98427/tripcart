@@ -1,8 +1,8 @@
 export type TravelInsuranceSettings = {
-    id: number;
-    agencyId: number;
+    slug: string | null;
     sectionTitle: string;
-    description: object;
+    description: string | object; // Editor handles both object and string internally
+    desc: string | object; // For backward compatibility
     travelInsuranceQuestion: string;
     yesLabel: string;
     noLabel: string;
@@ -12,15 +12,14 @@ export type TravelInsuranceSettings = {
 }
 
 export type TravelInsurancePlan = {
-    id: number;
-    agencyId: number;
+    slug: string | null; // For slug-based operations, null for fresh data
     title: string;
     price: number;
     shortDescription: string;
     pricingType: string;
     fixedPrice: number;
     percentage: number;
-    coverageDetails: object;
+    coverageDetails: any; // Editor handles both object and string internally
     label: string;
 }
 
@@ -35,7 +34,7 @@ export type TripTravelInsurance = {
     insuranceType: string;
     selectedInsurance: number[];
     insuranceOrder: InsuranceOrder[];
-} 
+}
 export type InsuranceOrder = {
     id: number;
 }

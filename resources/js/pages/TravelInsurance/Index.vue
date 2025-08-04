@@ -17,47 +17,33 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { ref } from "vue";
 import Button from "@/components/Button.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
-import { TravelInsuranceSettings, TravelInsurancePlan, PricingOptions } from "@/services/travelInsurance/type";
+import { createToaster } from "@/toast";
+import DeleteModal from "@/components/DeleteModal.vue";
+import {
+    TravelInsuranceSettings,
+    TravelInsurancePlan,
+    PricingOptions,
+} from "@/services/travel-insurance/type";
+import {
+    getTravelInsurance as fetchTravelInsurance,
+    saveTravelInsurance as storeTravelInsurance,
+    deleteTravelInsurancePlan as deletePlan,
+    duplicateTravelInsurancePlan as duplicatePlan,
+} from "@/services/travel-insurance/index";
 
 const travelInsuranceSettings = ref<TravelInsuranceSettings>({
-    id: 0,
-    agencyId: 0,
+    slug: null,
     sectionTitle: "",
     description: {},
     travelInsuranceQuestion: "",
-    yesLabel: "",
-    noLabel: "",
-    insurancePlansTitle: "",
-    viewDetailsButtonLabel: "",
+    yesLabel: "Yes",
+    noLabel: "No",
+    insurancePlansTitle: "Insurance Plans",
+    viewDetailsButtonLabel: "View Details",
     displayPerDayPriceBreakdown: false,
 });
 
-const travelInsurancePlans = ref<TravelInsurancePlan[]>([
-    {
-        id: 1,
-        agencyId: 1,
-        title: "Travel Insurance",
-        price: 100,
-        shortDescription: "",
-        pricingType: "fixed",
-        fixedPrice: 100,
-        percentage: 10,
-        coverageDetails: {},
-        label: "",
-    },
-    {
-        id: 2,
-        agencyId: 1,
-        title: "Travel Insurance 2",
-        price: 10,
-        shortDescription: "",
-        pricingType: "percentage",
-        fixedPrice: 100,
-        percentage: 10,
-        coverageDetails: {},
-        label: "",
-    }
-]);
+const travelInsurancePlans = ref<TravelInsurancePlan[]>([]);
 
 const pricingOptions = ref<PricingOptions[]>([
     {
@@ -70,20 +56,158 @@ const pricingOptions = ref<PricingOptions[]>([
     },
 ]);
 
+const isLoading = ref(false);
+const isLoaded = ref(false);
+const isSaving = ref(false);
+const showDeleteModal = ref(false);
+const deletePlanSlug = ref<string | null>(null);
+
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 const packageStore = usePackageStore();
 const useAuth = useAuthStore();
+const toast = createToaster();
 
-function handleDeletePlan(id: number) {
-    console.log(id);
+// Handle Editor data changes like in Post create page
+const saveDescription = (note) => {
+    travelInsuranceSettings.value.description = note;
+};
+
+async function loadTravelInsurance() {
+    try {
+        isLoading.value = true;
+        const response = await fetchTravelInsurance();
+        const travelInsurance = response.data.data.travelInsurance;
+        console.log(travelInsurance);
+        // Object.assign(travelInsuranceSettings.value, travelInsurance.settings);
+        travelInsuranceSettings.value = travelInsurance.settings;
+        travelInsurancePlans.value = travelInsurance.plans;
+        pricingOptions.value = travelInsurance.pricingOptions;
+    } catch (error) {
+        console.error("Failed to load travel insurance data:", error);
+    } finally {
+        isLoaded.value = true;
+        isLoading.value = false;
+    }
 }
 
-function handleDuplicatePlan(id: number) {
-    console.log(id);
+async function saveTravelInsurance() {
+    try {
+        isSaving.value = true;
+
+        // Convert editor data to JSON strings like in Post create
+        const settingsData = { ...travelInsuranceSettings.value };
+        if (
+            settingsData.description &&
+            typeof settingsData.description !== "string"
+        ) {
+            settingsData.description = JSON.stringify(settingsData.description);
+        }
+
+        const plansData = travelInsurancePlans.value.map((plan) => {
+            const planData = { ...plan };
+            if (
+                planData.coverageDetails &&
+                typeof planData.coverageDetails !== "string"
+            ) {
+                planData.coverageDetails = JSON.stringify(
+                    planData.coverageDetails,
+                );
+            }
+            return planData;
+        });
+
+        await storeTravelInsurance({
+            settings: settingsData,
+            plans: plansData,
+        });
+        // Show success message
+        toast.success("Saved Successfully!");
+    } catch (error) {
+        console.error("Failed to save travel insurance:", error);
+    } finally {
+        isSaving.value = false;
+    }
+}
+
+function handleDeletePlan(identifier: string | number) {
+    // If identifier is a number, it's an array index for fresh data - delete directly
+    if (typeof identifier === "number") {
+        travelInsurancePlans.value.splice(identifier, 1);
+        return;
+    }
+
+    // If identifier is a string (slug), show confirmation modal for stored data
+    deletePlanSlug.value = identifier;
+    showDeleteModal.value = true;
+}
+
+async function confirmDeletePlan() {
+    try {
+        if (deletePlanSlug.value) {
+            await deletePlan( deletePlanSlug.value);
+            travelInsurancePlans.value = travelInsurancePlans.value.filter(
+                (plan) => plan.slug !== deletePlanSlug.value,
+            );
+            toast.success("Plan deleted successfully");
+        }
+        showDeleteModal.value = false;
+        deletePlanSlug.value = null;
+    } catch (error) {
+        console.error("Failed to delete plan:", error);
+        toast.error("Failed to delete plan");
+    }
+}
+
+function cancelDeletePlan() {
+    showDeleteModal.value = false;
+    deletePlanSlug.value = null;
+}
+
+async function handleDuplicatePlan(identifier: string | number) {
+    try {
+        // If identifier is a number, it's an array index for fresh data - duplicate locally
+        if (typeof identifier === "number") {
+            const originalPlan = travelInsurancePlans.value[identifier];
+            if (originalPlan) {
+                const duplicatedPlan: TravelInsurancePlan = {
+                    ...originalPlan,
+                    slug: null, // Keep as fresh data
+                    title: originalPlan.title + " (Copy)",
+                };
+                travelInsurancePlans.value.push(duplicatedPlan);
+            }
+            return;
+        }
+
+        // If identifier is a string (slug), duplicate from database
+        const response = await duplicatePlan({ planSlug: identifier });
+        travelInsurancePlans.value.push(response.data.data.plan);
+        toast.success("Plan duplicated successfully");
+    } catch (error) {
+        console.error("Failed to duplicate plan:", error);
+        toast.error("Failed to duplicate plan");
+    }
+}
+
+function addNewPlan() {
+    const newPlan: TravelInsurancePlan = {
+        id: null, // null means fresh data not stored in database
+        slug: null, // null for fresh data, will be generated on save
+        title: "New Insurance Plan",
+        price: 0,
+        shortDescription: "",
+        pricingType: "fixed",
+        fixedPrice: 0,
+        percentage: 0,
+        coverageDetails: {},
+        label: "",
+    };
+    travelInsurancePlans.value.push(newPlan);
 }
 
 onMounted(async () => {
     await packageStore.fetchCurrency(useAuth.user.currency);
+    await loadTravelInsurance();
 });
 </script>
 
@@ -144,9 +268,9 @@ onMounted(async () => {
                                     Checkout Page Fields Settings
                                 </h2>
                                 <p class="text-base-70 text-sm mt-1 leading-6">
-                                    Choose from flexible travel insurance plans that
-                                    keep you safe and secure, with coverage for
-                                    medical emergencies, lost baggage, trip
+                                    Choose from flexible travel insurance plans
+                                    that keep you safe and secure, with coverage
+                                    for medical emergencies, lost baggage, trip
                                     interruptions, and more.
                                 </p>
                             </div>
@@ -173,13 +297,16 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the section.
+                                                    Set the title for the
+                                                    section.
                                                 </ToolTip>
                                             </span>
                                         </div>
                                         <div class="flex-1">
                                             <Input
-                                                v-model="travelInsuranceSettings.sectionTitle"
+                                                v-model="
+                                                    travelInsuranceSettings.sectionTitle
+                                                "
                                                 id="travel-insurance-title"
                                                 class="w-full"
                                                 placeholder="Travel Insurance Title"
@@ -190,7 +317,9 @@ onMounted(async () => {
                                     <div
                                         class="flex flex-col md:items-start md:flex-row gap-8"
                                     >
-                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                        <div
+                                            class="max-w-[280px] w-full flex items-center gap-1.5"
+                                        >
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="travel-insurance-title"
@@ -206,7 +335,8 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the section.
+                                                    Set the title for the
+                                                    section.
                                                 </ToolTip>
                                             </span>
                                         </div>
@@ -214,15 +344,19 @@ onMounted(async () => {
                                             class="flex-1 border-t border-b border-base-30 px-6 py-3 insurance-description"
                                         >
                                             <Editor
-                                                v-model="travelInsuranceSettings.description"
+                                                v-if="isLoaded"
+                                                :note="travelInsuranceSettings.description"
                                                 :tools="selectedEditorTools"
+                                                @save-note="saveDescription"
                                             />
                                         </div>
                                     </div>
                                     <div
                                         class="flex flex-col md:items-center md:flex-row gap-8"
                                     >
-                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                        <div
+                                            class="max-w-[280px] w-full flex items-center gap-1.5"
+                                        >
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="travel-insurance-question"
@@ -238,12 +372,16 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the section.
+                                                    Set the title for the
+                                                    section.
                                                 </ToolTip>
                                             </span>
                                         </div>
                                         <div class="flex-1">
                                             <Input
+                                                v-model="
+                                                    travelInsuranceSettings.travelInsuranceQuestion
+                                                "
                                                 id="travel-insurance-question"
                                                 class="w-full"
                                                 placeholder="Question for Travel Insurance"
@@ -254,7 +392,9 @@ onMounted(async () => {
                                     <div
                                         class="flex flex-col md:items-center md:flex-row gap-8"
                                     >
-                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                        <div
+                                            class="max-w-[280px] w-full flex items-center gap-1.5"
+                                        >
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="travel-insurance-yes-label"
@@ -270,13 +410,16 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the section.
+                                                    Set the title for the
+                                                    section.
                                                 </ToolTip>
                                             </span>
                                         </div>
                                         <div class="flex-1">
                                             <Input
-                                                v-model="travelInsuranceSettings.yesLabel"
+                                                v-model="
+                                                    travelInsuranceSettings.yesLabel
+                                                "
                                                 id="travel-insurance-yes-label"
                                                 class="w-full"
                                                 placeholder="Yes Label"
@@ -287,7 +430,9 @@ onMounted(async () => {
                                     <div
                                         class="flex flex-col md:items-center md:flex-row gap-8"
                                     >
-                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                        <div
+                                            class="max-w-[280px] w-full flex items-center gap-1.5"
+                                        >
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="travel-insurance-no-label"
@@ -303,13 +448,16 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the section.
+                                                    Set the title for the
+                                                    section.
                                                 </ToolTip>
                                             </span>
                                         </div>
                                         <div class="flex-1">
                                             <Input
-                                                v-model="travelInsuranceSettings.noLabel"
+                                                v-model="
+                                                    travelInsuranceSettings.noLabel
+                                                "
                                                 id="travel-insurance-no-label"
                                                 class="w-full"
                                                 placeholder="No Label"
@@ -320,7 +468,9 @@ onMounted(async () => {
                                     <div
                                         class="flex flex-col md:items-center md:flex-row gap-8"
                                     >
-                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                        <div
+                                            class="max-w-[280px] w-full flex items-center gap-1.5"
+                                        >
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="travel-insurance-plans-title"
@@ -336,13 +486,16 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the section.
+                                                    Set the title for the
+                                                    section.
                                                 </ToolTip>
                                             </span>
                                         </div>
                                         <div class="flex-1">
                                             <Input
-                                                v-model="travelInsuranceSettings.insurancePlansTitle"
+                                                v-model="
+                                                    travelInsuranceSettings.insurancePlansTitle
+                                                "
                                                 id="travel-insurance-plans-title"
                                                 class="w-full"
                                                 placeholder="Travel Insurance Plans Title"
@@ -353,7 +506,9 @@ onMounted(async () => {
                                     <div
                                         class="flex flex-col md:items-center md:flex-row gap-8"
                                     >
-                                        <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                                        <div
+                                            class="max-w-[280px] w-full flex items-center gap-1.5"
+                                        >
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="travel-insurance-view-details-label"
@@ -369,13 +524,16 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the section.
+                                                    Set the title for the
+                                                    section.
                                                 </ToolTip>
                                             </span>
                                         </div>
                                         <div class="flex-1">
                                             <Input
-                                                v-model="travelInsuranceSettings.viewDetailsButtonLabel"
+                                                v-model="
+                                                    travelInsuranceSettings.viewDetailsButtonLabel
+                                                "
                                                 id="travel-insurance-view-details-label"
                                                 class="w-full"
                                                 placeholder="View Details Button Label"
@@ -397,7 +555,9 @@ onMounted(async () => {
                                         <div class="flex-1">
                                             <SwitchToggle
                                                 id="travel-insurance-display-per-day-price-breakdown"
-                                                v-model="travelInsuranceSettings.displayPerDayPriceBreakdown"
+                                                v-model="
+                                                    travelInsuranceSettings.displayPerDayPriceBreakdown
+                                                "
                                             />
                                         </div>
                                     </div>
@@ -405,7 +565,9 @@ onMounted(async () => {
                             </div>
                         </div>
                         <div class="small-v-scroll overflow-scroll">
-                            <div class="min-w-[1024px] rounded-2xl border border-base-20 p-1.5">
+                            <div
+                                class="min-w-[1024px] rounded-2xl border border-base-20 p-1.5"
+                            >
                                 <div class="rounded-xl bg-base-20 px-6 py-4">
                                     <h2 class="text-xl text-base-90">
                                         Add Your Travel Insurance Plan
@@ -413,9 +575,15 @@ onMounted(async () => {
                                 </div>
                                 <div class="px-2.5 pt-4 pb-2.5">
                                     <div class="rounded-lg bg-base-20 py-3">
-                                        <div class="flex justify-between items-center">
-                                            <div class="flex-1 min-w-0 flex items-center gap-1.5 px-6">
-                                                <span class="text-base-70 text-sm font-medium">
+                                        <div
+                                            class="flex justify-between items-center"
+                                        >
+                                            <div
+                                                class="flex-1 min-w-0 flex items-center gap-1.5 px-6"
+                                            >
+                                                <span
+                                                    class="text-base-70 text-sm font-medium"
+                                                >
                                                     Title
                                                 </span>
                                                 <span
@@ -427,31 +595,64 @@ onMounted(async () => {
                                                         :centerMode="true"
                                                         :bottomMode="true"
                                                     >
-                                                        Set the title for the section.
+                                                        Set the title for the
+                                                        section.
                                                     </ToolTip>
                                                 </span>
                                             </div>
-                                            <div class="flex-shrink-0 max-w-[224px] w-full px-5">
-                                                <span class="text-base-70 text-sm font-medium">Price</span>
+                                            <div
+                                                class="flex-shrink-0 max-w-[224px] w-full px-5"
+                                            >
+                                                <span
+                                                    class="text-base-70 text-sm font-medium"
+                                                    >Price</span
+                                                >
                                             </div>
-                                            <div class="flex-shrink-0 max-w-[132px] w-full text-center px-5">
-                                                <span class="text-base-70 text-sm font-medium">Action</span>
+                                            <div
+                                                class="flex-shrink-0 max-w-[132px] w-full text-center px-5"
+                                            >
+                                                <span
+                                                    class="text-base-70 text-sm font-medium"
+                                                    >Action</span
+                                                >
                                             </div>
                                         </div>
                                     </div>
                                     <div class="space-y-6 mt-3">
-                                        <template v-for="plan in travelInsurancePlans" :key="plan.id">
+                                        <template
+                                            v-for="(
+                                                plan, index
+                                            ) in travelInsurancePlans"
+                                            :key="plan.slug || index"
+                                        >
                                             <InsurancePlan
-                                                :currency="useAuth.user.currency"
+                                                :currency="
+                                                    useAuth.user.currency
+                                                "
                                                 :travelInsurancePlan="plan"
                                                 :pricingOptions="pricingOptions"
-                                                :editorTools="selectedEditorTools"
-                                                @delete="handleDeletePlan(plan.id)"
-                                                @duplicate="handleDuplicatePlan(plan.id)"
+                                                :editorTools="
+                                                    selectedEditorTools
+                                                "
+                                                :is-loaded="isLoaded"
+                                                @delete="
+                                                    handleDeletePlan(
+                                                        plan.slug || index,
+                                                    )
+                                                "
+                                                @duplicate="
+                                                    handleDuplicatePlan(
+                                                        plan.slug || index,
+                                                    )
+                                                "
                                             />
                                         </template>
                                     </div>
-                                    <Button :outline="true" classes="gap-2 inline-flex mt-6">
+                                    <Button
+                                        :outline="true"
+                                        classes="gap-2 inline-flex mt-6"
+                                        @click="addNewPlan"
+                                    >
                                         <span class="inline-flex">
                                             <AddSvg />
                                         </span>
@@ -462,14 +663,23 @@ onMounted(async () => {
                         </div>
                     </div>
                     <div class="border-b border-base-30"></div>
-                    <Button>Save</Button>
+                    <Button @click="saveTravelInsurance" :loading="isSaving">
+                        Save
+                    </Button>
                 </div>
             </section>
         </main>
+
+        <!-- Delete Modal -->
+        <DeleteModal
+            v-if="showDeleteModal"
+            @confirmDelete="confirmDeletePlan"
+            @cancelDelete="cancelDeletePlan"
+        />
     </Layout>
 </template>
 <style>
-.insurance-description .codex-editor__redactor { 
+.insurance-description .codex-editor__redactor {
     padding-bottom: 100px !important;
 }
 </style>

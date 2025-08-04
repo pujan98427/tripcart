@@ -9,8 +9,17 @@ import ToolTip from "@/components/ToolTip.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import Editor from "@/components/Editor.vue";
-import { PricingOptions, TravelInsurancePlan } from "@/services/travelInsurance/type";
-const props  = defineProps<{ travelInsurancePlan: TravelInsurancePlan, pricingOptions: PricingOptions[], currency: string, editorTools: object }>();
+import {
+    PricingOptions,
+    TravelInsurancePlan,
+} from "@/services/travel-insurance/type";
+const props = defineProps<{
+    travelInsurancePlan: TravelInsurancePlan;
+    pricingOptions: PricingOptions[];
+    currency: string;
+    editorTools: object;
+    isLoaded: boolean;
+}>();
 
 const emit = defineEmits<{
     (e: "delete"): void;
@@ -20,10 +29,15 @@ const emit = defineEmits<{
 const togglePlanDetails = ref(false);
 
 const displayPrice = computed(() => {
-    return props.travelInsurancePlan.pricingType === 'fixed' 
-        ? props.travelInsurancePlan.fixedPrice 
+    return props.travelInsurancePlan.pricingType === "fixed"
+        ? props.travelInsurancePlan.fixedPrice
         : props.travelInsurancePlan.percentage;
 });
+
+// Handle Editor data changes like in Post create page
+const saveCoverageDetails = (note) => {
+    props.travelInsurancePlan.coverageDetails = note;
+};
 </script>
 
 <template>
@@ -54,7 +68,10 @@ const displayPrice = computed(() => {
                         disabled
                     />
                     <span
-                        v-if="props.travelInsurancePlan.pricingType === 'percentage'"
+                        v-if="
+                            props.travelInsurancePlan.pricingType ===
+                            'percentage'
+                        "
                         class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
                     >
                         %
@@ -139,6 +156,9 @@ const displayPrice = computed(() => {
                         </div>
                         <div class="flex-1">
                             <Input
+                                v-model="
+                                    props.travelInsurancePlan.shortDescription
+                                "
                                 id="travel-plan-short-description"
                                 class="w-full"
                                 placeholder="Short Description"
@@ -152,9 +172,7 @@ const displayPrice = computed(() => {
                         <div
                             class="max-w-[280px] w-full flex items-center gap-1.5"
                         >
-                            <label
-                                class="text-sm font-semibold text-base-100"
-                            >
+                            <label class="text-sm font-semibold text-base-100">
                                 Pricing Type
                             </label>
                             <span
@@ -189,9 +207,7 @@ const displayPrice = computed(() => {
                         <div
                             class="max-w-[280px] w-full flex items-center gap-1.5"
                         >
-                            <label
-                                class="text-sm font-semibold text-base-100"
-                            >
+                            <label class="text-sm font-semibold text-base-100">
                                 Price
                             </label>
                             <span
@@ -219,7 +235,9 @@ const displayPrice = computed(() => {
                                 <Input
                                     class="w-full border-transparent h-[42px] remove-spin-button"
                                     type="number"
-                                    v-model="props.travelInsurancePlan.fixedPrice"
+                                    v-model="
+                                        props.travelInsurancePlan.fixedPrice
+                                    "
                                 />
                             </div>
                             <div
@@ -230,7 +248,9 @@ const displayPrice = computed(() => {
                                     type="number"
                                     min="0"
                                     max="100"
-                                    v-model="props.travelInsurancePlan.percentage"
+                                    v-model="
+                                        props.travelInsurancePlan.percentage
+                                    "
                                 />
                                 <span
                                     class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
@@ -244,9 +264,7 @@ const displayPrice = computed(() => {
                         <div
                             class="max-w-[280px] w-full flex items-center gap-1.5"
                         >
-                            <label
-                                class="text-sm font-semibold text-base-100"
-                            >
+                            <label class="text-sm font-semibold text-base-100">
                                 Coverage Details
                             </label>
                             <span
@@ -265,7 +283,12 @@ const displayPrice = computed(() => {
                         <div
                             class="flex-1 rounded bg-white border border-base-30 pl-10 pr-6 py-3 insurance-description"
                         >
-                            <Editor :tools="props.editorTools" />
+                            <Editor
+                                v-if="isLoaded"
+                                :note="props.travelInsurancePlan.coverageDetails"
+                                :tools="props.editorTools"
+                                @save-note="saveCoverageDetails"
+                            />
                         </div>
                     </div>
                     <div
@@ -295,6 +318,7 @@ const displayPrice = computed(() => {
                         </div>
                         <div class="flex-1">
                             <Input
+                                v-model="props.travelInsurancePlan.label"
                                 id="travel-plan-label"
                                 class="w-full"
                                 placeholder="Label"
