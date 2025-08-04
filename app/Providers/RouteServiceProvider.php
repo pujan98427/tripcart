@@ -49,17 +49,17 @@ class RouteServiceProvider extends ServiceProvider
 
             $limits = [];
 
-            $perMinute = config('private_api.throttle.max_requests_per_minute');
+            $perMinute = config('api_integrations.throttle.max_requests_per_minute');
             if ($perMinute) {
                 $limits[] = Limit::perMinute($perMinute)->by($apiKey);
             }
 
-            $perHour = config('private_api.throttle.max_requests_per_hour');
+            $perHour = config('api_integrations.throttle.max_requests_per_hour');
             if ($perHour) {
                 $limits[] = Limit::perHour($perHour)->by($apiKey);
             }
 
-            $perDay = config('private_api.throttle.max_requests_per_day');
+            $perDay = config('api_integrations.throttle.max_requests_per_day');
             if ($perDay) {
                 $limits[] = Limit::perDay($perDay)->by($apiKey);
             }

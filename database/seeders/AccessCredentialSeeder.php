@@ -14,7 +14,7 @@ class AccessCredentialSeeder extends Seeder
      */
     public function run(): void
     {
-        $accessTypesConfig = config('private_api.access_type_lists', []);
+        $accessTypesConfig = config('api_integrations.access_type_lists', []);
         if (!$accessTypesConfig) {
             return;
         }
@@ -28,8 +28,8 @@ class AccessCredentialSeeder extends Seeder
 
         Agency::query()->each(function ($agency) use ($allAccessTypes) {
             if (!AccessCredential::where('agency_id', $agency->id)->exists()) {
-                $plainApiKey = Str::random(config('private_api.max_api_key_length', 32));
-                $plainApiSecret = Str::random(config('private_api.max_api_secret_length', 32));
+                $plainApiKey = Str::random(config('api_integrations.max_api_key_length', 32));
+                $plainApiSecret = Str::random(config('api_integrations.max_api_secret_length', 32));
 
                 $apiKeyToStore = encode($plainApiKey);
                 $apiSecretToStore = encode($plainApiSecret);

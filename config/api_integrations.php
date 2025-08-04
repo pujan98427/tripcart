@@ -8,19 +8,19 @@
 
 return [
     // Maximum length (in characters) for generated API keys
-    'max_api_key_length'    => env('PRIVATE_API_MAX_KEY_LENGTH', 32),
+    'max_api_key_length'    => env('API_MAX_KEY_LENGTH', 32),
 
     // Maximum length (in characters) for generated API secrets
-    'max_api_secret_length' => env('PRIVATE_API_MAX_SECRET_LENGTH', 32),
+    'max_api_secret_length' => env('API_MAX_SECRET_LENGTH', 32),
 
     // Maximum number of API keys allowed per agency
-    'max_api_keys'          => env('PRIVATE_API_MAX_KEYS', 10),
+    'max_api_keys'          => env('API_MAX_KEYS', 10),
 
     // Throttling rules for API usage per key
     'throttle' => [
-        'max_requests_per_minute' => env('PRIVATE_API_MAX_REQUESTS_PER_MINUTE', 60),
-        'max_requests_per_hour'   => env('PRIVATE_API_MAX_REQUESTS_PER_HOUR', 3600),
-        'max_requests_per_day'    => env('PRIVATE_API_MAX_REQUESTS_PER_DAY', 72000)
+        'max_requests_per_minute' => env('API_MAX_REQUESTS_PER_MINUTE', 60),
+        'max_requests_per_hour'   => env('API_MAX_REQUESTS_PER_HOUR', 3600),
+        'max_requests_per_day'    => env('API_MAX_REQUESTS_PER_DAY', 72000)
     ],
 
     // Available access types for API credentials, grouped by resource
