@@ -33,9 +33,9 @@ export type TripTravelInsurance = {
     id: number;
     insuranceMandatory: boolean;
     insuranceType: string;
-    selectedInsurance: number[];
+    selectedInsurances: number[];
     insuranceOrder: InsuranceOrder[];
-    defaultInsurance: number;
+    defaultInsurance: string;
 } 
 export type InsuranceOrder = {
     id: number;

@@ -1,68 +1,51 @@
 <script setup lang="ts">
-import { InsuranceOrder, TravelInsurancePlan } from "@/services/travelInsurance/type";
-import { ref, watch } from "vue";
-import draggable from "vuedraggable";
+import RadioToggle from "@/components/RadioToggle.vue";
+import {
+    TravelInsurancePlan,
+    TripTravelInsurance,
+} from "@/services/travelInsurance/type";
 import DragSvg from "@/svgs/DragSvg.vue";
-import Editor from "@/components/Editor.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
 
 const props = defineProps<{
-    selectedInsurance: TravelInsurancePlan[];
-    insuranceOrder: InsuranceOrder[];
-    defaultInsurance: number;
+    insurancePlan: TravelInsurancePlan;
+    tripTravelInsurance: TripTravelInsurance;
 }>();
-const localInsuranceOrder = ref<InsuranceOrder[]>(props.insuranceOrder || []);
-const drag = ref(false);
 
 const emit = defineEmits<{
-    (e: "arrangeInsurance", newInsuranceOrder: InsuranceOrder[]): void;
+    (e: "deleteInsurancePlan", id: number): void;
 }>();
-
-watch(
-    () => props.insuranceOrder,
-    (newVal) => {
-        localInsuranceOrder.value = [...newVal];
-    },
-    { deep: true },
-);
-
-const arrangeInsuranceOrder = () => {
-    drag.value = false;
-    emit("arrangeInsurance", localInsuranceOrder.value);
-}
-
-const getInsurance = (id: number) => {
-    return props.selectedInsurance.find((insurance) => insurance.id === id);
-}
 </script>
 
 <template>
-    <draggable
-        v-model="localInsuranceOrder"
-        tag="div"
-        item-key="id"
-        handle=".handle"
-        @update="arrangeInsuranceOrder"
-        @end="drag = false"
-        @start="drag = true"
-    >
-        <template #item="{ element: column, index }">
-            <transition-group
-                class="border-2xl border-b border-base-30 last:border-b-0"
-                tag="div"
-                name="slide-up"
-                :animation="200"
-                appear
-                :key="column.id"
-            >
-                <div class="px-3 py-3.5">
-                    <span class="handle text-base-50 hover:text-primary-100 cursor-move">
-                        <DragSvg />
-                    </span>
-                </div>
-                <div class="pr-6 py-3.5 w-[368px]">
-                    {{ getInsurance(column.id)?.title }}
-                </div>
-            </transition-group>
-        </template>
-    </draggable>
+    <div class="flex items-center gap-3">
+        <div class="handle cursor-move p-1">
+            <DragSvg />
+        </div>
+        <div class="flex-1 min-w-0 px-6">
+            <span class="text-base-90 text-sm font-medium">
+                {{ props.insurancePlan.title }}
+            </span>
+        </div>
+        <div class="flex-1 min-w-0 px-6">
+            <span class="text-base-70 text-sm">
+                {{ props.insurancePlan.shortDescription }}
+            </span>
+        </div>
+        <div class="flex-shrink-0 max-w-[224px] w-full px-5">
+            <span class="text-base-90 text-sm font-medium">
+                ${{ props.insurancePlan.price }}
+            </span>
+        </div>
+        <div class="flex-shrink-0 max-w-[93px] w-full text-center px-5">
+            <RadioToggle
+                :value="props.insurancePlan.id.toString()"
+                v-model="props.tripTravelInsurance.defaultInsurance"
+                name="default_insurance"
+            />
+            <button @click="emit('deleteInsurancePlan', props.insurancePlan.id)">
+                <DeleteSvg />
+            </button>
+        </div>
+    </div>
 </template>

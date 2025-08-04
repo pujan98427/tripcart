@@ -7,13 +7,14 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import { ref, computed } from "vue";
+import { ref, computed, watch } from "vue";
 import {
     TripTravelInsurance,
     TravelInsurancePlan,
     TravelInsuranceType,
     InsuranceOrder,
 } from "@/services/travelInsurance/type";
+import draggable from "vuedraggable";
 import InsurancePlan from "./component/InsurancePlan.vue";
 
 const travelInsurancePlans = ref<TravelInsurancePlan[]>([
@@ -47,23 +48,46 @@ const tripTravelInsurance = ref<TripTravelInsurance>({
     id: 0,
     insuranceMandatory: false,
     insuranceType: "predefined",
-    selectedInsurance: [],
+    selectedInsurances: [],
     insuranceOrder: [],
-    defaultInsurance: 0,
+    defaultInsurance: "",
 });
 
-const selectedInsurance = computed(() => {
-    return travelInsurancePlans.value.filter((plan) => tripTravelInsurance.value.selectedInsurance.includes(plan.id));
+const selectedInsuranceIds = computed(() => {
+    return travelInsurancePlans.value.filter((plan) =>
+        tripTravelInsurance.value.selectedInsurances.includes(plan.id),
+    );
 });
 
+const localInsuranceOrder = ref<InsuranceOrder[]>([]);
+const drag = ref(false);
 
 const travelInsuranceTypeOptions: TravelInsuranceType[] = [
     { id: "predefined", value: "predefined", label: "Predefined" },
     { id: "affiliate_link", value: "affiliate_link", label: "Affiliate Link" },
 ];
-const arrangeInsurance = (newInsuranceOrder: InsuranceOrder[]) => {
-    tripTravelInsurance.value.insuranceOrder = newInsuranceOrder;
-}
+
+const arrangeInsurance = () => {
+    drag.value = false;
+    tripTravelInsurance.value.insuranceOrder = localInsuranceOrder.value;
+};
+
+const getInsurance = (id: number) => {
+    return selectedInsuranceIds.value.find((insurance) => insurance.id === id);
+};
+
+// Watch for changes in selectedInsurance and update localInsuranceOrder
+watch(
+    selectedInsuranceIds,
+    (newVal) => {
+        localInsuranceOrder.value = newVal.map((plan) => ({ id: plan.id }));
+    },
+    { deep: true, immediate: true },    
+);
+
+const deleteInsurancePlan = (id: number) => {
+    console.log(id);
+};
 </script>
 
 <template>
@@ -160,7 +184,7 @@ const arrangeInsurance = (newInsuranceOrder: InsuranceOrder[]) => {
                 </div>
                 <div class="flex-1 max-w-[512px]">
                     <v-select
-                        v-model="tripTravelInsurance.selectedInsurance"
+                        v-model="tripTravelInsurance.selectedInsurances"
                         :options="travelInsurancePlans"
                         class="w-full text-[12px] font-medium"
                         clearable
@@ -186,7 +210,9 @@ const arrangeInsurance = (newInsuranceOrder: InsuranceOrder[]) => {
                                     Description
                                 </span>
                             </div>
-                            <div class="flex-shrink-0 max-w-[224px] w-full px-5">
+                            <div
+                                class="flex-shrink-0 max-w-[224px] w-full px-5"
+                            >
                                 <span class="text-base-70 text-sm font-medium">
                                     Price
                                 </span>
@@ -201,12 +227,35 @@ const arrangeInsurance = (newInsuranceOrder: InsuranceOrder[]) => {
                         </div>
                     </div>
                     <div class="p-4 space-y-6">
-                        <InsurancePlan
-                            :selectedInsurance="selectedInsurance"
-                            :insuranceOrder="selectedInsurance.map((plan) => ({ id: plan.id }))"
-                            :defaultInsurance="tripTravelInsurance.defaultInsurance"
-                            @arrangeInsurance="arrangeInsurance"
-                        />
+                        <draggable
+                            v-model="localInsuranceOrder"
+                            tag="div"
+                            class="p-3 space-y-6"
+                            item-key="id"
+                            handle=".handle"
+                            @update="arrangeInsurance"
+                            @end="drag = false"
+                            @start="drag = true"
+                        >
+                            <template #item="{ element: column, index }">
+                                <transition-group
+                                    tag="div"
+                                    class="space-y-3"
+                                    name="slide-up"
+                                    :animation="200"
+                                    appear
+                                    :key="column.id"
+                                >
+                                    <InsurancePlan
+                                        v-if="getInsurance(column.id)"
+                                        :key="column.id"
+                                        :insurancePlan="getInsurance(column.id)"
+                                        :tripTravelInsurance="tripTravelInsurance"
+                                        @deleteInsurancePlan="deleteInsurancePlan"
+                                    />
+                                </transition-group>
+                            </template>
+                        </draggable>
                     </div>
                 </div>
             </div>
