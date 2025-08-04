@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use Exception;
 use Illuminate\Http\JsonResponse;
 
 abstract class BaseApiController extends Controller
@@ -61,5 +62,10 @@ abstract class BaseApiController extends Controller
     protected function validationErrorResponse(mixed $errors, string $message = 'Validation Error'): JsonResponse
     {
         return $this->errorResponse($message, 422, $errors);
+    }
+
+    protected function errorCode(Exception $e): int
+    {
+        return $e->getCode() ?: 400;
     }
 }

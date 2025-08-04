@@ -27,97 +27,26 @@ const isEditing = ref(false);
 const loading = ref(false);
 const apiKeys = ref([]);
 const selectedApiKey = ref(null);
+const accessTypeLists = ref([]);
 
 // Form data
-const formData = reactive({
+const formData = ref({
     name: "",
     api_key: "",
     api_secret: "",
-    access_type_lists: {
-        booking: {
-            title: "Booking Events",
-            events: [
-                { title: "View individual booking details", event: "booking.single", checked: false },
-                { title: "View list of bookings", event: "booking.list", checked: false },
-            ],
-        },
-        customer: {
-            title: "Customer Events",
-            events: [
-                { title: "View individual customer details", event: "customer.single", checked: false },
-                { title: "View list of customers", event: "customer.list", checked: false },
-            ],
-        },
-        enquiry_forms: {
-            title: "Enquiry Form Events",
-            events: [
-                { title: "View individual enquiry form details", event: "enquiry_forms.single", checked: false },
-                { title: "View submissions for enquiry forms", event: "enquiry_forms.list_submissions", checked: false },
-                { title: "View list of enquiry forms", event: "enquiry_forms.list_forms", checked: false },
-            ],
-        },
-        tours: {
-            title: "Tour Events",
-            events: [
-                { title: "View individual tour details", event: "tours.single", checked: false },
-                { title: "View list of tours", event: "tours.list", checked: false },
-            ],
-        },
-        payments: {
-            title: "Payment Events",
-            events: [
-                { title: "View individual payment details", event: "payments.single", checked: false },
-                { title: "View list of payments", event: "payments.list", checked: false },
-            ],
-        },
-    },
+    access_type: [],
     is_active: true
 });
 
 // Reset form
 const resetForm = () => {
-    formData.name = "";
-    formData.api_key = "";
-    formData.api_secret = "";
-    formData.access_type_lists = {
-        booking: {
-            title: "Booking Events",
-            events: [
-                { title: "View individual booking details", event: "booking.single", checked: false },
-                { title: "View list of bookings", event: "booking.list", checked: false },
-            ],
-        },
-        customer: {
-            title: "Customer Events",
-            events: [
-                { title: "View individual customer details", event: "customer.single", checked: false },
-                { title: "View list of customers", event: "customer.list", checked: false },
-            ],
-        },
-        enquiry_forms: {
-            title: "Enquiry Form Events",
-            events: [
-                { title: "View individual enquiry form details", event: "enquiry_forms.single", checked: false },
-                { title: "View submissions for enquiry forms", event: "enquiry_forms.list_submissions", checked: false },
-                { title: "View list of enquiry forms", event: "enquiry_forms.list_forms", checked: false },
-            ],
-        },
-        tours: {
-            title: "Tour Events",
-            events: [
-                { title: "View individual tour details", event: "tours.single", checked: false },
-                { title: "View list of tours", event: "tours.list", checked: false },
-            ],
-        },
-        payments: {
-            title: "Payment Events",
-            events: [
-                { title: "View individual payment details", event: "payments.single", checked: false },
-                { title: "View list of payments", event: "payments.list", checked: false },
-            ],
-        },
+    formData.value = {
+        name: "",
+        api_key: "",
+        api_secret: "",
+        access_type: [],
+        is_active: true
     };
-    formData.is_active = true;
     isEditing.value = false;
     selectedApiKey.value = null;
 };
@@ -154,7 +83,6 @@ const generateApiSecret = async () => {
 const fetchApiKeys = async () => {
     try {
         loading.value = true;
-        // Replace with actual API call
         const response = await fetch("/api/v1/api-access-credentials");
         const data = await response.json();
         apiKeys.value = data.data || [];
@@ -176,13 +104,7 @@ const createApiKey = async () => {
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({
-                name: formData.name,
-                api_key: formData.api_key,
-                api_secret: formData.api_secret,
-                allowed_events: getSelectedEvents(),
-                is_active: formData.is_active
-            })
+            body: JSON.stringify({...formData.value})
         });
         
         if (response.ok) {
@@ -211,13 +133,7 @@ const updateApiKey = async () => {
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({
-                name: formData.name,
-                api_key: formData.api_key,
-                api_secret: formData.api_secret,
-                allowed_events: getSelectedEvents(),
-                is_active: formData.is_active
-            })
+            body: JSON.stringify({...formData.value})
         });
         
         if (response.ok) {
@@ -267,48 +183,7 @@ const deleteApiKey = async (id) => {
 const editApiKey = (apiKey) => {
     selectedApiKey.value = apiKey;
     isEditing.value = true;
-    formData.name = apiKey.name;
-    formData.api_key = apiKey.api_key;
-    formData.api_secret = apiKey.api_secret;
-    formData.access_type_lists = apiKey.access_type_lists || {
-        booking: {
-            title: "Booking Events",
-            events: [
-                { title: "View individual booking details", event: "booking.single", checked: false },
-                { title: "View list of bookings", event: "booking.list", checked: false },
-            ],
-        },
-        customer: {
-            title: "Customer Events",
-            events: [
-                { title: "View individual customer details", event: "customer.single", checked: false },
-                { title: "View list of customers", event: "customer.list", checked: false },
-            ],
-        },
-        enquiry_forms: {
-            title: "Enquiry Form Events",
-            events: [
-                { title: "View individual enquiry form details", event: "enquiry_forms.single", checked: false },
-                { title: "View submissions for enquiry forms", event: "enquiry_forms.list_submissions", checked: false },
-                { title: "View list of enquiry forms", event: "enquiry_forms.list_forms", checked: false },
-            ],
-        },
-        tours: {
-            title: "Tour Events",
-            events: [
-                { title: "View individual tour details", event: "tours.single", checked: false },
-                { title: "View list of tours", event: "tours.list", checked: false },
-            ],
-        },
-        payments: {
-            title: "Payment Events",
-            events: [
-                { title: "View individual payment details", event: "payments.single", checked: false },
-                { title: "View list of payments", event: "payments.list", checked: false },
-            ],
-        },
-    };
-    formData.is_active = apiKey.is_active;
+    formData.value = {...apiKey};
     showModal.value = true;
 };
 
@@ -329,39 +204,51 @@ const saveApiKey = () => {
 
 // Toggle event category
 const toggleEventCategory = (category) => {
-    const allChecked = formData.access_type_lists[category].events.every(event => event.checked);
-    formData.access_type_lists[category].events.forEach(event => {
-        event.checked = !allChecked;
-    });
+    // const allChecked = formData.access_type_lists[category].events.every(event => event.checked);
+    // formData.access_type_lists[category].events.forEach(event => {
+    //     event.checked = !allChecked;
+    // });
 };
 
 // Toggle individual event
 const toggleEvent = (category, eventIndex) => {
-    formData.access_type_lists[category].events[eventIndex].checked = 
-        !formData.access_type_lists[category].events[eventIndex].checked;
+    // formData.access_type_lists[category].events[eventIndex].checked = 
+    //     !formData.access_type_lists[category].events[eventIndex].checked;
 };
 
 // Check if all events in category are selected
 const isAllSelected = (category) => {
-    return formData.access_type_lists[category].events.every(event => event.checked);
+    // return formData.access_type_lists[category].events.every(event => event.checked);
 };
 
 // Get selected events for API
 const getSelectedEvents = () => {
-    const selectedEvents = [];
-    Object.keys(formData.access_type_lists).forEach(category => {
-        formData.access_type_lists[category].events.forEach(event => {
-            if (event.checked) {
-                selectedEvents.push(event.event);
-            }
-        });
-    });
-    return selectedEvents;
+    // const selectedEvents = [];
+    // Object.keys(formData.access_type_lists).forEach(category => {
+    //     formData.access_type_lists[category].events.forEach(event => {
+    //         if (event.checked) {
+    //             selectedEvents.push(event.event);
+    //         }
+    //     });
+    // });
+    // return selectedEvents;
+};
+
+// Fetch access type lists
+const fetchAccessTypeLists = async () => {
+    try {
+        const response = await fetch("/api/v1/api-access-credentials/access-type-lists");
+        const data = await response.json();
+        accessTypeLists.value = data.data || [];
+    } catch (error) {
+        console.error("Error fetching access type lists:", error);
+    }
 };
 
 // Initialize
-onMounted(() => {
-    fetchApiKeys();
+onMounted(async () => {
+    await fetchAccessTypeLists();
+    await fetchApiKeys();
 });
 </script>
 <template>
@@ -413,7 +300,7 @@ onMounted(() => {
                                 <th
                                     class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-left"
                                 >
-                                    ID
+                                    S.N.
                                 </th>
                                 <th
                                     class="px-6  py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
@@ -435,15 +322,15 @@ onMounted(() => {
                         </thead>
                         <tbody class="w-full">
                             <template
-                                v-for="apiKey in apiKeys"
-                                :key="apiKey.id"
+                                v-for="(apiKey, index) in apiKeys"
+                                :key="apiKey.uuid"
                             >
                                 <tr
                                     class="odd:bg-base-150 rounded-2xl border-b even:bg-base-10 border-base-20 last:border-b-0"
                                 >
                                 <td class="px-6 py-4 text-sm text-base-70">
                                         <span class="whitespace-nowrap">
-                                            {{ apiKey.id }}
+                                            {{ index + 1 }}
                                         </span>
                                     </td>
                                     <td
@@ -559,7 +446,7 @@ onMounted(() => {
                         </div>
                         <div class="flex-1 border-base-30 border rounded-lg p-4 max-h-[370px] overflow-y-auto">
                             <ul class="space-y-4">
-                                <li v-for="(category, key) in formData.access_type_lists" :key="key">
+                                <li v-for="(category, key) in accessTypeLists" :key="key">
                                     <CheckBox 
                                         :label="category.title" 
                                         :checked="isAllSelected(key)"
@@ -569,7 +456,7 @@ onMounted(() => {
                                         <li v-for="(event, index) in category.events" :key="index">
                                             <CheckBox 
                                                 :label="event.title" 
-                                                :checked="event.checked"
+                                                :checked="formData.access_type.includes(event.event)"
                                                 @change="(checked) => toggleEvent(key, index)"
                                             />
                                         </li>

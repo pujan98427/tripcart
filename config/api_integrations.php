@@ -25,26 +25,74 @@ return [
 
     // Available access types for API credentials, grouped by resource
     'access_type_lists' => [
-        'customers' => [
-            'single' => 'View individual customer details',
-            'list'   => 'View list of customers',
+        'booking' => [
+            'title' => 'Booking Access',
+            'events' => [
+                [
+                    'title' => 'View a single booking',
+                    'event' => 'booking.view_one',
+                ],
+                [
+                    'title' => 'View all bookings',
+                    'event' => 'booking.view_all',
+                ],
+            ],
         ],
-        'bookings' => [
-            'single' => 'View individual booking details',
-            'list'   => 'View list of bookings',
+        'customer' => [
+            'title' => 'Customer Access',
+            'events' => [
+                [
+                    'title' => 'View a single customer',
+                    'event' => 'customer.view_one',
+                ],
+                [
+                    'title' => 'View all customers',
+                    'event' => 'customer.view_all',
+                ],
+            ],
         ],
-        'enquiry_forms' => [
-            'single'           => 'View individual enquiry form details',
-            'list_submissions' => 'View submissions for enquiry forms',
-            'list_forms'       => 'View list of enquiry forms',
+        'enquiry_form' => [
+            'title' => 'Enquiry Form Access',
+            'events' => [
+                [
+                    'title' => 'View a single enquiry form',
+                    'event' => 'enquiry_form.view_one',
+                ],
+                [
+                    'title' => 'View enquiry form submissions',
+                    'event' => 'enquiry_form.view_submissions',
+                ],
+                [
+                    'title' => 'View all enquiry forms',
+                    'event' => 'enquiry_form.view_all',
+                ],
+            ],
         ],
         'tours' => [
-            'single' => 'View individual tour details',
-            'list'   => 'View list of tours',
+            'title' => 'Tour Access',
+            'events' => [
+                [
+                    'title' => 'View a single tour',
+                    'event' => 'tour.view_one',
+                ],
+                [
+                    'title' => 'View all tours',
+                    'event' => 'tour.view_all',
+                ],
+            ],
         ],
         'payments' => [
-            'single' => 'View individual payment details',
-            'list'   => 'View list of payments',
+            'title' => 'Payment Access',
+            'events' => [
+                [
+                    'title' => 'View a single payment',
+                    'event' => 'payment.view_one',
+                ],
+                [
+                    'title' => 'View all payments',
+                    'event' => 'payment.view_all',
+                ],
+            ],
         ],
     ],
 ];

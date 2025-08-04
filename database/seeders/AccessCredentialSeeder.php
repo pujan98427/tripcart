@@ -19,10 +19,13 @@ class AccessCredentialSeeder extends Seeder
             return;
         }
 
+        // Build a flat array of all event keys (e.g. booking.view_one, customer.view_all, etc.)
         $allAccessTypes = collect($accessTypesConfig)
-            ->flatMap(fn($actions, $resource) =>
-                collect($actions)->keys()->map(fn($action) => "{$resource}.{$action}")
-            )
+            ->flatMap(function ($category, $resource) {
+                return collect($category['events'] ?? [])
+                    ->pluck('event')
+                    ->map(fn($event) => $event);
+            })
             ->values()
             ->toArray();
 
