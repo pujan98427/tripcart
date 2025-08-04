@@ -55,6 +55,37 @@ const cancelDelete = (): void => {
     showDeleteModal.value = false;
     itemToDelete.value = null;
 };
+const copyApiKey = async (apiKey: string) => {
+    try {
+        // Check if clipboard API is available
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(apiKey);
+            toast.success("API Key copied to clipboard");
+        } else {
+            // Fallback for older browsers or non-secure contexts
+            const textArea = document.createElement("textarea");
+            textArea.value = apiKey;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand("copy");
+                toast.success("API Key copied to clipboard");
+            } catch (err) {
+                toast.error("Failed to copy API Key. Please copy it manually.");
+            } finally {
+                document.body.removeChild(textArea);
+            }
+        }
+    } catch (error) {
+        console.error("Error copying to clipboard:", error);
+        toast.error("Failed to copy API Key. Please copy it manually.");
+    }
+};
 async function handleGenerateApiSecret() {
   loadingEffect.value.generateApiSecret = true;
   try {
@@ -241,6 +272,7 @@ return {
     maxKeys,
     formData,
     resetForm,
+    copyApiKey,
     cancelDelete,
     openDeleteModal,
     handleGenerateApiSecret,

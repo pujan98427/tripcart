@@ -35,11 +35,14 @@ const {
     openDeleteModal,
     handleDeleteApiKey,
     handleEditApiKey,
+    copyApiKey,
     isAllSelected,
     cancelDelete,
     toggleEventCategory,
     toggleEvent,
 } = store;
+
+
 
 
 </script>
@@ -109,7 +112,7 @@ const {
                                     Status
                                 </th>
                                 <th
-                                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-center text-sm"
                                 >
                                     Actions
                                 </th>
@@ -149,8 +152,9 @@ const {
                                         >Inactive</span
                                     >
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
+                                <td class="px-6 py-4 whitespace-nowrap text-center">
                                     <span class="space-x-4">
+                                       
                                         <span
                                             @click="handleEditApiKey(apiKey)"
                                             class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
@@ -284,6 +288,7 @@ const {
                             required
                             readonly
                         />
+                        <p class="text-xs mt-2 text-base-50">Click <span @click="copyApiKey(formData.api_key)" class="cursor-pointer underline-offset-4 font-medium hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">here</span> to copy the API Key to your clipboard</p>
                     </div>
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -296,23 +301,27 @@ const {
                             <span class="text-alert-red">*</span>
                         </label>
                     </div>
-                    <div class="flex-1 flex flex-row relative">
-                        <Input
-                            v-model="formData.api_secret"
-                            id="api_secret"
-                            class="w-full rounded-r-none bg-base-10 pr-[128px]"
-                            placeholder="API Secret"
-                            type="text"
-                            required
-                            readonly
-                        />
-                        <Button
-                            @click="handleGenerateApiSecret"
-                            class="rounded-l-none absolute right-0 top-0 bottom-0"
-                            type="button"
-                        >
-                            Generate
-                        </Button>
+                    <div class="flex-1">
+                        <div class="flex- flex flex-row relative">
+                            <Input
+                                v-model="formData.api_secret"
+                                id="api_secret"
+                                class="w-full rounded-r-none bg-base-10 pr-[128px]"
+                                placeholder="API Secret"
+                                type="text"
+                                required
+                                readonly
+                            />
+                            <Button
+                                @click="handleGenerateApiSecret"
+                                class="rounded-l-none absolute right-0 top-0 bottom-0"
+                                type="button"
+                            >
+                                Generate
+                            </Button>
+                        </div>
+
+                        <p class="text-xs mt-2 text-base-50">Click <span @click="copyApiKey(formData.api_secret)" class="cursor-pointer underline-offset-4 font-medium hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">here</span> to copy the API Secret to your clipboard</p>
                     </div>
                 </div>
                 <div class="border-b border-base-30"></div>
