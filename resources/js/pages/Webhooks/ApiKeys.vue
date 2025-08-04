@@ -212,13 +212,20 @@ const toggleEventCategory = (category) => {
 
 // Toggle individual event
 const toggleEvent = (category, eventIndex) => {
-    // formData.access_type_lists[category].events[eventIndex].checked = 
-    //     !formData.access_type_lists[category].events[eventIndex].checked;
+    const eventKey = accessTypeLists.value[category].events[eventIndex].event;
+    const idx = formData.value.access_type.indexOf(eventKey);
+    if (idx !== -1) {
+        formData.value.access_type.splice(idx, 1);
+    } else {
+        formData.value.access_type.push(eventKey);
+    }
 };
 
 // Check if all events in category are selected
 const isAllSelected = (category) => {
-    // return formData.access_type_lists[category].events.every(event => event.checked);
+    return accessTypeLists.value[category].events.every(event =>
+        formData.value.access_type.includes(event.event)
+    );
 };
 
 // Get selected events for API
