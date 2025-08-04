@@ -55,32 +55,3 @@ export async function getApiKey(uuid) {
     return Api().get(`/api-access-credentials/${uuid}`);
 }
 
-// Get a single API key by slug
-export async function getApiKeyBySlug(slug) {
-    return Api().get(`/api-access-credentials/${slug}`);
-}
-
-// Save a draft for a trip by slug
-export async function saveDraftTrip(slug) {
-    return Api().post(`/trip/${slug}/draft`);
-}
-
-// Get trip dates by slug
-export async function getTripDate(slug) {
-    return Api().get(`/trip/${slug}/dates`);
-}
-
-// Save trip dates by slug
-export async function saveTripDate(slug, formData) {
-    return Api().post(`/trip/${slug}/dates`, formData);
-}
-
-// Get trip price categories by slug
-export async function getTripPriceCategory(slug) {
-    return Api().get(`/trip/${slug}/prices`);
-}
-
-// Remove a trip date by tripSlug and dateSlug
-export async function removeTripDate(tripSlug, dateSlug) {
-    return Api().delete(`/trip/${tripSlug}/dates/${dateSlug}`);
-}
