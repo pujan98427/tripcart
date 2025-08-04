@@ -109,10 +109,10 @@ class AccessCredentialController extends BaseApiController
             $accessCredential = AccessCredential::create([
                 'uuid' => Str::uuid(),
                 'agency_id' => $this->userAgencyId(),
-                'name' => $request->input('name'),
-                'access_type' => $request->input('access_type'),
-                'api_key' => encode($request->input('api_key')),
-                'api_secret' => encode($request->input('api_secret')),
+                'name' => $request->name,
+                'access_type' => $request->access_type,
+                'api_key' => encode($request->api_key),
+                'api_secret' => encode($request->api_secret),
             ]);
 
             return $this->successResponse(
@@ -148,10 +148,10 @@ class AccessCredentialController extends BaseApiController
             }
 
             $accessCredential->update([
-                'name' => $request->input('name'),
-                'access_type' => $request->input('access_type'),
-                'api_key' => encode($request->input('api_key')),
-                'api_secret' => encode($request->input('api_secret')),
+                'name' => $request->name,
+                'access_type' => $request->access_type,
+                'api_key' => encode($request->api_key),
+                'api_secret' => encode($request->api_secret),
             ]);
 
             return $this->successResponse(
