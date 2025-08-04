@@ -700,7 +700,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('/', [AccessCredentialController::class, 'index']);
         Route::post('/', [AccessCredentialController::class, 'store']);
         Route::patch('/{uuid}', [AccessCredentialController::class, 'update']);
-        Route::delete('/{id}', [AccessCredentialController::class, 'destroy']);
+        Route::delete('/{uuid}', [AccessCredentialController::class, 'destroy']);
     });
 });
 

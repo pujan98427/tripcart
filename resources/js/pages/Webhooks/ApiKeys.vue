@@ -102,13 +102,14 @@ async function fetchApiKeysList() {
   }
 }
 
-async function handleDeleteApiKey(id: number) {
-  if (!confirm("Are you sure you want to delete this API key?")) return;
+async function handleDeleteApiKey(index: number) {
+  const uuid = apiKeys.value[index].uuid;
+  if (!confirm(`Are you sure you want to delete this ${apiKeys.value[index].name} API key?`)) return;
   loadingEffect.value.deleteApiKey = true;
   try {
-    const response = await deleteApiKeyService(id);
+    const response = await deleteApiKeyService(uuid);
     if (response.status === 200) {
-      await fetchApiKeysList();
+      apiKeys.value.splice(index, 1);
       toast.success("API Key deleted successfully");
     } else {
       throw new Error("Failed to delete API key");
@@ -307,7 +308,7 @@ onMounted(async () => {
                       </span>
                     </span>
                     <span
-                      @click="handleDeleteApiKey(apiKey.id)"
+                      @click="handleDeleteApiKey(index)"
                       class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                     >
                       <DeleteSvg />

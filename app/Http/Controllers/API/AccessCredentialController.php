@@ -5,17 +5,18 @@ namespace App\Http\Controllers\API;
 use App\Http\Requests\API\AccessCredentialRequest;
 use App\Http\Resources\API\AccessCredentialResource;
 use App\Models\AccessCredential;
-use Exception;
 use Illuminate\Support\Str;
+use Illuminate\Http\JsonResponse;
+use Exception;
 
 class AccessCredentialController extends BaseApiController
 {
     /**
-     * Retrieve the available access type lists for API credentials.
+     * Get the available access type lists for API credentials.
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
-    public function accessTypeLists()
+    public function accessTypeLists(): JsonResponse
     {
         try {
             $accessTypeLists = config('api_integrations.access_type_lists', []);
@@ -31,21 +32,22 @@ class AccessCredentialController extends BaseApiController
     /**
      * Generate a random API secret.
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
-    public function generateSecret()
+    public function generateSecret(): JsonResponse
     {
         $length = config('api_integrations.max_api_secret_length', 32);
         $plainApiSecret = Str::random($length);
+
         return $this->successResponse($plainApiSecret, 'Secret generated successfully.');
     }
 
     /**
      * Generate a random API key and secret.
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
-    public function generateApiKeyAndSecret()
+    public function generateApiKeyAndSecret(): JsonResponse
     {
         $keyLength = config('api_integrations.max_api_key_length', 32);
         $secretLength = config('api_integrations.max_api_secret_length', 32);
@@ -56,7 +58,7 @@ class AccessCredentialController extends BaseApiController
         return $this->successResponse(
             [
                 'api_key' => $plainApiKey,
-                'api_secret' => $plainApiSecret
+                'api_secret' => $plainApiSecret,
             ],
             'API Key and Secret generated successfully.'
         );
@@ -65,9 +67,9 @@ class AccessCredentialController extends BaseApiController
     /**
      * List all API access credentials for the current agency.
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
-    public function index()
+    public function index(): JsonResponse
     {
         try {
             $credentials = AccessCredential::where('agency_id', $this->userAgencyId())
@@ -90,15 +92,15 @@ class AccessCredentialController extends BaseApiController
      * Store a new API access credential.
      *
      * @param AccessCredentialRequest $request
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
-    public function store(AccessCredentialRequest $request)
+    public function store(AccessCredentialRequest $request): JsonResponse
     {
         try {
             $maxKeys = config('api_integrations.max_api_keys');
             $currentCount = AccessCredential::where('agency_id', $this->userAgencyId())->count();
 
-            if ($currentCount >= $maxKeys) {
+            if ($maxKeys !== null && $currentCount >= $maxKeys) {
                 $message = 'You have reached the maximum allowed number of API keys. Please delete an existing key before creating a new one.';
                 return $this->errorResponse(
                     $message,
@@ -107,12 +109,12 @@ class AccessCredentialController extends BaseApiController
             }
 
             $accessCredential = AccessCredential::create([
-                'uuid' => Str::uuid(),
-                'agency_id' => $this->userAgencyId(),
-                'name' => $request->name,
-                'access_type' => $request->access_type,
-                'api_key' => encode($request->api_key),
-                'api_secret' => encode($request->api_secret),
+                'uuid'        => Str::uuid(),
+                'agency_id'   => $this->userAgencyId(),
+                'name'        => $request->input('name'),
+                'access_type' => $request->input('access_type'),
+                'api_key'     => encode($request->input('api_key')),
+                'api_secret'  => encode($request->input('api_secret')),
             ]);
 
             return $this->successResponse(
@@ -132,9 +134,9 @@ class AccessCredentialController extends BaseApiController
      *
      * @param AccessCredentialRequest $request
      * @param string $uuid
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
-    public function update(AccessCredentialRequest $request, $uuid)
+    public function update(AccessCredentialRequest $request, string $uuid): JsonResponse
     {
         try {
             $accessCredential = AccessCredential::where('uuid', $uuid)->first();
@@ -148,10 +150,10 @@ class AccessCredentialController extends BaseApiController
             }
 
             $accessCredential->update([
-                'name' => $request->name,
-                'access_type' => $request->access_type,
-                'api_key' => encode($request->api_key),
-                'api_secret' => encode($request->api_secret),
+                'name'        => $request->input('name'),
+                'access_type' => $request->input('access_type'),
+                'api_key'     => encode($request->input('api_key')),
+                'api_secret'  => encode($request->input('api_secret')),
             ]);
 
             return $this->successResponse(
@@ -161,6 +163,39 @@ class AccessCredentialController extends BaseApiController
         } catch (Exception $e) {
             return $this->errorResponse(
                 'Failed to update access credential.',
+                $this->errorCode($e)
+            );
+        }
+    }
+
+    /**
+     * Delete an existing API access credential.
+     *
+     * @param string $uuid
+     * @return JsonResponse
+     */
+    public function destroy(string $uuid): JsonResponse
+    {
+        try {
+            $accessCredential = AccessCredential::where('uuid', $uuid)->first();
+
+            if (!$accessCredential) {
+                $message = 'Access credential not found.';
+                return $this->errorResponse(
+                    $message,
+                    $this->errorCode(new Exception($message))
+                );
+            }
+
+            $accessCredential->delete();
+
+            return $this->successResponse(
+                null,
+                'Access credential deleted successfully.'
+            );
+        } catch (Exception $e) {
+            return $this->errorResponse(
+                'Failed to delete access credential.',
                 $this->errorCode($e)
             );
         }
