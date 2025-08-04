@@ -5,7 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Http\Resources\API\AccessCredentialResource;
 use App\Models\AccessCredential;
 use Exception;
-
+use Illuminate\Support\Str;
 class AccessCredentialController extends BaseApiController
 {
     /**
@@ -24,6 +24,12 @@ class AccessCredentialController extends BaseApiController
                 $this->errorCode($e)
             );
         }
+    }
+
+    public function generateSecret()
+    {
+        $plainApiSecret = Str::random(config('api_integrations.max_api_secret_length', 32));
+        return $this->successResponse(encode($plainApiSecret), 'Secret generated successfully.');
     }
 
     /**

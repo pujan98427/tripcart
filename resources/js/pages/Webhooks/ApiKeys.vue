@@ -55,22 +55,12 @@ const resetForm = () => {
 
 // Generate API Secret
 const generateApiSecret = async () => {
+    loading.value = true;
     try {
-        loading.value = true;
-        const response = await fetch("/api/v1/api-access-credentials/generate-secret", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            }
-        });
-        
-        if (response.ok) {
-            const data = await response.json();
-            formData.api_secret = data.api_secret;
-            toast.success("API Secret generated successfully");
-        } else {
-            throw new Error("Failed to generate API secret");
-        }
+        const response = await fetch("/api/v1/api-access-credentials/generate-secret");
+        const { data } = await response.json();
+        formData.value.api_secret = data;
+        toast.success("API Secret generated successfully");
     } catch (error) {
         console.error("Error generating API secret:", error);
         toast.error("Error generating API secret");
