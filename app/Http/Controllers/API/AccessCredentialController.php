@@ -72,8 +72,8 @@ class AccessCredentialController extends BaseApiController
                 'agency_id' => $this->userAgencyId(),
                 'name' => $request->name,
                 'access_type' => $request->access_type,
-                'api_key' => $request->api_key,
-                'api_secret' => $request->api_secret,
+                'api_key' => encode($request->api_key),
+                'api_secret' => encode($request->api_secret),
             ]);
             return $this->successResponse(
                 new AccessCredentialResource($accessCredential),
@@ -100,8 +100,8 @@ class AccessCredentialController extends BaseApiController
             $accessCredential->update([
                 'name' => $request->name,
                 'access_type' => $request->access_type,
-                'api_key' => $request->api_key,
-                'api_secret' => $request->api_secret,
+                'api_key' => encode($request->api_key),
+                'api_secret' => encode($request->api_secret),
             ]);
             return $this->successResponse(
                 new AccessCredentialResource($accessCredential),

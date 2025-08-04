@@ -14,6 +14,15 @@ import Input from "@/components/Input.vue";
 import { createToaster } from "@/toast";
 import EmptyCase from "@/components/EmptyCase.vue";
 import TableLoader from "@/components/TableLoader.vue";
+import {
+  getApiKeys,
+  getAccessTypeLists,
+  createApiKey,
+  updateApiKey,
+  deleteApiKey as deleteApiKeyService,
+  generateApiSecret as generateApiSecretService,
+  generateApiKeyAndSecret as generateApiKeyAndSecretService,
+} from "@/services/access-credentials";
 
 const router = useRouter();
 const toast = createToaster();
@@ -29,9 +38,9 @@ const loadingEffect = ref({
   fetchApiKeys: false,
   fetchAccessTypeLists: false,
 });
-const apiKeys = ref([]);
-const selectedApiKey = ref(null);
-const accessTypeLists = ref([]);
+const apiKeys = ref<any[]>([]);
+const selectedApiKey = ref<any>(null);
+const accessTypeLists = ref<any[]>([]);
 
 const formData = ref({
   name: "",
@@ -41,7 +50,7 @@ const formData = ref({
   is_active: true,
 });
 
-const resetForm = () => {
+function resetForm() {
   formData.value = {
     name: "",
     api_key: "",
@@ -51,13 +60,12 @@ const resetForm = () => {
   };
   isEditing.value = false;
   selectedApiKey.value = null;
-};
+}
 
-const generateApiSecret = async () => {
+async function handleGenerateApiSecret() {
   loadingEffect.value.generateApiSecret = true;
   try {
-    const response = await fetch("/api/v1/api-access-credentials/generate-secret");
-    const { data } = await response.json();
+    const { data } = await generateApiSecretService();
     formData.value.api_secret = data;
   } catch (error) {
     console.error("Error generating API secret:", error);
@@ -65,13 +73,12 @@ const generateApiSecret = async () => {
   } finally {
     loadingEffect.value.generateApiSecret = false;
   }
-};
+}
 
-const generateApiKeyAndSecret = async () => {
+async function handleGenerateApiKeyAndSecret() {
   loadingEffect.value.generateApiKeyAndSecret = true;
   try {
-    const response = await fetch("/api/v1/api-access-credentials/generate-api-key-and-secret");
-    const { data } = await response.json();
+    const { data } = await generateApiKeyAndSecretService();
     formData.value.api_key = data.api_key;
     formData.value.api_secret = data.api_secret;
   } catch (error) {
@@ -80,13 +87,12 @@ const generateApiKeyAndSecret = async () => {
   } finally {
     loadingEffect.value.generateApiKeyAndSecret = false;
   }
-};
+}
 
-const fetchApiKeys = async () => {
+async function fetchApiKeysList() {
   loadingEffect.value.fetchApiKeys = true;
   try {
-    const response = await fetch("/api/v1/api-access-credentials");
-    const data = await response.json();
+    const { data } = await getApiKeys();
     apiKeys.value = data.data || [];
   } catch (error) {
     console.error("Error fetching API keys:", error);
@@ -94,17 +100,15 @@ const fetchApiKeys = async () => {
   } finally {
     loadingEffect.value.fetchApiKeys = false;
   }
-};
+}
 
-const deleteApiKey = async (id: number) => {
+async function handleDeleteApiKey(id: number) {
   if (!confirm("Are you sure you want to delete this API key?")) return;
   loadingEffect.value.deleteApiKey = true;
   try {
-    const response = await fetch(`/api/v1/api-access-credentials/${id}`, {
-      method: "DELETE",
-    });
-    if (response.ok) {
-      await fetchApiKeys();
+    const response = await deleteApiKeyService(id);
+    if (response.status === 200) {
+      await fetchApiKeysList();
       toast.success("API Key deleted successfully");
     } else {
       throw new Error("Failed to delete API key");
@@ -115,58 +119,55 @@ const deleteApiKey = async (id: number) => {
   } finally {
     loadingEffect.value.deleteApiKey = false;
   }
-};
+}
 
-const editApiKey = (apiKey: any) => {
+function handleEditApiKey(apiKey: any) {
   selectedApiKey.value = apiKey;
   isEditing.value = true;
-  formData.value = { ...apiKey };
+  formData.value = {
+    name: apiKey.name || "",
+    api_key: apiKey.api_key || "",
+    api_secret: apiKey.api_secret || "",
+    access_type: Array.isArray(apiKey.access_type) ? [...apiKey.access_type] : [],
+    is_active: apiKey.is_active ?? true,
+  };
   showModal.value = true;
-};
+}
 
-const addApiKey = () => {
+function handleAddApiKey() {
   resetForm();
-  generateApiKeyAndSecret();
+  handleGenerateApiKeyAndSecret();
   showModal.value = true;
-};
+}
 
-const saveApiKey = async () => {
+async function handleSaveApiKey() {
   if (!formData.value.name || !formData.value.api_key || !formData.value.api_secret) {
     toast.error("Please enter API key name, API key and API secret");
     return;
   }
-  let url = "/api/v1/api-access-credentials";
-  let method = "POST";
-  if (isEditing.value) {
-    url = `/api/v1/api-access-credentials/${selectedApiKey.value.uuid}`;
-    method = "PATCH";
-  }
 
   loadingEffect.value.createApiKey = true;
   try {
-    const response = await fetch(url, {
-      method,
-      headers: {
-        "Content-Type": "application/json",
-        "X-Requested-With": "XMLHttpRequest",
-      },
-      credentials: "same-origin",
-      body: JSON.stringify({ ...formData.value }),
-    });
+    let response;
+    if (isEditing.value && selectedApiKey.value?.uuid) {
+      response = await updateApiKey(selectedApiKey.value.uuid, formData.value);
+    } else {
+      response = await createApiKey(formData.value);
+    }
 
     if (response.status === 419) {
       toast.error("Session expired or CSRF token missing. Please refresh the page and try again.");
       return;
     }
 
-    if (response.ok) {
+    if (response.status === 200) {
       toast.success(isEditing.value ? "API Key updated successfully" : "API Key created successfully");
-      await fetchApiKeys();
+      await fetchApiKeysList();
       showModal.value = false;
     } else {
       let errorMsg = isEditing.value ? "Failed to update API key" : "Failed to create API key";
       try {
-        const errorData = await response.json();
+        const errorData = response.data;
         if (errorData && errorData.message) errorMsg = errorData.message;
       } catch {}
       throw new Error(errorMsg);
@@ -177,50 +178,51 @@ const saveApiKey = async () => {
   } finally {
     loadingEffect.value.createApiKey = false;
   }
-};
+}
 
-const toggleEventCategory = (category: number) => {
-  const events = accessTypeLists.value[category].events.map((event: any) => event.event);
+function toggleEventCategory(categoryIdx: number) {
+  const events = accessTypeLists.value[categoryIdx]?.events?.map((event: any) => event.event) || [];
   const allSelected = events.every((event: string) => formData.value.access_type.includes(event));
   if (allSelected) {
     formData.value.access_type = formData.value.access_type.filter((event: string) => !events.includes(event));
   } else {
     formData.value.access_type = Array.from(new Set([...formData.value.access_type, ...events]));
   }
-};
+}
 
-const toggleEvent = (category: number, eventIndex: number) => {
-  const eventKey = accessTypeLists.value[category].events[eventIndex].event;
+function toggleEvent(categoryIdx: number, eventIdx: number) {
+  const eventKey = accessTypeLists.value[categoryIdx]?.events?.[eventIdx]?.event;
+  if (!eventKey) return;
   const idx = formData.value.access_type.indexOf(eventKey);
   if (idx !== -1) {
     formData.value.access_type.splice(idx, 1);
   } else {
     formData.value.access_type.push(eventKey);
   }
-};
+}
 
-const isAllSelected = (category: number) => {
-  return accessTypeLists.value[category].events.every((event: any) =>
+function isAllSelected(categoryIdx: number) {
+  const events = accessTypeLists.value[categoryIdx]?.events || [];
+  return events.length > 0 && events.every((event: any) =>
     formData.value.access_type.includes(event.event)
   );
-};
+}
 
-const fetchAccessTypeLists = async () => {
+async function fetchAccessTypeListsData() {
   loadingEffect.value.fetchAccessTypeLists = true;
   try {
-    const response = await fetch("/api/v1/api-access-credentials/access-type-lists");
-    const data = await response.json();
+    const { data } = await getAccessTypeLists();
     accessTypeLists.value = data.data || [];
   } catch (error) {
     console.error("Error fetching access type lists:", error);
   } finally {
     loadingEffect.value.fetchAccessTypeLists = false;
   }
-};
+}
 
 onMounted(async () => {
-  await fetchAccessTypeLists();
-  await fetchApiKeys();
+  await fetchAccessTypeListsData();
+  await fetchApiKeysList();
 });
 </script>
 
@@ -237,7 +239,7 @@ onMounted(async () => {
           <div>
             <Button
               classes="py-[11px] gap-2 inline-flex px-6 text-sm"
-              @click="addApiKey"
+              @click="handleAddApiKey"
               :disabled="loadingEffect.generateApiKeyAndSecret"
             >
               <span class="inline-flex">
@@ -291,7 +293,7 @@ onMounted(async () => {
                 <td class="px-6 py-4 whitespace-nowrap">
                   <span class="space-x-4">
                     <span
-                      @click="editApiKey(apiKey)"
+                      @click="handleEditApiKey(apiKey)"
                       class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                     >
                       <EditSvg />
@@ -305,7 +307,7 @@ onMounted(async () => {
                       </span>
                     </span>
                     <span
-                      @click="deleteApiKey(apiKey.id)"
+                      @click="handleDeleteApiKey(apiKey.id)"
                       class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                     >
                       <DeleteSvg />
@@ -335,7 +337,7 @@ onMounted(async () => {
       @close-modal="showModal = false"
     >
       <div class="border-b border-base-30 my-4"></div>
-      <form @submit.prevent="saveApiKey" class="space-y-6">
+      <form @submit.prevent="handleSaveApiKey" class="space-y-6">
         <div class="flex flex-col tablet-md:flex-row gap-4">
           <div class="basis-[248px] inline-flex items-center gap-1.5">
             <label class="text-sm font-semibold text-base-100" for="api_key_name">
@@ -418,7 +420,7 @@ onMounted(async () => {
               readonly
             />
             <Button
-              @click="generateApiSecret"
+              @click="handleGenerateApiSecret"
               class="rounded-l-none absolute right-0 top-0 bottom-0"
               type="button"
             >
