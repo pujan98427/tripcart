@@ -45,7 +45,13 @@ class BookingController extends BaseApiController
     public function list()
     {
         if(request()->has('code')){
+            if(!$this->hasAccessTo('booking.view_one')){
+                return $this->errorResponse('You are not authorized to access this resource.', 403);
+            }
             return $this->show(request()->get('code'));
+        }
+        if(!$this->hasAccessTo('booking.view_all')){
+            return $this->errorResponse('You are not authorized to access this resource.', 403);
         }
         $perPage = request()->get('per_page', 15);
         $bookings = $this->bookingQuery()->paginate($perPage);
@@ -71,6 +77,9 @@ class BookingController extends BaseApiController
      */
     public function show($code)
     {
+        if(!$this->hasAccessTo('booking.view_one')){
+            return $this->errorResponse('You are not authorized to access this resource.', 403);
+        }
         $booking = $this->bookingQuery()
             ->where('slug', $code)
             ->first();

@@ -51,9 +51,15 @@ class PaymentController extends BaseApiController
      */
     public function list()
     {
-        $code = request('code');
-        if ($code) {
-            return $this->show($code);
+        if (request()->has('code')) {
+            if(!$this->hasAccessTo('payment.view_one')){
+                return $this->errorResponse('You are not authorized to access this resource.', 403);
+            }
+            return $this->show(request()->get('code'));
+        }
+
+        if(!$this->hasAccessTo('payment.view_all')){
+            return $this->errorResponse('You are not authorized to access this resource.', 403);
         }
 
         $perPage = request()->get('per_page', 15);
@@ -80,6 +86,9 @@ class PaymentController extends BaseApiController
      */
     public function show($code)
     {
+        if(!$this->hasAccessTo('payment.view_one')){
+            return $this->errorResponse('You are not authorized to access this resource.', 403);
+        }
         $paymentId = decode($code);
         $payment = $this->paymentQuery()->where('id', $paymentId)->first();
 
