@@ -49,6 +49,7 @@ const tripTravelInsurance = ref<TripTravelInsurance>({
     insuranceType: "predefined",
     selectedInsurance: [],
     insuranceOrder: [],
+    defaultInsurance: 0,
 });
 
 const selectedInsurance = computed(() => {
@@ -203,6 +204,7 @@ const arrangeInsurance = (newInsuranceOrder: InsuranceOrder[]) => {
                         <InsurancePlan
                             :selectedInsurance="selectedInsurance"
                             :insuranceOrder="selectedInsurance.map((plan) => ({ id: plan.id }))"
+                            :defaultInsurance="tripTravelInsurance.defaultInsurance"
                             @arrangeInsurance="arrangeInsurance"
                         />
                     </div>

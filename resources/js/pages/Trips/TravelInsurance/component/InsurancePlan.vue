@@ -1,20 +1,21 @@
 <script setup lang="ts">
-import { TravelInsurancePlan } from "@/services/travelInsurance/type";
+import { InsuranceOrder, TravelInsurancePlan } from "@/services/travelInsurance/type";
 import { ref, watch } from "vue";
 import draggable from "vuedraggable";
 import DragSvg from "@/svgs/DragSvg.vue";
-import { InsuranceOrder } from "@/services/travelInsurance/type";
+import Editor from "@/components/Editor.vue";
 
 const props = defineProps<{
     selectedInsurance: TravelInsurancePlan[];
     insuranceOrder: InsuranceOrder[];
+    defaultInsurance: number;
 }>();
 const localInsuranceOrder = ref<InsuranceOrder[]>(props.insuranceOrder || []);
-console.log(localInsuranceOrder.value);
+const drag = ref(false);
+
 const emit = defineEmits<{
     (e: "arrangeInsurance", newInsuranceOrder: InsuranceOrder[]): void;
 }>();
-const drag = ref(false);
 
 watch(
     () => props.insuranceOrder,
@@ -25,7 +26,12 @@ watch(
 );
 
 const arrangeInsuranceOrder = () => {
+    drag.value = false;
     emit("arrangeInsurance", localInsuranceOrder.value);
+}
+
+const getInsurance = (id: number) => {
+    return props.selectedInsurance.find((insurance) => insurance.id === id);
 }
 </script>
 
@@ -35,7 +41,7 @@ const arrangeInsuranceOrder = () => {
         tag="div"
         item-key="id"
         handle=".handle"
-        @update="insuranceOrder"
+        @update="arrangeInsuranceOrder"
         @end="drag = false"
         @start="drag = true"
     >
@@ -54,7 +60,7 @@ const arrangeInsuranceOrder = () => {
                     </span>
                 </div>
                 <div class="pr-6 py-3.5 w-[368px]">
-                    {{ column.id }}
+                    {{ getInsurance(column.id)?.title }}
                 </div>
             </transition-group>
         </template>
