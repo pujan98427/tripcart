@@ -244,7 +244,7 @@ const {
                                     :checked="isAllSelected(key)"
                                     @change="() => toggleEventCategory(key)"
                                 />
-                                <ul class="space-y-2 ml-2 mt-2">
+                                <ul class="space-y-2 ml-8 mt-2">
                                     <li
                                         v-for="(
                                             event, index

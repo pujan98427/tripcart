@@ -11,6 +11,7 @@ import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import { createWebhook as createWebhookService, getAccessTypeLists, updateWebhook, getWebhook } from "@/services/webhooks";
 import { useRoute } from "vue-router";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
 const router = useRouter();
 const route = useRoute();
@@ -150,7 +151,16 @@ onMounted(async () => {
       <section class="pl-[282px] pb-8">
         <div>
           <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto">
-            <h2 class="text-3xl text-base-90">New Webhook</h2>
+            <div class=" flex items-center text-base-90 ">
+                        <router-link
+                            :to="{ name: 'webhooks' }"
+                            class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
+                            >
+                                <ArrowLeftSvg />
+                        </router-link>
+                        <h2 class="text-3xl text-base-90">New Webhook</h2>
+                    </div>
+          
           </div>
           <div class="border-t border-base-30 my-6"></div>
         </div>
@@ -196,7 +206,7 @@ onMounted(async () => {
                       :checked="isAllSelected(idx)"
                       @change="() => toggleEventCategory(idx)"
                     />
-                    <ul class="space-y-2 ml-2 mt-2">
+                    <ul class="space-y-2 ml-8 mt-2">
                       <li v-for="(event, index) in category.events" :key="index">
                         <CheckBox
                           :label="event.title"

@@ -92,22 +92,13 @@ onMounted(fetchWebhooks);
     <main class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden">
       <section class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto">
         <div class="flex justify-between items-center gap-8">
-          <div>
+          <div class="flex-1">
             <h2 class="text-3xl text-base-90">Webhooks</h2>
             <Subdued>
               Tripcart's Webhooks feature lets you automatically send real-time data to external applications when key events occur—like new bookings, payments, or cancellations.
             </Subdued>
           </div>
-          <div class="space-y-6">
-            <Button
-              classes="py-[11px] gap-2 inline-flex px-6 text-sm"
-              @click="addNewWebhook"
-            >
-              <span class="inline-flex">
-                <AddSvg />
-              </span>
-              Add Webhook
-            </Button>
+          <div class=" flex items-center gap-4">
             <a
               href="https://docs.tripcart.com/article/reviews/"
               rel="noopener noreferrer nofollow"
@@ -119,13 +110,23 @@ onMounted(fetchWebhooks);
               </span>
               Documentation
             </a>
+            <Button
+              classes="py-[11px] gap-2 flex px-6 text-sm"
+              @click="addNewWebhook"
+            >
+              <span class="inline-flex">
+                <AddSvg />
+              </span>
+              Add Webhook
+            </Button>
+           
           </div>
         </div>
 
         <div class="border-t border-base-20 my-6"></div>
 
         <div
-          class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden mt-4"
+          class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1440px]:overflow-x-auto max-[1440px]:overflow-y-hidden mt-4"
         >
           <TableLoader v-if="loading.fetchWebhooks" />
 
@@ -137,7 +138,7 @@ onMounted(fetchWebhooks);
           <table v-else class="w-full rounded-lg">
             <thead>
               <tr class="rounded-t-2xl bg-base-10">
-                <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-left">
+                <th class="pl-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-left">
                   S.N.
                 </th>
                 <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">
@@ -166,22 +167,29 @@ onMounted(fetchWebhooks);
                 :key="webhook.code"
                 class="odd:bg-base-150 rounded-2xl border-b even:bg-base-10 border-base-20 last:border-b-0"
               >
-                <td class="px-6 py-4 text-sm text-base-70">
+                <td class="pl-6 py-4 text-center text-sm text-base-70">
                   <span class="whitespace-nowrap">
                     {{ idx + 1 }}
                   </span>
                 </td>
-                <td class="px-6 py-4 tablet-md:min-w-[500px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle">
+                <td class="px-6 py-4 tablet-md:min-w-[250px] tablet-md:max-w-[250px] relative font-medium text-sm text-base-100 text-left align-middle">
                   <span class="inline-block">
-                    <span class="hover:text-primary-100 cursor-pointer">
+                    <router-link 
+                        :to="{
+                            name: 'edit-webhook',
+                            params: {
+                                code: webhook.code,
+                            },
+                        }"
+                        class="hover:text-primary-100 break-word  cursor-pointer">
                       {{ webhook.url }}
-                    </span>
+                    </router-link>
                   </span>
                 </td>
-                <td class="px-6 py-4 text-sm text-base-70">
-                  <span class="whitespace-nowrap">
+                <td class="px-6 py-4 tablet-md:min-w-[330px] tablet-md:max-w-[330px] text-sm text-base-70">
+                  <span class="flex flex-wrap gap-2">
                     <template v-if="Array.isArray(webhook.access_type)">
-                      <span v-for="(type, i) in webhook.access_type" :key="i" class="inline-block bg-base-20 text-base-80 px-2 py-0.5 rounded mr-1">
+                      <span v-for="(type, i) in webhook.access_type" :key="i" class="inline-block bg-primary-10 text-base-80 px-2 py-0.5 rounded mr-1">
                         {{ type }}
                       </span>
                     </template>
@@ -213,8 +221,13 @@ onMounted(fetchWebhooks);
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
                   <span class="space-x-4">
-                    <span
-                      @click="editWebhook(webhook.code)"
+                    <router-link
+                    :to="{
+                            name: 'edit-webhook',
+                            params: {
+                                code: webhook.code,
+                            },
+                        }"
                       class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                     >
                       <EditSvg />
@@ -226,7 +239,7 @@ onMounted(fetchWebhooks);
                         ></span>
                         Edit
                       </span>
-                    </span>
+                    </router-link>
                     <span
                       @click="deleteWebhook(idx)"
                       class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"

@@ -532,7 +532,7 @@ let routes = [
         },
     },
     {
-        path: "/app/webhooks/create",
+        path: "/app/webhooks/create/",
         name: "create-webhook",
         component: importPageFromDir("Webhooks", "Create"),
         meta: {
