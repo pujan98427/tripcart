@@ -46,7 +46,7 @@ const addEmailAddress = () => {
     if (typedEmail.value && typedEmail.value.trim()) {
         const email = typedEmail.value.trim();
         // Add to adminEmails if not already present
-        if (!adminEmails.value.some(addr => addr.value === email)) {
+        if (!adminEmails.value.includes(email)) {
             adminEmails.value.push(email);
         }
 
