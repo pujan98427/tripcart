@@ -43,13 +43,13 @@ class WebhookSeeder extends Seeder
                 ]
             );
 
-            // foreach ($allEvents as $event) {
-            //     $webhook->events()->firstOrCreate([
-            //         'event' => $event,
-            //         'eventable_id' => $agency->id,
-            //         'eventable_type' => Agency::class,
-            //     ]);
-            // }
+            foreach ($allEvents as $event) {
+                $webhook->events()->firstOrCreate([
+                    'event' => $event,
+                    'eventable_id' => $agency->id,
+                    'eventable_type' => Agency::class,
+                ]);
+            }
 
             $this->command?->info("Webhook and events seeded for agency: {$agency->title}");
         });

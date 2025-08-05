@@ -704,6 +704,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::delete('/{uuid}', [AccessCredentialController::class, 'destroy']);
     });
     Route::prefix('webhooks')->group(function () {
+        Route::get('/access-type-lists', [WebhookController::class, 'accessTypeLists']);
         Route::get('/', [WebhookController::class, 'index']);
         Route::post('/', [WebhookController::class, 'store']);
         Route::patch('/{id}', [WebhookController::class, 'update']);

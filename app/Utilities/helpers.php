@@ -113,7 +113,7 @@ if (!function_exists('throttleKey')) {
         return Str::lower(request()->ip()) . "|$key";
     }
 }
-
+// If you need to improve this function, please create a new one instead of modifying it.
 if (!function_exists('encode')) {
     function encode($data = '')
     {
@@ -128,7 +128,7 @@ if (!function_exists('encode')) {
         return $encoded_data;
     }
 }
-
+// If you need to improve this function, please create a new one instead of modifying it.
 if (!function_exists('decode')) {
     function decode($data = '')
     {
