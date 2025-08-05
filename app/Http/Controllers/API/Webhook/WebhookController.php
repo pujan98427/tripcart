@@ -117,6 +117,38 @@ class WebhookController extends BaseApiController
         }
     }
 
+    public function changeStatus($code): JsonResponse
+    {
+        try {
+            $webhook = Webhook::where('agency_id', $this->userAgencyId())
+                ->where('id', decode($code))
+                ->first();
+
+            if (!$webhook) {
+                return $this->errorResponse(
+                    'Webhook not found.',
+                    $this->errorCode(new \Exception('Webhook not found.'))
+                );
+            }
+
+            $isActive = request()->has('is_active')
+                ? filter_var(request()->get('is_active'), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE)
+                : !$webhook->is_active;
+
+            $webhook->update(['is_active' => $isActive]);
+
+            return $this->successResponse(
+                new WebhookResource($webhook),
+                'Webhook status changed successfully.'
+            );
+        } catch (\Throwable $e) {
+            return $this->errorResponse(
+                'Failed to change webhook status.',
+                $this->errorCode($e)
+            );
+        }
+    }
+
     /**
      * Delete a webhook.
      */

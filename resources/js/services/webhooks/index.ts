@@ -33,3 +33,7 @@ export async function deleteWebhook(code) {
     return Api().delete(`/webhooks/${code}`);
 }
 
+// Change webhook status
+export async function changeWebhookStatus(code, formData) {
+    return Api().patch(`/webhooks/${code}/change-status`, formData);
+}

@@ -7,6 +7,7 @@ import {
   getWebhooks,
   updateWebhook,
   deleteWebhook as deleteWebhookService,
+  changeWebhookStatus,
 } from "@/services/webhooks";
 
 export const useWebhooks = defineStore("webhooks", () => {
@@ -67,9 +68,9 @@ const deleteWebhook = async () => {
 const toggleWebhookStatus = async (webhook: any) => {
   loading.value.toggleWebhookStatus = true;
   try {
-    await updateWebhook(webhook.id, { is_active: !webhook.is_active });
+    await changeWebhookStatus(webhook.code, { is_active: !webhook.is_active });
     webhook.is_active = !webhook.is_active;
-    toast.success(webhook.is_active ? "Webhook activated" : "Webhook deactivated");
+    toast.success(webhook.is_active ? "Webhook activated successfully." : "Webhook deactivated successfully.");
   } catch (error) {
     console.error("Error updating webhook status:", error);
     toast.error("Failed to update webhook status.");
