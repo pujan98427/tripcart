@@ -13,6 +13,7 @@ class TravelInsurance extends Model
 
     protected $fillable = [
         'agency_id',
+        'slug',
         'section_title',
         'description',
         'question',

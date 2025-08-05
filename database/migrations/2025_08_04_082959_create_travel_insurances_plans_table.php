@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('agency_id')->constrained()->onDelete('cascade');
             $table->foreignId('travel_insurance_id')->comment('Foreign key to travel_insurances table')->constrained('travel_insurances')->onDelete('cascade');
+            $table->string('slug')->comment('Unique slug for the plan within agency');
             $table->string('title')->comment('Name of the travel insurance plan');
             $table->text('short_description')->nullable()->comment('Short description of the travel insurance plan');
             $table->enum('pricing_type', ['fixed', 'percentage'])->default('fixed')->comment('Pricing type');
@@ -24,6 +25,8 @@ return new class extends Migration
             $table->string('label')->nullable()->comment('Label for the plan');
             $table->boolean('is_active')->default(true)->comment('Indicates if the plan is active');
             $table->timestamps();
+
+            $table->unique(['agency_id', 'slug'], 'unique_agency_plan_slug');
         });
     }
 

@@ -17,6 +17,8 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { ref } from "vue";
 import Button from "@/components/Button.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
+import { createToaster } from "@/toast";
+import DeleteModal from "@/components/DeleteModal.vue";
 import {
     TravelInsuranceSettings,
     TravelInsurancePlan,
@@ -30,7 +32,7 @@ import {
 } from "@/services/travel-insurance/index";
 
 const travelInsuranceSettings = ref<TravelInsuranceSettings>({
-    id: null,
+    slug: null,
     sectionTitle: "",
     description: {},
     travelInsuranceQuestion: "",
@@ -55,11 +57,15 @@ const pricingOptions = ref<PricingOptions[]>([
 ]);
 
 const isLoading = ref(false);
+const isLoaded = ref(false);
 const isSaving = ref(false);
+const showDeleteModal = ref(false);
+const deletePlanSlug = ref<string | null>(null);
 
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 const packageStore = usePackageStore();
 const useAuth = useAuthStore();
+const toast = createToaster();
 
 // Handle Editor data changes like in Post create page
 const saveDescription = (note) => {
@@ -70,16 +76,16 @@ async function loadTravelInsurance() {
     try {
         isLoading.value = true;
         const response = await fetchTravelInsurance();
-        travelInsuranceSettings.value = response.data.settings;
-        // Ensure database stored plans have tempId as null (to distinguish from fresh data)
-        travelInsurancePlans.value = response.data.plans.map((plan) => ({
-            ...plan,
-            tempId: null, // Database stored data has tempId as null
-        }));
-        pricingOptions.value = response.data.pricingOptions;
+        const travelInsurance = response.data.data.travelInsurance;
+        console.log(travelInsurance);
+        // Object.assign(travelInsuranceSettings.value, travelInsurance.settings);
+        travelInsuranceSettings.value = travelInsurance.settings;
+        travelInsurancePlans.value = travelInsurance.plans;
+        pricingOptions.value = travelInsurance.pricingOptions;
     } catch (error) {
         console.error("Failed to load travel insurance data:", error);
     } finally {
+        isLoaded.value = true;
         isLoading.value = false;
     }
 }
@@ -90,13 +96,19 @@ async function saveTravelInsurance() {
 
         // Convert editor data to JSON strings like in Post create
         const settingsData = { ...travelInsuranceSettings.value };
-        if (typeof settingsData.description !== "string") {
+        if (
+            settingsData.description &&
+            typeof settingsData.description !== "string"
+        ) {
             settingsData.description = JSON.stringify(settingsData.description);
         }
 
         const plansData = travelInsurancePlans.value.map((plan) => {
             const planData = { ...plan };
-            if (typeof planData.coverageDetails !== "string") {
+            if (
+                planData.coverageDetails &&
+                typeof planData.coverageDetails !== "string"
+            ) {
                 planData.coverageDetails = JSON.stringify(
                     planData.coverageDetails,
                 );
@@ -109,7 +121,7 @@ async function saveTravelInsurance() {
             plans: plansData,
         });
         // Show success message
-        console.log("Travel insurance saved successfully");
+        toast.success("Saved Successfully!");
     } catch (error) {
         console.error("Failed to save travel insurance:", error);
     } finally {
@@ -117,74 +129,70 @@ async function saveTravelInsurance() {
     }
 }
 
-async function handleDeletePlan(
-    id: number | null,
-    tempId: string | null = null,
-) {
-    try {
-        // If id is null, it's fresh data not stored in database - use tempId to identify
-        if (id === null && tempId) {
-            const index = travelInsurancePlans.value.findIndex(
-                (plan) => plan.tempId === tempId,
-            );
-            if (index > -1) {
-                travelInsurancePlans.value.splice(index, 1);
-            }
-            console.log("Fresh plan removed successfully");
-            return;
-        }
+function handleDeletePlan(identifier: string | number) {
+    // If identifier is a number, it's an array index for fresh data - delete directly
+    if (typeof identifier === "number") {
+        travelInsurancePlans.value.splice(identifier, 1);
+        return;
+    }
 
-        // If id exists, delete from database
-        if (id !== null) {
-            await deletePlan({ planId: id });
+    // If identifier is a string (slug), show confirmation modal for stored data
+    deletePlanSlug.value = identifier;
+    showDeleteModal.value = true;
+}
+
+async function confirmDeletePlan() {
+    try {
+        if (deletePlanSlug.value) {
+            await deletePlan( deletePlanSlug.value);
             travelInsurancePlans.value = travelInsurancePlans.value.filter(
-                (plan) => plan.id !== id,
+                (plan) => plan.slug !== deletePlanSlug.value,
             );
-            console.log("Plan deleted successfully");
+            toast.success("Plan deleted successfully");
         }
+        showDeleteModal.value = false;
+        deletePlanSlug.value = null;
     } catch (error) {
         console.error("Failed to delete plan:", error);
+        toast.error("Failed to delete plan");
     }
 }
 
-async function handleDuplicatePlan(
-    id: number | null,
-    tempId: string | null = null,
-) {
+function cancelDeletePlan() {
+    showDeleteModal.value = false;
+    deletePlanSlug.value = null;
+}
+
+async function handleDuplicatePlan(identifier: string | number) {
     try {
-        // If id is null, it's fresh data - just duplicate locally using tempId
-        if (id === null && tempId) {
-            const originalPlan = travelInsurancePlans.value.find(
-                (plan) => plan.tempId === tempId,
-            );
+        // If identifier is a number, it's an array index for fresh data - duplicate locally
+        if (typeof identifier === "number") {
+            const originalPlan = travelInsurancePlans.value[identifier];
             if (originalPlan) {
                 const duplicatedPlan: TravelInsurancePlan = {
                     ...originalPlan,
-                    id: null, // Keep as fresh data
-                    tempId: `temp_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`, // New unique tempId
+                    slug: null, // Keep as fresh data
                     title: originalPlan.title + " (Copy)",
                 };
                 travelInsurancePlans.value.push(duplicatedPlan);
             }
-            console.log("Fresh plan duplicated successfully");
             return;
         }
 
-        // If id exists, duplicate from database
-        if (id !== null) {
-            const response = await duplicatePlan({ planId: id });
-            travelInsurancePlans.value.push(response.data.plan);
-            console.log("Plan duplicated successfully");
-        }
+        // If identifier is a string (slug), duplicate from database
+        const response = await duplicatePlan({ planSlug: identifier });
+        travelInsurancePlans.value.push(response.data.data.plan);
+        toast.success("Plan duplicated successfully");
     } catch (error) {
         console.error("Failed to duplicate plan:", error);
+        toast.error("Failed to duplicate plan");
     }
 }
 
 function addNewPlan() {
     const newPlan: TravelInsurancePlan = {
         id: null, // null means fresh data not stored in database
-        tempId: `temp_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`, // Unique identifier for fresh data
+        slug: null, // null for fresh data, will be generated on save
         title: "New Insurance Plan",
         price: 0,
         shortDescription: "",
@@ -336,9 +344,8 @@ onMounted(async () => {
                                             class="flex-1 border-t border-b border-base-30 px-6 py-3 insurance-description"
                                         >
                                             <Editor
-                                                v-model="
-                                                    travelInsuranceSettings.description
-                                                "
+                                                v-if="isLoaded"
+                                                :note="travelInsuranceSettings.description"
                                                 :tools="selectedEditorTools"
                                                 @save-note="saveDescription"
                                             />
@@ -613,8 +620,10 @@ onMounted(async () => {
                                     </div>
                                     <div class="space-y-6 mt-3">
                                         <template
-                                            v-for="plan in travelInsurancePlans"
-                                            :key="plan.id"
+                                            v-for="(
+                                                plan, index
+                                            ) in travelInsurancePlans"
+                                            :key="plan.slug || index"
                                         >
                                             <InsurancePlan
                                                 :currency="
@@ -625,16 +634,15 @@ onMounted(async () => {
                                                 :editorTools="
                                                     selectedEditorTools
                                                 "
+                                                :is-loaded="isLoaded"
                                                 @delete="
                                                     handleDeletePlan(
-                                                        plan.id,
-                                                        plan.tempId,
+                                                        plan.slug || index,
                                                     )
                                                 "
                                                 @duplicate="
                                                     handleDuplicatePlan(
-                                                        plan.id,
-                                                        plan.tempId,
+                                                        plan.slug || index,
                                                     )
                                                 "
                                             />
@@ -661,6 +669,13 @@ onMounted(async () => {
                 </div>
             </section>
         </main>
+
+        <!-- Delete Modal -->
+        <DeleteModal
+            v-if="showDeleteModal"
+            @confirmDelete="confirmDeletePlan"
+            @cancelDelete="cancelDeletePlan"
+        />
     </Layout>
 </template>
 <style>

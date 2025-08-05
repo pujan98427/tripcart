@@ -18,6 +18,7 @@ const props = defineProps<{
     pricingOptions: PricingOptions[];
     currency: string;
     editorTools: object;
+    isLoaded: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -283,9 +284,8 @@ const saveCoverageDetails = (note) => {
                             class="flex-1 rounded bg-white border border-base-30 pl-10 pr-6 py-3 insurance-description"
                         >
                             <Editor
-                                v-model="
-                                    props.travelInsurancePlan.coverageDetails
-                                "
+                                v-if="isLoaded"
+                                :note="props.travelInsurancePlan.coverageDetails"
                                 :tools="props.editorTools"
                                 @save-note="saveCoverageDetails"
                             />

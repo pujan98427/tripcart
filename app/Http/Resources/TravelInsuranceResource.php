@@ -15,6 +15,7 @@ class TravelInsuranceResource extends JsonResource
         return [
             'settings' => [
                 'id' => $this->id,
+                'slug' => $this->slug,
                 'sectionTitle' => $this->section_title,
                 'description' => is_string($this->description) ? json_decode($this->description) : $this->description,
                 'travelInsuranceQuestion' => $this->question,

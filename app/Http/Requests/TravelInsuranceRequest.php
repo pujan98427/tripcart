@@ -20,6 +20,7 @@ class TravelInsuranceRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'settings.slug' => 'nullable|string|max:255',
             'settings.sectionTitle' => 'required|string|max:255',
             'settings.description' => 'nullable|string',
             'settings.travelInsuranceQuestion' => 'nullable|string|max:255',
@@ -29,6 +30,7 @@ class TravelInsuranceRequest extends FormRequest
             'settings.viewDetailsButtonLabel' => 'required|string|max:255',
             'settings.displayPerDayPriceBreakdown' => 'boolean',
             'plans' => 'array',
+            'plans.*.slug' => 'nullable|string|max:255',
             'plans.*.title' => 'required|string|max:255',
             'plans.*.shortDescription' => 'nullable|string',
             'plans.*.pricingType' => 'required|in:fixed,percentage',
