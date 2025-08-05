@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Webhook\Webhook;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Agency;
 use Illuminate\Database\Seeder;
 
 class WebhookSeeder extends Seeder
@@ -13,26 +13,45 @@ class WebhookSeeder extends Seeder
      */
     public function run(): void
     {
-        $webhook = Webhook::create([
-            'agency_id' => 1,
-            'url' => 'https://example-crm.com/webhook-receiver',
-            'is_active' => true,
-            'error_count' => 0,
-        ]);
-
-        $events = [
-            'booking.created',
-            'booking.updated',
-            'customer.created',
-            'payment.completed',
-        ];
-
-        foreach ($events as $event) {
-            $webhook->events()->create([
-                'event' => $event,
-                'eventable_id' => 1,
-                'eventable_type' => \App\Models\Booking::class,
-            ]);
+        $allowedEventsConfig = config('webhooks.allowed_events', []);
+        if (empty($allowedEventsConfig)) {
+            $this->command?->warn('No allowed webhook events found in config.');
+            return;
         }
+
+        // Build a flat array of all event keys (e.g. booking.created, payment.updated, etc.)
+        $allEvents = collect($allowedEventsConfig)
+            ->flatMap(function ($category) {
+                return collect($category['events'] ?? [])
+                    ->pluck('event')
+                    ->map(fn($event) => $event);
+            })
+            ->values()
+            ->toArray();
+
+        // Seed a webhook for each agency, similar to AccessCredentialSeeder
+        Agency::query()->each(function ($agency) use ($allEvents) {
+            $webhook = Webhook::firstOrCreate(
+                [
+                    'agency_id' => $agency->id,
+                    'url' => 'https://example-crm.com/webhook-receiver',
+                ],
+                [
+                    'access_type' => $allEvents,
+                    'is_active' => true,
+                    'error_count' => 0,
+                ]
+            );
+
+            // foreach ($allEvents as $event) {
+            //     $webhook->events()->firstOrCreate([
+            //         'event' => $event,
+            //         'eventable_id' => $agency->id,
+            //         'eventable_type' => Agency::class,
+            //     ]);
+            // }
+
+            $this->command?->info("Webhook and events seeded for agency: {$agency->title}");
+        });
     }
 }

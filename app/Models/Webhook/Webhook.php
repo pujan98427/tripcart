@@ -11,6 +11,10 @@ class Webhook extends Model
 
     protected $fillable = ['agency_id', 'url', 'access_type', 'is_active', 'error_count'];
 
+    protected $casts = [
+        'access_type' => 'array',
+    ];
+
     public function events()
     {
         return $this->hasMany(WebhookEvent::class);

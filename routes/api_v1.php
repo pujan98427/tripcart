@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\AccessCredentialController;
+use App\Http\Controllers\API\Webhook\WebhookController;
 use App\Http\Controllers\ReusableBlockController;
 use App\Http\Controllers\SocialSharingController;
 use App\Http\Controllers\Auth\OAuthController;
@@ -701,6 +702,12 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::post('/', [AccessCredentialController::class, 'store']);
         Route::patch('/{uuid}', [AccessCredentialController::class, 'update']);
         Route::delete('/{uuid}', [AccessCredentialController::class, 'destroy']);
+    });
+    Route::prefix('webhooks')->group(function () {
+        Route::get('/', [WebhookController::class, 'index']);
+        Route::post('/', [WebhookController::class, 'store']);
+        Route::patch('/{id}', [WebhookController::class, 'update']);
+        Route::delete('/{id}', [WebhookController::class, 'destroy']);
     });
 });
 
