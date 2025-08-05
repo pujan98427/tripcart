@@ -339,7 +339,7 @@
                                         </div>
                                     @endif
                                     <div class="mt-6 booking-button">
-                                        <button type="submit" class="py-3 w-full px-4 bg-[rgb(var(--primary-color-100))] text-white rounded-lg font-medium hover:bg-[rgb(var(--primary-color-100),0.9)]  transition-colors group disabled:opacity-50 disabled:cursor-not-allowed" id="paymentButton" x-init="window.paymentButton = this.$el;">
+                                        <button type="submit" class="py-3 w-full px-4 bg-[rgb(var(--primary-color-100))] text-white rounded-lg font-medium hover:bg-[rgb(var(--primary-color-100),0.9)]  transition-colors group disabled:opacity-50 disabled:cursor-not-allowed" id="paymentButton" x-init="window.paymentButton = this.$el;" wire:loading.attr="disabled" wire:loading.class="opacity-50 cursor-not-allowed">
                                                 <span class="w-3 h-3 border-2 inline-block align-baseline group-disabled:visible invisible group-disabled:opacity-100 opacity-0 border-white border-t-transparent rounded-full animate-spin"></span>
                                                 {{ translation('book-now') }}
                                         </button>
@@ -351,7 +351,7 @@
                                                 data-acceptuiformbtntxt="{{ translation('confirm-pay') }}"
                                                 data-acceptuiformheadertxt="{{ translation('card-information') }}"
                                                 data-paymentoptions="{'showCreditCard': true, 'showBankAccount': true}"
-                                                data-responsehandler="anetResponseHandler" style="display: none;">
+                                                data-responsehandler="anetResponseHandler" style="display: none;" wire:loading.attr="disabled" wire:loading.class="opacity-50 cursor-not-allowed">
                                                 <input class="hidden" type="text" id="transaction_details"
                                                     name="transaction_details" />
                                                 {{ translation('book-now') }}
@@ -367,7 +367,7 @@
                             </form>
                             @endif
                             <x-button class="py-3 w-full px-4" id="Authorize-net"
-                                style="display: none;">{{ translation('book-now') }}</x-button>
+                                style="display: none;" wire:loading.attr="disabled" wire:loading.class="opacity-50 cursor-not-allowed">{{ translation('book-now') }}</x-button>
                         </div>
                     </div>
                 </div>
@@ -415,70 +415,106 @@
             </script>
         @endif
     @endif
+
     <script>
         let totalPrice = null;
         
-        // Helper function to safely update Alpine.js state and button
-        window.updateAlpineState = function(calculationsInProgress) {
-            // Update Alpine.js state
-            let alpineUpdated = false;
-            
-            // Try global reference first
-            if (window.checkoutAlpineComponent) {
-                window.checkoutAlpineComponent.calculationsInProgress = calculationsInProgress;
-                alpineUpdated = true;
-            }
-            
-            // Fallback to DOM element
-            if (!alpineUpdated) {
-                const element = document.getElementById('checkout-main');
-                if (element && element.__x && element.__x.$data) {
-                    element.__x.$data.calculationsInProgress = calculationsInProgress;
-                    alpineUpdated = true;
-                }
-            }
-            
-            // Manually update button disabled state
-            if (window.paymentButton) {
-                window.paymentButton.disabled = calculationsInProgress;
-            } else {
-                // Fallback to find button by ID
-                const buttonById = document.getElementById('paymentButton');
-                if (buttonById) {
-                    buttonById.disabled = calculationsInProgress;
-
-                }
-            }
-            
-            return alpineUpdated;
-        }
-        
-        // Disable button immediately when traveller count changes
-        Livewire.on('update-traveller-count', function(type, id) {
-            updateAlpineState(true);
-        });
-        
-        // Re-enable button when traveller count is updated in trip summary
-        Livewire.on('traveller-count-updated-in-summary', function(id, count) {
-            // Small delay to ensure UI has updated
-            setTimeout(() => {
-                updateAlpineState(false);
-            }, 100);
-        });
-        
-        // Re-enable button when paying amount is calculated (fallback)
         Livewire.on('payingAmount', function(total) {
             totalPrice = total;
-            // Only re-enable if not already enabled by traveller-count-updated-in-summary
-            if (window.paymentButton && window.paymentButton.disabled) {
-                updateAlpineState(false);
+        });
+        
+        // Disable book-now buttons when trip-summary is loading
+        document.addEventListener('DOMContentLoaded', function() {
+            const tripSummaryComponent = document.querySelector('.trip-summary-component');
+            const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
+            
+            if (tripSummaryComponent) {
+                // Function to check if trip-summary is loading
+                function checkTripSummaryLoading() {
+                    // Look for the loading skeleton (the animate-pulse div)
+                    const loadingSkeleton = tripSummaryComponent.querySelector('.animate-pulse');
+                    const isLoading = loadingSkeleton && loadingSkeleton.offsetParent !== null;
+                    
+                    bookNowButtons.forEach(function(button) {
+                        if (isLoading) {
+                            button.disabled = true;
+                            button.classList.add('opacity-50', 'cursor-not-allowed');
+                        } else {
+                            button.disabled = false;
+                            button.classList.remove('opacity-50', 'cursor-not-allowed');
+                        }
+                    });
+                }
+                
+                // Create a mutation observer to watch for loading states
+                const observer = new MutationObserver(function(mutations) {
+                    checkTripSummaryLoading();
+                });
+                
+                // Start observing
+                observer.observe(tripSummaryComponent, {
+                    childList: true,
+                    subtree: true,
+                    attributes: true
+                });
+                
+                // Initial check
+                checkTripSummaryLoading();
             }
         });
         
-
-        
-        Livewire.on('payingAmount', function(total) {
-            totalPrice = total;
+        // Also listen for Livewire events that indicate trip-summary is loading
+        document.addEventListener('livewire:load', function() {
+            // Disable buttons when any Livewire request starts
+            Livewire.on('loading', function() {
+                const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
+                bookNowButtons.forEach(function(button) {
+                    button.disabled = true;
+                    button.classList.add('opacity-50', 'cursor-not-allowed');
+                });
+            });
+            
+            // Re-enable buttons when Livewire request finishes
+            Livewire.on('loading-finished', function() {
+                const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
+                bookNowButtons.forEach(function(button) {
+                    button.disabled = false;
+                    button.classList.remove('opacity-50', 'cursor-not-allowed');
+                });
+            });
+            
+            // Listen for specific trip-summary events
+            Livewire.on('update-traveller-count', function() {
+                const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
+                bookNowButtons.forEach(function(button) {
+                    button.disabled = true;
+                    button.classList.add('opacity-50', 'cursor-not-allowed');
+                });
+            });
+            
+            Livewire.on('traveller-count-updated-in-summary', function() {
+                const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
+                bookNowButtons.forEach(function(button) {
+                    button.disabled = false;
+                    button.classList.remove('opacity-50', 'cursor-not-allowed');
+                });
+            });
+            
+            Livewire.on('coupon-applying', function() {
+                const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
+                bookNowButtons.forEach(function(button) {
+                    button.disabled = true;
+                    button.classList.add('opacity-50', 'cursor-not-allowed');
+                });
+            });
+            
+            Livewire.on('coupon-applied', function() {
+                const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
+                bookNowButtons.forEach(function(button) {
+                    button.disabled = false;
+                    button.classList.remove('opacity-50', 'cursor-not-allowed');
+                });
+            });
         });
         const checkoutLoader = document.querySelector('.loader');
         window.anetResponseHandler = response => {
@@ -866,38 +902,5 @@
     </script>
 
 
-     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Watch for coupon code appearing in the summary
-            const observer = new MutationObserver(() => {
-                const coupon = document.getElementById('applied-coupon-code');
-                const alert = document.getElementById('coupon-alert-message');
-                
-                // Check if coupon is applied (has content)
-                const hasCoupon = coupon && coupon.textContent.trim() !== '';
-                // Check if there's an error message
-                const hasAlert = alert && alert.textContent.trim() !== '';
-                
-                if (hasCoupon || hasAlert) {
-                    updateAlpineState(false); // Enable button when coupon is applied or error shown
-                } else {
-                    // If no coupon and no alert, enable the button (coupon was removed)
-                    updateAlpineState(false);
-                }
-            });
-            // Observe the summary area for changes
-            const summary = document.querySelector('.trip-summary-component');
-            if (summary) {
-                observer.observe(summary, { childList: true, subtree: true });
-            }
-        });
-    </script>
-    <script>
-        // Re-enable button when coupon is removed (fallback)
-        document.addEventListener('livewire:load', function () {
-            Livewire.on('coupon-removed', function() {
-                updateAlpineState(false);
-            });
-        });
-    </script>
+
 @endpush
