@@ -541,6 +541,15 @@ let routes = [
         },
     },
     {
+        path: "/app/webhooks/edit/:code",
+        name: "edit-webhook",
+        component: importPageFromDir("Webhooks", "Create"),
+        meta: {
+            title: "Edit Webhook",
+            auth: true,
+        },
+    },
+    {
         path: "/app/api-keys",
         name: "api-keys",
         component: importPageFromDir("Webhooks", "ApiKeys"),

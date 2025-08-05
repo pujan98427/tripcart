@@ -706,6 +706,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
     Route::prefix('webhooks')->group(function () {
         Route::get('/access-type-lists', [WebhookController::class, 'accessTypeLists']);
         Route::get('/', [WebhookController::class, 'index']);
+        Route::get('/{code}', [WebhookController::class, 'show']);
         Route::post('/', [WebhookController::class, 'store']);
         Route::patch('/{code}', [WebhookController::class, 'update']);
         Route::delete('/{code}', [WebhookController::class, 'destroy']);

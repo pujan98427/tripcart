@@ -3,20 +3,25 @@
 namespace App\Http\Controllers\API\Webhook;
 
 use App\Http\Controllers\API\BaseApiController;
+use App\Http\Requests\API\Webhook\WebhookRequest;
 use App\Models\Webhook\Webhook;
 use App\Http\Resources\API\Webhook\WebhookResource;
+use Illuminate\Http\JsonResponse;
 
 class WebhookController extends BaseApiController
 {
-
-    public function accessTypeLists()
+    /**
+     * Return allowed webhook event types and max keys.
+     */
+    public function accessTypeLists(): JsonResponse
     {
         try {
-            return $this->successResponse([
+            $data = [
                 'max_keys' => config('webhooks.max_keys', 25),
-                'allowed_events' => config('webhooks.allowed_events', []),
-            ], 'Access type lists fetched successfully.');
-        } catch (\Exception $e) {
+                'lists'    => config('webhooks.allowed_events', []),
+            ];
+            return $this->successResponse($data, 'Access type lists fetched successfully.');
+        } catch (\Throwable $e) {
             return $this->errorResponse(
                 'Failed to fetch access type lists.',
                 $this->errorCode($e)
@@ -24,15 +29,98 @@ class WebhookController extends BaseApiController
         }
     }
 
-    public function index()
+    /**
+     * List all webhooks for the current agency.
+     */
+    public function index(): JsonResponse
     {
-        $webhooks = Webhook::withCount(['events', 'logs'])->where('agency_id', $this->userAgencyId())->get();
+        $webhooks = Webhook::withCount(['events', 'logs'])
+            ->where('agency_id', $this->userAgencyId())
+            ->get();
+
         return $this->successResponse(
             WebhookResource::collection($webhooks),
             'Webhooks fetched successfully.'
         );
     }
-    public function destroy($code)
+
+    /**
+     * Store a new webhook.
+     */
+    public function store(WebhookRequest $request): JsonResponse
+    {
+        try {
+            $webhook = Webhook::create([
+                'agency_id'   => $this->userAgencyId(),
+                'url'         => $request->get('url'),
+                'access_type' => $request->get('access_type', []),
+                'is_active'   => $request->get('is_active'),
+            ]);
+            return $this->successResponse(new WebhookResource($webhook), 'Webhook created successfully.');
+        } catch (\Throwable $e) {
+            return $this->errorResponse(
+                'Failed to create webhook.',
+                $this->errorCode($e)
+            );
+        }
+    }
+
+    /**
+     * Show a single webhook by code.
+     */
+    public function show($code): JsonResponse
+    {
+        try {
+            $webhook = Webhook::where('agency_id', $this->userAgencyId())
+                ->where('id', decode($code))
+                ->first();
+
+            if (!$webhook) {
+                return $this->errorResponse(
+                    'Webhook not found.',
+                    $this->errorCode(new \Exception('Webhook not found.'))
+                );
+            }
+
+            return $this->successResponse(new WebhookResource($webhook), 'Webhook fetched successfully.');
+        } catch (\Throwable $e) {
+            return $this->errorResponse(
+                'Failed to fetch webhook.',
+                $this->errorCode($e)
+            );
+        }
+    }
+
+    /**
+     * Update an existing webhook.
+     */
+    public function update(WebhookRequest $request, $code): JsonResponse
+    {
+        try {
+            $webhook = Webhook::updateOrCreate(
+                [
+                    'agency_id' => $this->userAgencyId(),
+                    'id'        => decode($code),
+                ],
+                [
+                    'url'         => $request->get('url'),
+                    'access_type' => $request->get('access_type', []),
+                    'is_active'   => $request->get('is_active'),
+                ]
+            );
+            return $this->successResponse(new WebhookResource($webhook), 'Webhook updated successfully.');
+        } catch (\Throwable $e) {
+            return $this->errorResponse(
+                'Failed to update or create webhook.',
+                $this->errorCode($e)
+            );
+        }
+    }
+
+    /**
+     * Delete a webhook.
+     */
+    public function destroy($code): JsonResponse
     {
         $webhook = Webhook::where('agency_id', $this->userAgencyId())
             ->where('id', decode($code))

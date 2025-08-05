@@ -74,8 +74,8 @@ const toggleWebhookStatus = async (webhook: any) => {
   }
 };
 
-const editWebhook = (webhook: any) => {
-  router.push({ name: "edit-webhook", params: { id: webhook.id } });
+const editWebhook = (code: string) => {
+  router.push({ name: "edit-webhook", params: { code: code } });
 };
 
 const addNewWebhook = () => {
@@ -214,7 +214,7 @@ onMounted(fetchWebhooks);
                 <td class="px-6 py-4 whitespace-nowrap">
                   <span class="space-x-4">
                     <span
-                      @click="editWebhook(webhook)"
+                      @click="editWebhook(webhook.code)"
                       class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                     >
                       <EditSvg />

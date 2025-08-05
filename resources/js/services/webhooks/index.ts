@@ -14,7 +14,7 @@ export async function getWebhooks() {
 }
 
 // Get a single webhook by ID
-export async function getWebhook(code) {
+export async function getWebhook(code: string) {
     return Api().get(`/webhooks/${code}`);
 }
 
