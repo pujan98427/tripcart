@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models\Webhook;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Webhook extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['agency_id', 'url', 'is_active', 'error_count'];
+
+    public function events()
+    {
+        return $this->hasMany(WebhookEvent::class);
+    }
+
+    public function logs()
+    {
+        return $this->hasMany(WebhookLog::class);
+    }
+}
