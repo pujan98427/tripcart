@@ -30,6 +30,7 @@ class Trip extends Model
         'age_range' => 'array',
         'focus_keywords' => 'array',
         'is_sticky' => 'boolean',
+        'mandatory_insurance' => 'boolean',
     ];
 
     protected $fillable = [
@@ -74,7 +75,9 @@ class Trip extends Model
         'inclusion_type',
         'exclude_type',
         'altitude_chart_desc',
-        'primary_trip_price_category_id'
+        'primary_trip_price_category_id',
+        'mandatory_insurance',
+        'insurance_type'
     ];
 
     protected $hidden = [
@@ -92,7 +95,7 @@ class Trip extends Model
             ->getAllTrips()
             ->where('agency_id', userAgency('id'))
             ->whereInitialFactory(false)
-            ->select(['id', 'name', 'slug', 'type', 'duration_type', 'duration_value_day', 'hours', 'minutes', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at', 'is_sticky', 'package_type'])
+            ->select(['id', 'name', 'slug', 'type', 'duration_type', 'duration_value_day', 'hours', 'minutes', 'starting_date_time', 'age_range', 'is_active', 'is_published', 'description', 'created_at', 'is_sticky', 'package_type'])
             ->latest();
 
         return app(Pipeline::class)
@@ -110,9 +113,15 @@ class Trip extends Model
     public function getAllTrips()
     {
         return Trip::with([
-            'defaultImage.image', 'galleries', 'itineraries.galleries', 'include_excludes','map','map.galleries', 'prices' => fn($query) => $query->with('groupDiscounts')
-        ])->with(['bookings' => function($query){
-            $query->whereHas('payments', function ($q){
+            'defaultImage.image',
+            'galleries',
+            'itineraries.galleries',
+            'include_excludes',
+            'map',
+            'map.galleries',
+            'prices' => fn($query) => $query->with('groupDiscounts')
+        ])->with(['bookings' => function ($query) {
+            $query->whereHas('payments', function ($q) {
                 $q->where('status', PaymentStatusType::COMPLETED);
             });
         }]);
@@ -193,7 +202,7 @@ class Trip extends Model
     public function defaultCategoryPrice(): HasOne
     {
         return $this->hasOne(TripPrice::class)
-            ->whereHas('TripPriceCategory', function($query) {
+            ->whereHas('TripPriceCategory', function ($query) {
                 $query->where('is_default', true);
             })
             ->orWhereHas('TripPriceCategory', function ($query) {
@@ -214,7 +223,7 @@ class Trip extends Model
     }
     public function cutOfDetail(): HasOne
     {
-        return $this->hasOne(TripDate::class)->select('trip_id','cutoff_time','cutoff_type');
+        return $this->hasOne(TripDate::class)->select('trip_id', 'cutoff_time', 'cutoff_type');
     }
     public function dates(): HasMany
     {
@@ -272,7 +281,7 @@ class Trip extends Model
     {
         $redisService = new RedisService;
         $nextDepartures = $redisService->get("$this->slug-next-departures");
-        if(!$nextDepartures){
+        if (!$nextDepartures) {
             $tripCacheService = new TripCacheService;
             $tripCacheService->nextDepartures($this);
             $nextDepartures = $redisService->get("$this->slug-next-departures");
@@ -301,7 +310,7 @@ class Trip extends Model
             ->withTimestamps();
     }
 
-    public function customTourTabs() : HasMany
+    public function customTourTabs(): HasMany
     {
         return $this->hasMany(CustomTourTab::class, 'trip_id', 'id');
     }
@@ -328,5 +337,39 @@ class Trip extends Model
     public function primaryTripPriceCategory()
     {
         return $this->belongsTo(TripPriceCategory::class, 'primary_trip_price_category_id');
+    }
+
+    // Travel Insurance Relationships
+    public function travelInsurancePlans(): BelongsToMany
+    {
+        return $this->belongsToMany(TravelInsurance::class, 'travel_insurance_trip')
+            ->withPivot([
+                'title',
+                'slug',
+                'short_description',
+                'pricing_type',
+                'price',
+                'coverage_details',
+                'label',
+                'is_default',
+                'order'
+            ])
+            ->withTimestamps()
+            ->orderBy('travel_insurance_trip.order');
+    }
+
+    public function selectedTravelInsurance(): HasMany
+    {
+        return $this->hasMany(TravelInsuranceTrip::class)->ordered();
+    }
+
+    public function defaultTravelInsurance(): HasOne
+    {
+        return $this->hasOne(TravelInsuranceTrip::class)->where('is_default', true);
+    }
+
+    public function affiliateInsuranceLinks(): HasMany
+    {
+        return $this->hasMany(TripInsuranceAffiliateLink::class);
     }
 }

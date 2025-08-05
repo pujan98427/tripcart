@@ -10,10 +10,10 @@ import "vue-select/dist/vue-select.css";
 import { ref, computed, watch, onMounted } from "vue";
 import {
     TripTravelInsurance,
-    TravelInsurancePlan,
+    TripInsurancePlan,
+    AvailableInsurancePlan,
     TravelInsuranceType,
-    InsuranceOrder,
-} from "@/services/travelInsurance/type";
+} from "@/services/travel-insurance/type";
 import draggable from "vuedraggable";
 import InsurancePlan from "./component/InsurancePlan.vue";
 import { usePackageStore } from "@/store/usePackageStore";
@@ -21,54 +21,33 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { getSelectedTools } from "@/editorjs/editorTools";
 import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
+import { createToaster } from "@/toast";
+import { getTripInsurance, saveTripInsurance } from "@/services/trip-insurance";
 
-const travelInsurancePlans = ref<TravelInsurancePlan[]>([
-    {
-        id: 1,
-        agencyId: 1,
-        title: "Provide flexible lodging options short description",
-        price: 100,
-        shortDescription: "Short Description",
-        pricingType: "fixed",
-        fixedPrice: 0,
-        percentage: 0,
-        coverageDetails: {},
-        label: "Recommended",
-    },
-    {
-        id: 2,
-        agencyId: 1,
-        title: "Premium Voyager Plan",
-        price: 200,
-        shortDescription:
-            "Provide flexible lodging options to suit every guest's preference. From budget to luxury, let customers upgrade their experience at checkout and increase your revenue with upsells. You can add accommodation from global accommodation setting.",
-        pricingType: "percentage",
-        fixedPrice: 0,
-        percentage: 0,
-        coverageDetails: {},
-        label: "",
-    },
-]);
+interface Props {
+    tripSlug: string;
+}
+
+const props = defineProps<Props>();
+
+const availableInsurancePlans = ref<AvailableInsurancePlan[]>([]);
 
 const tripTravelInsurance = ref<TripTravelInsurance>({
-    id: 0,
     insuranceMandatory: false,
     insuranceType: "predefined",
     selectedInsurances: [],
     insuranceOrder: [],
-    defaultInsurance: "",
+    defaultInsurance: null,
     affiliateLink: "",
     affiliateDescription: "",
     affiliateLabel: "",
 });
 
 const selectedInsuranceIds = computed(() => {
-    return travelInsurancePlans.value.filter((plan) =>
-        tripTravelInsurance.value.selectedInsurances.includes(plan.id),
-    );
+    return tripTravelInsurance.value.selectedInsurances || [];
 });
 
-const localInsuranceOrder = ref<InsuranceOrder[]>([]);
+const localInsuranceOrder = ref<TripInsurancePlan[]>([]);
 const drag = ref(false);
 
 const travelInsuranceTypeOptions: TravelInsuranceType[] = [
@@ -76,9 +55,16 @@ const travelInsuranceTypeOptions: TravelInsuranceType[] = [
     { id: "affiliate_link", value: "affiliate_link", label: "Affiliate Link" },
 ];
 
+const isLoading = ref(false);
+const isLoaded = ref(false);
+const isSaving = ref(false);
+const toast = createToaster();
+
 const arrangeInsurance = () => {
     drag.value = false;
-    tripTravelInsurance.value.insuranceOrder = localInsuranceOrder.value;
+    tripTravelInsurance.value.insuranceOrder = localInsuranceOrder.value.map(
+        (plan) => plan.id,
+    );
 };
 
 const getInsurance = (id: number) => {
@@ -89,20 +75,61 @@ const getInsurance = (id: number) => {
 watch(
     selectedInsuranceIds,
     (newVal) => {
-        localInsuranceOrder.value = newVal.map((plan) => ({ id: plan.id }));
+        localInsuranceOrder.value = [...newVal];
     },
     { deep: true, immediate: true },
 );
 
 const deleteInsurancePlan = (id: number) => {
-    console.log(id);
+    tripTravelInsurance.value.selectedInsurances =
+        tripTravelInsurance.value.selectedInsurances.filter(
+            (plan) => plan.id !== id,
+        );
 };
+
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 const packageStore = usePackageStore();
 const useAuth = useAuthStore();
 
+const loadTripInsurance = async () => {
+    try {
+        isLoading.value = true;
+        const response = await getTripInsurance(props.tripSlug);
+        const data = response.data.data;
+
+        tripTravelInsurance.value = data.tripInsurance;
+        availableInsurancePlans.value = data.availableInsurancePlans;
+    } catch (error) {
+        console.error("Failed to load trip insurance:", error);
+        toast.error("Failed to load trip insurance data");
+    } finally {
+        isLoaded.value = true;
+        isLoading.value = false;
+    }
+};
+
+const saveTripInsuranceData = async () => {
+    try {
+        isSaving.value = true;
+
+        const payload = {
+            ...tripTravelInsurance.value,
+            insurancePlans: tripTravelInsurance.value.selectedInsurances,
+        };
+
+        await saveTripInsurance(props.tripSlug, payload);
+        toast.success("Trip insurance settings saved successfully!");
+    } catch (error) {
+        console.error("Failed to save trip insurance:", error);
+        toast.error("Failed to save trip insurance settings");
+    } finally {
+        isSaving.value = false;
+    }
+};
+
 onMounted(async () => {
     await packageStore.fetchCurrency(useAuth.user.currency);
+    await loadTripInsurance();
 });
 </script>
 
@@ -180,9 +207,7 @@ onMounted(async () => {
             <template v-if="tripTravelInsurance.insuranceType === 'predefined'">
                 <div class="flex flex-col md:items-center md:flex-row gap-8">
                     <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                        >
+                        <label class="text-sm font-semibold text-base-100">
                             Choose Travel Insurance
                         </label>
                         <span
@@ -201,13 +226,13 @@ onMounted(async () => {
                     <div class="flex-1 max-w-[512px]">
                         <v-select
                             v-model="tripTravelInsurance.selectedInsurances"
-                            :options="travelInsurancePlans"
+                            :options="availableInsurancePlans"
                             class="w-full text-[12px] font-medium"
                             clearable
                             multiple
                             placeholder="Select Travel Insurance"
                             selectOnTab
-                            :reduce="(option) => option.id"
+                            :reduce="(option) => option"
                             label="title"
                         />
                     </div>
@@ -274,6 +299,7 @@ onMounted(async () => {
                                     >
                                         <InsurancePlan
                                             v-if="getInsurance(column.id)"
+                                            :loaded="isLoaded"
                                             :currency="useAuth.user.currency"
                                             :key="column.id"
                                             :editorTools="selectedEditorTools"
@@ -370,14 +396,14 @@ onMounted(async () => {
                     <div class="max-w-[280px] w-full flex items-center gap-1.5">
                         <label
                             class="text-sm font-semibold text-base-100"
-                                for="affiliate-label"
-                            >
+                            for="affiliate-label"
+                        >
                             Link
                         </label>
                     </div>
                     <div class="flex-1">
                         <Input
-                            v-model="tripTravelInsurance.affiliateLabel"
+                            v-model="tripTravelInsurance.affiliateLink"
                             type="text"
                             class="w-full"
                             placeholder="Link"
@@ -387,7 +413,9 @@ onMounted(async () => {
                 </div>
             </template>
             <div class="border-b border-base-30"></div>
-            <Button>Save</Button>
+            <Button @click="saveTripInsuranceData" :loading="isSaving"
+                >Save</Button
+            >
         </div>
     </div>
 </template>

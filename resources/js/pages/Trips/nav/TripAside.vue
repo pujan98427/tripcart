@@ -155,10 +155,6 @@ onBeforeMount(async () => {
     tourTabs.value = response?.data?.data ?? [];
 });
 
-watch(tourTabs, (newVal) => {
-    console.log(newVal);
-});
-
 const activeTab = computed(() => {
     return menus.value.findIndex((m) => m.event === props.active);
 });
@@ -171,12 +167,12 @@ const menus = computed(() => {
     if (generalTrip.value?.type === 'single day') {
         menus= menus.filter(item => item.name !== 'Accommodation');
     }
-    
+
     // TODO: Filter out Travel Insurance by checking is_travel_insurance_enabled
     // if (!is_travel_insurance_enabled) {
     //     menus = menus.filter(item => item.name !== 'Travel Insurance');
     // }
-    
+
     const tourTabIndex = menus.findIndex(item => item.name === 'Tour Tabs');
     if(tourTabIndex !== -1){
         const dynamicItems = tourTabs.value.map(info => ({
