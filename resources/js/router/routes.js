@@ -510,7 +510,7 @@ let routes = [
         name: "form-edit",
         component: importPageFromDir("Form", "Create"),
         meta: {
-            title: "Form Create",
+            title: "Form Edit",
         },
     },
     {
