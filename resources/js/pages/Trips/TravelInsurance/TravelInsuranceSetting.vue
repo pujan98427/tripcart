@@ -7,13 +7,13 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import { ref, computed, watch, onMounted } from "vue";
+import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import {
     TripTravelInsurance,
-    TravelInsurancePlan,
+    TripInsurancePlan,
+    AvailableInsurancePlan,
     TravelInsuranceType,
-    InsuranceOrder,
-} from "@/services/travelInsurance/type";
+} from "@/services/travel-insurance/type";
 import draggable from "vuedraggable";
 import InsurancePlan from "./component/InsurancePlan.vue";
 import { usePackageStore } from "@/store/usePackageStore";
@@ -21,64 +21,60 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { getSelectedTools } from "@/editorjs/editorTools";
 import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
+import { createToaster } from "@/toast";
+import { getTripInsurance, saveTripInsurance } from "@/services/trip-insurance";
+import { useTripStore } from "@/store/useTripStore";
+import { useEventBus } from "@/eventBus";
+import { storeToRefs } from "pinia";
+import moment from "moment/moment";
+import { checkTripExists } from "@/services/trip";
 
-const travelInsurancePlans = ref<TravelInsurancePlan[]>([
-    {
-        id: 1,
-        agencyId: 1,
-        title: "Provide flexible lodging options short description",
-        price: 100,
-        shortDescription: "Short Description",
-        pricingType: "fixed",
-        fixedPrice: 0,
-        percentage: 0,
-        coverageDetails: {},
-        label: "Recommended",
-    },
-    {
-        id: 2,
-        agencyId: 1,
-        title: "Premium Voyager Plan",
-        price: 200,
-        shortDescription:
-            "Provide flexible lodging options to suit every guest's preference. From budget to luxury, let customers upgrade their experience at checkout and increase your revenue with upsells. You can add accommodation from global accommodation setting.",
-        pricingType: "percentage",
-        fixedPrice: 0,
-        percentage: 0,
-        coverageDetails: {},
-        label: "",
-    },
-]);
+const tripStore = useTripStore();
+const tripSlug = tripStore.getOldSlug;
+const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
+const availableInsurancePlans = ref<AvailableInsurancePlan[]>([]);
 
 const tripTravelInsurance = ref<TripTravelInsurance>({
-    id: 0,
     insuranceMandatory: false,
     insuranceType: "predefined",
     selectedInsurances: [],
     insuranceOrder: [],
-    defaultInsurance: "",
+    defaultInsurance: null,
     affiliateLink: "",
     affiliateDescription: "",
     affiliateLabel: "",
 });
 
 const selectedInsuranceIds = computed(() => {
-    return travelInsurancePlans.value.filter((plan) =>
-        tripTravelInsurance.value.selectedInsurances.includes(plan.id),
-    );
+    return tripTravelInsurance.value.selectedInsurances || [];
 });
 
-const localInsuranceOrder = ref<InsuranceOrder[]>([]);
+const localInsuranceOrder = ref<TripInsurancePlan[]>([]);
 const drag = ref(false);
 
 const travelInsuranceTypeOptions: TravelInsuranceType[] = [
-    { id: "predefined", value: "predefined", label: "Predefined" },
+    { id: "predefined", value: "predefined", label: "Global Insurance" },
     { id: "affiliate_link", value: "affiliate_link", label: "Affiliate Link" },
 ];
 
+const isLoading = ref(false);
+const isLoaded = ref(false);
+const isSaving = ref(false);
+const toast = createToaster();
+
 const arrangeInsurance = () => {
     drag.value = false;
-    tripTravelInsurance.value.insuranceOrder = localInsuranceOrder.value;
+    // Update the insurance order based on the current drag order
+    tripTravelInsurance.value.insuranceOrder = localInsuranceOrder.value.map(
+        (plan) => plan.id,
+    );
+    console.log(
+        "Insurance order updated:",
+        tripTravelInsurance.value.insuranceOrder,
+    );
+
+    // Optionally auto-save the order change
+    // saveTripInsuranceData({ is_toster: false, is_updated: true });
 };
 
 const getInsurance = (id: number) => {
@@ -89,20 +85,131 @@ const getInsurance = (id: number) => {
 watch(
     selectedInsuranceIds,
     (newVal) => {
-        localInsuranceOrder.value = newVal.map((plan) => ({ id: plan.id }));
+        // Only update if the arrays are different to avoid interfering with drag operations
+        const currentIds = localInsuranceOrder.value.map((item) => item.id);
+        const newIds = newVal.map((item) => item.id);
+
+        if (JSON.stringify(currentIds) !== JSON.stringify(newIds)) {
+            localInsuranceOrder.value = [...newVal];
+        }
     },
     { deep: true, immediate: true },
 );
 
 const deleteInsurancePlan = (id: number) => {
-    console.log(id);
+    tripTravelInsurance.value.selectedInsurances =
+        tripTravelInsurance.value.selectedInsurances.filter(
+            (plan) => plan.id !== id,
+        );
 };
+
 const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 const packageStore = usePackageStore();
 const useAuth = useAuthStore();
 
+const { emitEvent, onEvent, offEvent } = useEventBus();
+
+const loadTripInsurance = async () => {
+    try {
+        isLoading.value = true;
+        const response = await getTripInsurance(tripSlug);
+        const data = response.data.data;
+
+        tripTravelInsurance.value = data.tripInsurance;
+        availableInsurancePlans.value = data.availableInsurancePlans;
+    } catch (error) {
+        console.error("Failed to load trip insurance:", error);
+        toast.error("Failed to load trip insurance data");
+    } finally {
+        isLoaded.value = true;
+        isLoading.value = false;
+    }
+};
+
+const saveTripInsuranceData = async (payload: any) => {
+    let showToast = true;
+    let isCatchError = false;
+
+    try {
+        let is_published = tripCheckerStack.value.is_published;
+        let is_updated = false;
+
+        if (typeof payload == "object") {
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes("is_toster")
+                ? payload.is_toster
+                : true;
+            is_published = objectKeys.includes("is_published")
+                ? payload.is_published
+                : is_published;
+            is_updated = objectKeys.includes("is_updated")
+                ? payload.is_updated
+                : is_updated;
+        }
+
+        isSaving.value = true;
+
+        const insurancePayload = {
+            ...tripTravelInsurance.value,
+            insurancePlans: tripTravelInsurance.value.selectedInsurances,
+            is_published: is_published,
+            published_on: generalTrip.value.published_on
+                ? moment(generalTrip.value.published_on).format("YYYY-MM-DD")
+                : "",
+        };
+        await saveTripInsurance(tripSlug, insurancePayload);
+        if (!is_updated) {
+            await checkIfTripExists(generalTrip.value.slug);
+        }
+    } catch (error) {
+        if (error.response?.status === 422) {
+            toast.error(error.response.data.message);
+        } else {
+            toast.error("Unable to save trip date");
+        }
+        isCatchError = true;
+    } finally {
+        isSaving.value = false;
+        tripStore.$resetLoading();
+        if (showToast && !isCatchError) {
+            emitEvent("tripSavedEventHandler");
+        }
+    }
+};
+
+const checkIfTripExists = async (slug = "") => {
+    try {
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    } catch (error) {
+        console.log(error);
+    }
+};
+
 onMounted(async () => {
     await packageStore.fetchCurrency(useAuth.user.currency);
+    await loadTripInsurance();
+
+    onEvent("tripChangeEventHandler", (data) => {
+        if (data.component == "TravelInsuranceSetting") {
+            saveTripInsuranceData({ ...data, is_toster: true });
+        }
+    });
+});
+
+onUnmounted(() => {
+    offEvent("tripChangeEventHandler");
+    if (!tripCheckerStack.value.is_back) {
+        saveTripInsuranceData({ is_toster: false });
+    }
+    tripStore.$resetLoading();
 });
 </script>
 
@@ -180,9 +287,7 @@ onMounted(async () => {
             <template v-if="tripTravelInsurance.insuranceType === 'predefined'">
                 <div class="flex flex-col md:items-center md:flex-row gap-8">
                     <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                        >
+                        <label class="text-sm font-semibold text-base-100">
                             Choose Travel Insurance
                         </label>
                         <span
@@ -201,13 +306,13 @@ onMounted(async () => {
                     <div class="flex-1 max-w-[512px]">
                         <v-select
                             v-model="tripTravelInsurance.selectedInsurances"
-                            :options="travelInsurancePlans"
+                            :options="availableInsurancePlans"
                             class="w-full text-[12px] font-medium"
                             clearable
                             multiple
                             placeholder="Select Travel Insurance"
                             selectOnTab
-                            :reduce="(option) => option.id"
+                            :reduce="(option) => option"
                             label="title"
                         />
                     </div>
@@ -274,6 +379,7 @@ onMounted(async () => {
                                     >
                                         <InsurancePlan
                                             v-if="getInsurance(column.id)"
+                                            :loaded="isLoaded"
                                             :currency="useAuth.user.currency"
                                             :key="column.id"
                                             :editorTools="selectedEditorTools"
@@ -370,14 +476,14 @@ onMounted(async () => {
                     <div class="max-w-[280px] w-full flex items-center gap-1.5">
                         <label
                             class="text-sm font-semibold text-base-100"
-                                for="affiliate-label"
-                            >
+                            for="affiliate-label"
+                        >
                             Link
                         </label>
                     </div>
                     <div class="flex-1">
                         <Input
-                            v-model="tripTravelInsurance.affiliateLabel"
+                            v-model="tripTravelInsurance.affiliateLink"
                             type="text"
                             class="w-full"
                             placeholder="Link"
@@ -386,8 +492,10 @@ onMounted(async () => {
                     </div>
                 </div>
             </template>
-            <div class="border-b border-base-30"></div>
-            <Button>Save</Button>
+            <!--            <div class="border-b border-base-30"></div>-->
+            <!--            <Button @click="saveTripInsuranceData" :loading="isSaving"-->
+            <!--                >Save</Button-->
+            <!--            >-->
         </div>
     </div>
 </template>

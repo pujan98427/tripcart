@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import RadioToggle from "@/components/RadioToggle.vue";
 import {
-    TravelInsurancePlan,
+    TripInsurancePlan,
     TripTravelInsurance,
-} from "@/services/travelInsurance/type";
+} from "@/services/travel-insurance/type";
 import DragSvg from "@/svgs/DragSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
@@ -14,10 +14,11 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 
 const props = defineProps<{
-    insurancePlan: TravelInsurancePlan;
+    insurancePlan: TripInsurancePlan;
     tripTravelInsurance: TripTravelInsurance;
     currency: string;
     editorTools: object;
+    loaded: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -116,7 +117,11 @@ const togglePlanDetails = ref(false);
                     <div
                         class="flex-1 rounded bg-white border border-base-30 pl-10 pr-6 py-3 insurance-description"
                     >
-                        <Editor :tools="props.editorTools" />
+                        <Editor
+                            v-if="props.loaded"
+                            :note="props.insurancePlan.coverageDetails"
+                            :tools="props.editorTools"
+                        />
                     </div>
                 </div>
                 <div class="flex flex-col md:items-center md:flex-row gap-8">

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('travel_insurances', function (Blueprint $table) {
             $table->id();
             $table->foreignId('agency_id')->constrained()->onDelete('cascade');
-            $table->string('slug')->unique()->comment('Unique slug for the travel insurance');
+            $table->string('slug');
             $table->string('section_title')->comment('Title of the travel insurance');
             $table->longText('description')->nullable()->comment('Description of the travel insurance');
             $table->string('question')->nullable()->comment('question for the travel insurance');

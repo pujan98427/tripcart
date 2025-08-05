@@ -1,8 +1,7 @@
 export type TravelInsuranceSettings = {
     slug: string | null;
     sectionTitle: string;
-    description: string | object; // Editor handles both object and string internally
-    desc: string | object; // For backward compatibility
+    description: string | object;
     travelInsuranceQuestion: string;
     yesLabel: string;
     noLabel: string;
@@ -12,6 +11,7 @@ export type TravelInsuranceSettings = {
 }
 
 export type TravelInsurancePlan = {
+    id?: number;
     slug: string | null; // For slug-based operations, null for fresh data
     title: string;
     price: number;
@@ -19,8 +19,32 @@ export type TravelInsurancePlan = {
     pricingType: string;
     fixedPrice: number;
     percentage: number;
-    coverageDetails: any; // Editor handles both object and string internally
+    coverageDetails: string | object;
     label: string;
+}
+
+export type AvailableInsurancePlan = {
+    id: number;
+    title: string;
+    shortDescription: string;
+    pricingType: string;
+    price: number;
+    coverageDetails: object;
+    label: string;
+}
+
+export type TripInsurancePlan = {
+    id: number;
+    travelInsuranceId: number;
+    title: string;
+    slug: string;
+    shortDescription: string;
+    pricingType: string;
+    price: number;
+    coverageDetails: object;
+    label: string;
+    isDefault: boolean;
+    order: number;
 }
 
 export type PricingOptions = {
@@ -29,12 +53,12 @@ export type PricingOptions = {
 }
 
 export type TripTravelInsurance = {
-    id: number;
+    id?: number;
     insuranceMandatory: boolean;
     insuranceType: string;
-    selectedInsurances: number[];
-    insuranceOrder: InsuranceOrder[];
-    defaultInsurance: string;
+    selectedInsurances: TripInsurancePlan[];
+    insuranceOrder: number[];
+    defaultInsurance: string | null;
     affiliateLink: string;
     affiliateDescription: string;
     affiliateLabel: string;

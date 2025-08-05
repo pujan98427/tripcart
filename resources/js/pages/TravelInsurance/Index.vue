@@ -120,6 +120,8 @@ async function saveTravelInsurance() {
             settings: settingsData,
             plans: plansData,
         });
+
+        await loadTravelInsurance();
         // Show success message
         toast.success("Saved Successfully!");
     } catch (error) {

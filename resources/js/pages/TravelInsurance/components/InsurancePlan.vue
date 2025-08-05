@@ -225,6 +225,7 @@ const saveCoverageDetails = (note) => {
                         </div>
                         <div class="flex-1 flex items-center gap-4">
                             <div
+                                v-if="props.travelInsurancePlan.pricingType === 'fixed'"
                                 class="flex items-center bg-white w-full gap-1.5 px-1 rounded border border-base-30 max-w-[184px]"
                             >
                                 <span
@@ -241,6 +242,7 @@ const saveCoverageDetails = (note) => {
                                 />
                             </div>
                             <div
+                                v-if="props.travelInsurancePlan.pricingType === 'percentage'"
                                 class="flex items-center bg-white w-full gap-1.5 px-1 rounded border border-base-30 max-w-[184px]"
                             >
                                 <Input
