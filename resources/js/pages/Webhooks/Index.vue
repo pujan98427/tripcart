@@ -20,6 +20,7 @@ import {
   updateWebhook,
   deleteWebhook as deleteWebhookService,
 } from "@/services/webhooks";
+import DeleteModal from "@/components/DeleteModal.vue";
 
 const router = useRouter();
 const toast = createToaster();
@@ -30,6 +31,8 @@ const loading = ref({
   toggleWebhookStatus: false,
 });
 const webhooks = ref<any[]>([]);
+const showDeleteModal = ref(false);
+const selectedWebhookIndex = ref<number | null>(null);
 
 const fetchWebhooks = async () => {
   loading.value.fetchWebhooks = true;
@@ -44,14 +47,27 @@ const fetchWebhooks = async () => {
   }
 };
 
-const deleteWebhook = async (idx: number) => {
-  if (!window.confirm("Are you sure you want to delete this webhook?")) return;
+const openDeleteModal = (idx: number) => {
+  selectedWebhookIndex.value = idx;
+  showDeleteModal.value = true;
+};
+
+const cancelDelete = () => {
+  showDeleteModal.value = false;
+  selectedWebhookIndex.value = null;
+};
+
+const deleteWebhook = async () => {
+  if (selectedWebhookIndex.value === null) return;
+  
   loading.value.deleteWebhook = true;
   try {
-    const webhook = webhooks.value[idx];
+    const webhook = webhooks.value[selectedWebhookIndex.value];
     const response = await deleteWebhookService(webhook.code);
-    webhooks.value.splice(idx, 1);
+    webhooks.value.splice(selectedWebhookIndex.value, 1);
     toast.success(response?.data?.message || "Webhook deleted successfully.");
+    showDeleteModal.value = false;
+    selectedWebhookIndex.value = null;
   } catch (error: any) {
     console.error("Error deleting webhook:", error);
     toast.error(error?.response?.data?.message || "Failed to delete webhook.");
@@ -241,7 +257,7 @@ onMounted(fetchWebhooks);
                       </span>
                     </router-link>
                     <span
-                      @click="deleteWebhook(idx)"
+                      @click="openDeleteModal(idx)"
                       class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                     >
                       <DeleteSvg />
@@ -262,5 +278,12 @@ onMounted(fetchWebhooks);
         </div>
       </section>
     </main>
+    <DeleteModal
+            v-if="showDeleteModal"
+            :submitting="loading.deleteWebhook"
+            title="Delete Webhook"
+            @confirmDelete="deleteWebhook"
+            @cancelDelete="cancelDelete"
+        />
   </Layout>
 </template>
