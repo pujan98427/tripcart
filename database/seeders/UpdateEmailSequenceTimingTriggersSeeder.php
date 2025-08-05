@@ -14,9 +14,6 @@ class UpdateEmailSequenceTimingTriggersSeeder extends Seeder
     public function run(): void
     {
         try {
-            // Define the target slugs
-            $targetSlugs = ['tour-reminder', 'ask-review', 'post-tour-email'];
-            
             // Check if the table exists
             if (!DB::getSchemaBuilder()->hasTable('email_sequence_emails')) {
                 $this->command->warn('Table email_sequence_emails does not exist. Skipping seeder.');
@@ -27,7 +24,6 @@ class UpdateEmailSequenceTimingTriggersSeeder extends Seeder
             
             // Update "Before Tour Starting Date" to "before-the-tour-starts"
             $affectedRows = DB::table('email_sequence_emails')
-                ->whereIn('slug', $targetSlugs)
                 ->where('trigger_timing', 'Before Tour Starting Date')
                 ->update(['trigger_timing' => 'before-the-tour-starts']);
                 
@@ -38,7 +34,6 @@ class UpdateEmailSequenceTimingTriggersSeeder extends Seeder
             
             // Update "After Tour End Date" to "after-the-tour-ends"
             $affectedRows = DB::table('email_sequence_emails')
-                ->whereIn('slug', $targetSlugs)
                 ->where('trigger_timing', 'After Tour End Date')
                 ->update(['trigger_timing' => 'after-the-tour-ends']);
                 
@@ -49,7 +44,6 @@ class UpdateEmailSequenceTimingTriggersSeeder extends Seeder
             
             // Update "After Booked Date" to "when-a-tour-is-booked"
             $affectedRows = DB::table('email_sequence_emails')
-                ->whereIn('slug', $targetSlugs)
                 ->where('trigger_timing', 'After Booked Date')
                 ->update(['trigger_timing' => 'when-a-tour-is-booked']);
                 
