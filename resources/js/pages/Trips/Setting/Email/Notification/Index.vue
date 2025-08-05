@@ -203,13 +203,13 @@ const smartTagLists = computed(() => {
 
 const triggerOptions = ref<Array<TriggerOption>>([{
     label: 'When a Tour is Booked',
-    value: 'After Booked Date'
+    value: 'when-a-tour-is-booked'
 }, {
     label: 'Before the Tour Starts',
-    value: 'Before Tour Starting Date'
-}, {
+    value: 'before-the-tour-starts'
+}, {    
     label: 'After the Tour Ends',
-    value: 'After Tour End Date'
+    value: 'after-the-tour-ends'
 }]);
 </script>
 <template>
