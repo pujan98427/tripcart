@@ -9,10 +9,8 @@ use App\Jobs\Webhook\WebhookJob;
 
 class WebhookDispatcher
 {
-    public static function dispatch(string $event, Model $eventable, array $payload): void
+    public static function dispatch(int $agencyId, string $event, Model $eventable, array $payload): void
     {
-        $agencyId = $eventable->agency_id ?? null;
-
         $webhooks = Webhook::with('events')
             ->where('agency_id', $agencyId)
             ->where('is_active', true)
