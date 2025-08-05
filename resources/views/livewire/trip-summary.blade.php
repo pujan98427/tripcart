@@ -515,7 +515,7 @@
             x-transition:leave="transition transform ease-in duration-1000"
             x-transition:leave-start="translate-x-0 opacity-100" x-transition:leave-end="translate-x-full opacity-0"
             class="toast-counter-summary fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]">
-            <div class="rounded py-4 px-6 font-medium text-tc_xs bg-alert-red/10 border border-alert-red">
+            <div class="rounded py-4 px-6 font-medium text-tc_xs bg-alert-red/20 border border-alert-red">
                 <p>{{ translation('you-have-reached-the-maximum-capacity-for-selected-date') ?? 'You have reached the maximum capacity for selected date' }}.
                 </p>
             </div>
