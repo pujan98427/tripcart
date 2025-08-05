@@ -11,6 +11,7 @@ use App\Models\AgencyNavigationMenu;
 use App\Models\BlogPage;
 use App\Models\Galleryable;
 use App\Response\ApiResponse;
+use App\Services\BlogPage\PageService;
 use App\Services\Feature\BulkImportRedirectionService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
@@ -75,19 +76,27 @@ class PageController extends Controller
             ->where('agency_id', userAgency('id'))
             ->first();
 
+        $parentSlug = PageService::getSlugFromParents($page);
+
         $page->description = $customFormService->decodeDescription(data_get($page, 'description'));
         return ApiResponse::success([
-            'page'       => new PageResource($page),
-            'parentSlug' => $page->parent?->slug,
+            'page'       => new PageResource($page, $parentSlug),
+            'parentSlug' => $parentSlug ?? null,
         ]);
     }
 
     public function update(PageRequest $request, string $slug): JsonResponse
     {
         $blogPage                   = BlogPage::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
+        if(!$blogPage){
+            return ApiResponse::error([], 'Blog page not found');
+        }
         $validatedData              = $request->validated();
         $validatedData["agency_id"] = userAgency('id');
 
+        $isSameParent = $request->parent_id && $blogPage->parent_id && $request->parent_id === $blogPage->parent_id;
+        $parentChanged = $blogPage->parent_id !== $request->parent_id;
+        $slugChanged = $blogPage->slug !== $validatedData['slug'];
         // If the slug is changed and is a parent of another page        
         if (
             BlogPage::where('parent_id', $blogPage->id)->exists()
@@ -100,21 +109,21 @@ class PageController extends Controller
                 $blogPageCacheService->resetCache($childPage);
             }
         }
-        $isSameParent = $request->parent_id && $blogPage->parent_id && $request->parent_id === $blogPage->parent_id;
         // Create redirection if the slug is changed and update menu if slug or title is changed
-        if ($blogPage && ($blogPage->slug != $validatedData['slug'] || $blogPage->title != $validatedData['title'])) {
+        if ($slugChanged || $blogPage->title !== $validatedData['title']) {
             // Kept the service uniform for updating menu across sections 
             $validatedData['name'] = $validatedData['title'];
             ContentRouteUpdateService::handle($blogPage, $validatedData);
         }
         // Handle redirection if parent is changed
-        if ($isSameParent || $blogPage->parent_id !== $request->parent_id) {
+        if ($slugChanged || $parentChanged) {
             $this->handleRedirectionForParentChange($request, $blogPage, $validatedData, $isSameParent);
         }
 
         $blogPage->update($validatedData);
 
-        $blogPage->parentSlug = $blogPage->parent?->slug;
+        // Return the parent slug with the updated slug
+        $blogPage->parentSlug = PageService::getSlugFromParents($blogPage);
 
         if ($request->filled('gallery_id') &&( $request->gallery_id !== $blogPage->galleries->first()?->id)) {
             GalleryService::removeAllGalleryAssociations($blogPage->id, BlogPage::class);
@@ -193,7 +202,16 @@ class PageController extends Controller
         $pagesQuery = BlogPage::query()
             ->select(['id', 'title as label', 'slug'])
             ->where('agency_id', userAgency('id'))
-            ->whereNull('parent_id')
+            ->where(function($query) use ($request) {
+                $query->whereNull('parent_id');
+                if (!empty($request['slug'])) {
+                    $blogPage = BlogPage::query()
+                        ->where('agency_id', userAgency('id'))
+                        ->where('slug', $request['slug'])
+                        ->first();
+                    $query->orWhere('id', $blogPage->parent_id);
+                }
+            })
             ->whereStatus(true)
             ->latest();
 
@@ -242,28 +260,49 @@ class PageController extends Controller
     }
 
     /**
-     * Handle redirection for parent change
+     * Handle redirection for parent or slug change
+     *
      * @param Request $request
      * @param BlogPage $blogPage
+     * @param array $validatedData
+     * @param bool $isSameParent
      * @return void
      */
-    public function handleRedirectionForParentChange(Request $request, BlogPage $blogPage, $validatedData, $isSameParent = false)
+    public function handleRedirectionForParentChange(Request $request, BlogPage $blogPage, array $validatedData, bool $isSameParent = false): void
     {
-        $parentSlug = null;
-        $oldParentSlug = null;
-        if($isSameParent){
-            $parentSlug = $blogPage->parent->slug;
-            BulkImportRedirectionService::addRedirectionForParentOrSlugChange($blogPage->slug, $validatedData['slug'], $parentSlug, true, $parentSlug);
-        }else {
-            if ($request->parent_id) {
-                $parent = BlogPage::find($request->parent_id);
-                $parentSlug = $parent?->slug;
-            }
-            if ($blogPage->parent_id) {
-                $oldParentSlug = $blogPage->parent->slug;
-            }
-            $parentChanged = (is_null($blogPage->parent_id) && !is_null($request->parent_id)) || ((!is_null($blogPage->parent_id) && $blogPage->parent_id != $request->parent_id));
-            BulkImportRedirectionService::addRedirectionForParentOrSlugChange($blogPage->slug, $validatedData['slug'], $parentSlug, $parentChanged, $oldParentSlug);
+        $originalFullPath = $this->getParentSlug($blogPage);
+
+        // Clone and simulate the updated model
+        $simulatedPage = clone $blogPage;
+        $simulatedPage->slug = $validatedData['slug'];
+        $simulatedPage->parent_id = $request->parent_id;
+
+        // Get new full path after updates
+        $newFullPath = $this->getParentSlug($simulatedPage);
+
+        // Only proceed if the full path has changed
+        if ($originalFullPath !== $newFullPath) {
+            BulkImportRedirectionService::addRedirectionForParentOrSlugChange($originalFullPath, $newFullPath);
         }
+        // If the parent is changed, add a redirection for the new parent with changes in existing urls where the parent is changed
+        if(!$isSameParent){
+            $oldFullSlug = $this->getParentSlug($blogPage);
+            $newFullSlug = $this->getParentSlug($simulatedPage);
+            BulkImportRedirectionService::addRedirectionForNewHost($oldFullSlug, $newFullSlug);
+        }
+    }
+
+    /**
+     * Get the parent slug for a page
+     * @param BlogPage $page
+     * @return string
+     */
+    public function getParentSlug($page): string
+    {
+        if(!$page->parent_id){
+            return $page->slug;
+        }
+        $parentSlug = PageService::getSlugFromParents($page);
+        return $parentSlug . '/' . $page->slug;
     }
 }

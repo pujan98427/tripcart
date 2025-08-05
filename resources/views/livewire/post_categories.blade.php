@@ -67,7 +67,7 @@
                     <div>
                         <figure class="aspect-[4/3] overflow-hidden">
                             <a
-                                href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                href="{{ route("page.show", ["any" => $post->slug]) }}/"
                                 aria-label="link"
                             >
                                 @if ($post->featured_image)
@@ -123,7 +123,7 @@
                             </div>
                             <h2 class="text-tc_lg mt-4">
                                 <a
-                                    href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                    href="{{ route("page.show", ["any" => $post->slug]) }}/"
                                     aria-label="link"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
@@ -136,7 +136,7 @@
                                 @endif
                             </p>
                             <a
-                                href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                href="{{ route("page.show", ["any" => $post->slug]) }}/"
                                 aria-label="link"
                                 class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group"
                             >
