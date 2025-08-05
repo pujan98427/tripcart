@@ -99,10 +99,10 @@ async function createWebhook() {
       await updateWebhook(formData.value.code, payload);
       toast.success("Webhook updated successfully");
     } else {
-      await createWebhookService(payload);
+      const { data } = await createWebhookService(payload);
       toast.success("Webhook created successfully");
+      router.push({ name: "edit-webhook", params: { code: data?.data?.code } });
     }
-    router.push({ name: "webhooks" });
   } catch (error: any) {
     const isUpdate = !!formData.value.code;
     const defaultMsg = isUpdate ? "Error updating webhook" : "Error creating webhook";
