@@ -9,7 +9,7 @@ class Webhook extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['agency_id', 'url', 'is_active', 'error_count'];
+    protected $fillable = ['agency_id', 'url', 'access_type', 'is_active', 'error_count'];
 
     public function events()
     {

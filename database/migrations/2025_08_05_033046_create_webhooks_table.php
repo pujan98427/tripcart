@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('agency_id')->constrained('agencies')->cascadeOnDelete();
             $table->string('url');
+            $table->text('access_type')->nullable()->comment('e.g. booking events, form submission events, payment events');
             $table->boolean('is_active')->default(true);
             $table->unsignedInteger('error_count')->default(0);
             $table->timestamps();
