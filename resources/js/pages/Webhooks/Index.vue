@@ -35,25 +35,26 @@ const fetchWebhooks = async () => {
   loading.value.fetchWebhooks = true;
   try {
     const { data } = await getWebhooks();
-    webhooks.value = data.data || [];
+    webhooks.value = data?.data || [];
   } catch (error) {
     console.error("Error fetching webhooks:", error);
-    toast.error("Failed to fetch webhooks");
+    toast.error("Failed to fetch webhooks.");
   } finally {
     loading.value.fetchWebhooks = false;
   }
 };
 
-const deleteWebhook = async (id: number | string) => {
+const deleteWebhook = async (idx: number) => {
   if (!window.confirm("Are you sure you want to delete this webhook?")) return;
   loading.value.deleteWebhook = true;
   try {
-    await deleteWebhookService(id);
-    toast.success("Webhook deleted");
-    await fetchWebhooks();
-  } catch (error) {
+    const webhook = webhooks.value[idx];
+    const response = await deleteWebhookService(webhook.code);
+    webhooks.value.splice(idx, 1);
+    toast.success(response?.data?.message || "Webhook deleted successfully.");
+  } catch (error: any) {
     console.error("Error deleting webhook:", error);
-    toast.error("Failed to delete webhook");
+    toast.error(error?.response?.data?.message || "Failed to delete webhook.");
   } finally {
     loading.value.deleteWebhook = false;
   }
@@ -67,7 +68,7 @@ const toggleWebhookStatus = async (webhook: any) => {
     toast.success(webhook.is_active ? "Webhook activated" : "Webhook deactivated");
   } catch (error) {
     console.error("Error updating webhook status:", error);
-    toast.error("Failed to update webhook status");
+    toast.error("Failed to update webhook status.");
   } finally {
     loading.value.toggleWebhookStatus = false;
   }
@@ -227,7 +228,7 @@ onMounted(fetchWebhooks);
                       </span>
                     </span>
                     <span
-                      @click="deleteWebhook(webhook.id)"
+                      @click="deleteWebhook(idx)"
                       class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                     >
                       <DeleteSvg />

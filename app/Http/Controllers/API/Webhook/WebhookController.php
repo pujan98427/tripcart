@@ -32,4 +32,22 @@ class WebhookController extends BaseApiController
             'Webhooks fetched successfully.'
         );
     }
+    public function destroy($code)
+    {
+        $webhook = Webhook::where('agency_id', $this->userAgencyId())
+            ->where('id', decode($code))
+            ->first();
+
+        if (!$webhook) {
+            $message = 'Webhook not found.';
+            return $this->errorResponse(
+                $message,
+                $this->errorCode(new \Exception($message))
+            );
+        }
+
+        $webhook->delete();
+
+        return $this->successResponse(null, 'Webhook deleted successfully.');
+    }
 }

@@ -14,8 +14,8 @@ export async function getWebhooks() {
 }
 
 // Get a single webhook by ID
-export async function getWebhook(id) {
-    return Api().get(`/webhooks/${id}`);
+export async function getWebhook(code) {
+    return Api().get(`/webhooks/${code}`);
 }
 
 // Create a new webhook
@@ -24,12 +24,12 @@ export async function createWebhook(formData) {
 }
 
 // Update an existing webhook by ID
-export async function updateWebhook(id, formData) {
-    return Api().patch(`/webhooks/${id}`, formData);
+export async function updateWebhook(code, formData) {
+    return Api().patch(`/webhooks/${code}`, formData);
 }
 
 // Delete a webhook by ID
-export async function deleteWebhook(id) {
-    return Api().delete(`/webhooks/${id}`);
+export async function deleteWebhook(code) {
+    return Api().delete(`/webhooks/${code}`);
 }
 
