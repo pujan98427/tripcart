@@ -32,9 +32,14 @@ export type TripTravelInsurance = {
     id: number;
     insuranceMandatory: boolean;
     insuranceType: string;
-    selectedInsurance: number[];
+    selectedInsurances: number[];
     insuranceOrder: InsuranceOrder[];
+    defaultInsurance: string;
+    affiliateLink: string;
+    affiliateDescription: string;
+    affiliateLabel: string;
 }
+
 export type InsuranceOrder = {
     id: number;
 }
@@ -42,4 +47,4 @@ export type TravelInsuranceType = {
     id: string;
     value: string;
     label: string;
-} 
+}

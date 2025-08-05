@@ -1,62 +1,161 @@
 <script setup lang="ts">
-import { TravelInsurancePlan } from "@/services/travelInsurance/type";
-import { ref, watch } from "vue";
-import draggable from "vuedraggable";
+import RadioToggle from "@/components/RadioToggle.vue";
+import {
+    TravelInsurancePlan,
+    TripTravelInsurance,
+} from "@/services/travelInsurance/type";
 import DragSvg from "@/svgs/DragSvg.vue";
-import { InsuranceOrder } from "@/services/travelInsurance/type";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
+import { ref } from "vue";
+import Input from "@/components/Input.vue";
+import Editor from "@/components/Editor.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
 
 const props = defineProps<{
-    selectedInsurance: TravelInsurancePlan[];
-    insuranceOrder: InsuranceOrder[];
+    insurancePlan: TravelInsurancePlan;
+    tripTravelInsurance: TripTravelInsurance;
+    currency: string;
+    editorTools: object;
 }>();
-const localInsuranceOrder = ref<InsuranceOrder[]>(props.insuranceOrder || []);
-console.log(localInsuranceOrder.value);
+
 const emit = defineEmits<{
-    (e: "arrangeInsurance", newInsuranceOrder: InsuranceOrder[]): void;
+    (e: "deleteInsurancePlan", id: number): void;
 }>();
-const drag = ref(false);
 
-watch(
-    () => props.insuranceOrder,
-    (newVal) => {
-        localInsuranceOrder.value = [...newVal];
-    },
-    { deep: true },
-);
-
-const arrangeInsuranceOrder = () => {
-    emit("arrangeInsurance", localInsuranceOrder.value);
-}
+const togglePlanDetails = ref(false);
 </script>
 
 <template>
-    <draggable
-        v-model="localInsuranceOrder"
-        tag="div"
-        item-key="id"
-        handle=".handle"
-        @update="insuranceOrder"
-        @end="drag = false"
-        @start="drag = true"
-    >
-        <template #item="{ element: column, index }">
-            <transition-group
-                class="border-2xl border-b border-base-30 last:border-b-0"
-                tag="div"
-                name="slide-up"
-                :animation="200"
-                appear
-                :key="column.id"
+    <div class="flex justify-between items-center">
+        <div class="flex-1 min-w-[370px] flex items-center">
+            <div class="handle cursor-move p-1 mr-3 text-base-50">
+                <DragSvg />
+            </div>
+            <RadioToggle
+                :value="props.insurancePlan.id.toString()"
+                v-model="props.tripTravelInsurance.defaultInsurance"
+                name="default_insurance"
+                cssClass="truncate max-w-[280px]"
+                :label="props.insurancePlan.title"
+            />
+        </div>
+        <div class="flex-1 min-w-0 pr-2">
+            <Input
+                v-model="props.insurancePlan.shortDescription"
+                placeholder="Short Description"
+                type="string"
+                class="w-full"
+            />
+        </div>
+        <div class="flex-shrink-0 max-w-[224px] px-5">
+            <div
+                class="flex items-center bg-white w-full gap-1.5 px-1 rounded border border-base-30"
             >
-                <div class="px-3 py-3.5">
-                    <span class="handle text-base-50 hover:text-primary-100 cursor-move">
-                        <DragSvg />
-                    </span>
+                <span
+                    v-if="props.insurancePlan.pricingType === 'fixed'"
+                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                >
+                    {{ props.currency }}
+                </span>
+                <Input
+                    v-model="props.insurancePlan.price"
+                    class="w-full border-transparent h-[42px] remove-spin-button"
+                    type="number"
+                />
+                <span
+                    v-if="props.insurancePlan.pricingType === 'percentage'"
+                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                >
+                    %
+                </span>
+            </div>
+        </div>
+        <div
+            class="flex-shrink-0 text-center max-w-[75px] w-full pl-5 flex items-center justify-center gap-4"
+        >
+            <div class="flex items-center gap-4">
+                <button
+                    class="relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                    :class="{ 'text-primary-100': togglePlanDetails }"
+                    @click="togglePlanDetails = !togglePlanDetails"
+                >
+                    <EditSvg />
+                </button>
+                <button
+                    class="relative group text-base-50 hover:text-alert-red cursor-pointer"
+                    @click="emit('deleteInsurancePlan', props.insurancePlan.id)"
+                >
+                    <DeleteSvg />
+                </button>
+            </div>
+        </div>
+    </div>
+    <div v-if="togglePlanDetails">
+        <div class="p-6 bg-base-10 rounded-lg">
+            <div class="space-y-5">
+                <div class="flex flex-col md:items-start md:flex-row gap-8">
+                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                        <label class="text-sm font-semibold text-base-100">
+                            Coverage Details
+                        </label>
+                        <span
+                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                            <HelpToolSvg />
+                            <ToolTip
+                                class="!z-[99999]"
+                                :centerMode="true"
+                                :bottomMode="true"
+                            >
+                                Set the title for the section.
+                            </ToolTip>
+                        </span>
+                    </div>
+                    <div
+                        class="flex-1 rounded bg-white border border-base-30 pl-10 pr-6 py-3 insurance-description"
+                    >
+                        <Editor :tools="props.editorTools" />
+                    </div>
                 </div>
-                <div class="pr-6 py-3.5 w-[368px]">
-                    {{ column.id }}
+                <div class="flex flex-col md:items-center md:flex-row gap-8">
+                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                        <label
+                            class="text-sm font-semibold text-base-100"
+                            for="travel-plan-label"
+                        >
+                            Label
+                        </label>
+                        <span
+                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                            <HelpToolSvg />
+                            <ToolTip
+                                class="!z-[99999]"
+                                :centerMode="true"
+                                :bottomMode="true"
+                            >
+                                Set the title for the section.
+                            </ToolTip>
+                        </span>
+                    </div>
+                    <div class="flex-1">
+                        <Input
+                            v-model="props.insurancePlan.label"
+                            id="travel-plan-label"
+                            class="w-full"
+                            placeholder="Label"
+                            type="string"
+                        />
+                    </div>
                 </div>
-            </transition-group>
-        </template>
-    </draggable>
+            </div>
+        </div>
+    </div>
 </template>
+<style>
+.insurance-description .codex-editor__redactor {
+    padding-bottom: 100px !important;
+}
+</style>
