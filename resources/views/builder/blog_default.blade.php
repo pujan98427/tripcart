@@ -44,7 +44,7 @@
                 >
                     <figure class="aspect-[4/3] overflow-hidden blog-thumbnail">
                         <a
-                            href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                            href="{{ route("page.show", ["any" => $post->slug]) }}/"
                             aria-label="link"
                         >
                             @if ($post->featured_image)
@@ -91,7 +91,7 @@
                         <h3 class="text-tc_lg mt-4 blog-title">
                             <a
                                 aria-label="link"
-                                href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                href="{{ route("page.show", ["any" => $post->slug]) }}/"
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                             >
                                 {{ $post->title }}
@@ -102,7 +102,7 @@
                         </p>
                         @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                             <a
-                                href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                href="{{ route("page.show", ["any" => $post->slug]) }}/"
                                 class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group blog-btn"
                                 aria-label="link"
                             >

@@ -45,7 +45,7 @@
                 <div class=" ">
                     <figure class="relative blog-thumbnail">
                         <a
-                            href="{{ route("page.show", ["slug" => $posts->first()->slug]) }}/"
+                            href="{{ route("page.show", ["any" => $posts->first()->slug]) }}/"
                             aria-label="link"
                         >
                             @if ($posts->first()->featured_image)
@@ -87,7 +87,7 @@
                     <div class="pt-6 px-6">
                         <h3 class="text-tc_4xl">
                             <a
-                                href="{{ route("page.show", ["slug" => $posts->first()->slug]) }}/"
+                                href="{{ route("page.show", ["any" => $posts->first()->slug]) }}/"
                                 aria-label="link"
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                             >
@@ -114,7 +114,7 @@
                             class="max-w-[135px] md:max-w-[202px] h-[135px] rounded-2xl overflow-hidden w-full"
                         >
                             <a
-                                href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                href="{{ route("page.show", ["any" => $post->slug]) }}/"
                                 aria-label="link"
                             >
                                 @if ($post->featured_image)
@@ -165,7 +165,7 @@
                                 class="text-tc_lg blog-title {{ $post->postCategories->count() > 0 ? "mt-3" : "" }}"
                             >
                                 <a
-                                    href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                    href="{{ route("page.show", ["any" => $post->slug]) }}/"
                                     aria-label="link"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
