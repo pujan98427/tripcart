@@ -111,6 +111,11 @@ class CustomFormService
             if (!$form) {
                 return ApiResponse::error([], 'Trying to update a non-existing form.');
             }
+            if(isset($data['form_settings']['admin_notification_to_address'])){
+                $adminEmails = explode(',', $data['form_settings']['admin_notification_to_address']);
+                $adminEmails = array_map('trim', $adminEmails);
+                $data['form_settings']['admin_notification_to_address'] = json_encode($adminEmails);
+            }
             $form->update($data);
             $form->fields()->delete();
             $form->fields()->createMany($data['form_fields']);

@@ -27,7 +27,7 @@ class CustomFormResource extends JsonResource
                     "label" => $field->label, "slug" => $field->slug, "type" => ['type'=>$field->type?ucfirst($field->type):'',"id"=>$field->type], "placeholder" => $field->placeholder, "hint" => $field->hint, "options" => $field->options, "description" => $field->description, "is_required" => $field->is_required, "is_active" => $field->is_active
                 ];
             }),
-            "form_settings"=> ["admin_notification_to_address"=> optional($this->settings)->admin_notification_to_address, "admin_notification_subject"=> optional($this->settings)->admin_notification_subject, "from_name"=> optional($this->settings)->from_name, "from_address"=> optional($this->settings)->from_address, "reply_to"=> optional($this->settings)->reply_to, "email_subject"=> optional($this->settings)->email_subject, "email_message"=> optional($this->settings)->email_message, "confirmation_message"=> optional($this->settings)->confirmation_message ]
+            "form_settings"=> ["admin_notification_to_address"=> implode(',', json_decode(optional($this->settings)->admin_notification_to_address)), "admin_notification_subject"=> optional($this->settings)->admin_notification_subject, "from_name"=> optional($this->settings)->from_name, "from_address"=> optional($this->settings)->from_address, "reply_to"=> optional($this->settings)->reply_to, "email_subject"=> optional($this->settings)->email_subject, "email_message"=> optional($this->settings)->email_message, "confirmation_message"=> optional($this->settings)->confirmation_message ]
         ];
     }
 }
