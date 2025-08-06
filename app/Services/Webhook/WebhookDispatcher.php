@@ -40,7 +40,7 @@ class WebhookDispatcher
                 }
 
                 if ($webhook->events->where('event', $event)->isNotEmpty()) {
-                    WebhookJob::dispatch($webhook, $event, $payload);
+                    // WebhookJob::dispatch($webhook, $event, $payload);
                 }
             }
         } catch (\Throwable $e) {
