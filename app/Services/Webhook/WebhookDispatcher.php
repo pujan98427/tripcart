@@ -47,28 +47,32 @@ class WebhookDispatcher
                 $rateLimit = config('webhooks.rate_limit', 60);
 
                 if (!RateLimiter::attempt($rateLimitKey, $rateLimit, function () {})) {
-                    Log::warning(sprintf(
-                        "Webhook not dispatched due to rate limit. Agency: %s, Webhook URL: %s, Event: %s",
-                        $webhook->agency->title ?? 'N/A',
-                        $webhook->url,
-                        $event
-                    ));
+                    Log::warning(
+                        "Webhook not dispatched due to rate limit.",
+                        [
+                            'agency' => $webhook->agency->title ?? 'N/A',
+                            'webhook_url' => $webhook->url,
+                            'event' => $event,
+                        ]
+                    );
                     continue;
                 }
 
-                // If there are no matching events, create a new one. Otherwise, update existing.
+                // Create a new event if none exist, otherwise update existing ones.
                 if ($webhook->events->isEmpty()) {
                     self::createWebhookEvent($webhook->id, $event, $eventable, $payload);
                 } else {
-                    self::updateWebhookEvent($webhook->events, $payload);
+                    self::updateWebhookEvents($webhook->events, $payload);
                 }
             }
         } catch (\Throwable $e) {
             Log::error(
-                "Failed to dispatch webhook event for agency: {$agencyId} and event: {$event}",
+                "Failed to dispatch webhook event.",
                 [
-                    'error_message' => $e->getMessage(),
+                    'agency_id' => $agencyId,
+                    'event' => $event,
                     'eventable_id' => $eventable->id ?? null,
+                    'error_message' => $e->getMessage(),
                     'exception' => $e,
                 ]
             );
@@ -102,13 +106,13 @@ class WebhookDispatcher
      * @param array $payload
      * @return void
      */
-    protected static function updateWebhookEvent(Collection $webhookEvents, array $payload = []): void
+    protected static function updateWebhookEvents(Collection $webhookEvents, array $payload = []): void
     {
-        $webhookEvents->each(function ($webhookEvent) use ($payload) {
+        foreach ($webhookEvents as $webhookEvent) {
             $webhookEvent->update([
                 'payload' => $payload,
             ]);
-        });
+        }
     }
 
     /**
