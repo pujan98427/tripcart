@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\WebhookEvents;
 use App\Models\Webhook\Webhook;
 use App\Models\Agency;
 use Illuminate\Database\Seeder;
@@ -48,6 +49,8 @@ class WebhookSeeder extends Seeder
                     'event' => $event,
                     'eventable_id' => $agency->id,
                     'eventable_type' => Agency::class,
+                    'status' => WebhookEvents::PENDING->value,
+                    'payload' => [],
                 ]);
             }
 

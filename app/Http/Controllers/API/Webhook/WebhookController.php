@@ -34,7 +34,7 @@ class WebhookController extends BaseApiController
      */
     public function index(): JsonResponse
     {
-        $webhooks = Webhook::withCount(['events', 'logs'])
+        $webhooks = Webhook::withCount(['events'])
             ->where('agency_id', $this->userAgencyId())
             ->get();
 

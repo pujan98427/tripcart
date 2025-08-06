@@ -25,9 +25,4 @@ class Webhook extends Model
     {
         return $this->hasMany(WebhookEvent::class);
     }
-
-    public function logs()
-    {
-        return $this->hasMany(WebhookLog::class);
-    }
 }

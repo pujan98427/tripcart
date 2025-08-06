@@ -20,8 +20,7 @@ class WebhookResource extends JsonResource
             'access_type' => $this->access_type,
             'is_active' => $this->is_active,
             'error_count' => $this->error_count,
-            'events_count' => $this->events_count,
-            'logs_count' => $this->logs_count
+            'events_count' => $this->events_count
         ];
     }
 }
