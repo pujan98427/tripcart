@@ -13,24 +13,18 @@ class ConvertAdminNotificationToAddressSeeder extends Seeder
      */
     public function run()
     {
-        // Get all records
         $settings = CustomFormSetting::all();
 
         $count = 0;
         foreach ($settings as $setting) {
             $originalValue = $setting->admin_notification_to_address;
 
-            // Skip if it's already a JSON array (optional safety check)
             if ($this->isJsonArray($originalValue)) {
                 continue;
             }
-
-            // Convert to JSON array with the original string as index 0
-            $newValue = json_encode([$originalValue]);
-
-            // Update the record
-            $setting->admin_notification_to_address = $newValue;
-            $setting->save();
+            $setting->update([
+                'admin_notification_to_address' => [$originalValue],
+            ]);
             $count++;
         }
         $this->command->info("Converted admin notification to address. $count on customform settings updated.");
