@@ -128,6 +128,31 @@
                                 :oldData="old()" />
                         @endif
                     </div>
+
+                    {{-- TODO: Check if Travel Insurance is enabled --}}
+                    @if (true)
+                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                        <div class="inline-flex items-start gap-4">
+                            <span
+                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                {{ $order++ }}
+                            </span>
+                            <div class="space-y-1">
+                                <h3 class="text-tc_xl ">
+                                    {{-- TODO: Translation --}}
+                                    Add Travel Insurance
+                                </h3>
+                                <p class="text-tc_xs insurance-short-description leading-6">
+                                    {{-- TODO: Replace with description from database --}}
+                                    Would you like to add travel insurance to your booking?
+                                </p>
+                            </div>
+                        </div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+        
+                    </div>
+                    @endif
+                    
                     @if(\Agent::isMobile())
                     <div
                         class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
