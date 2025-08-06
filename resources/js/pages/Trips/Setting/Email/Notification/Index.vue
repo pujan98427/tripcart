@@ -21,6 +21,11 @@ import { Quill, QuillEditor } from "@vueup/vue-quill";
 import "@vueup/vue-quill/dist/vue-quill.snow.css";
 import { deleteEmailData, getEmailNotifications, saveEmailNotifications, testEmailSend } from "@/services/trip";
 
+interface TriggerOption {
+    label: string;
+    value: string;
+}
+
 const toast = createToaster();
 
 const isLoading = ref(true);
@@ -76,6 +81,9 @@ interface NotificationError {
     name?: Array<string>;
     subject?: Array<string>;
     body?: Array<string>;
+    trigger_timing?: Array<string>;
+    trigger_duration?: Array<string>;
+    trigger_unit?: Array<string>;
 }
 const notificationErrors = ref<Array<NotificationError>>([]);
 
@@ -192,6 +200,17 @@ const smartTagLists = computed(() => {
     const trigger = notification.value?.trigger;
     return getSmartTags(trigger === "account" ? "account" : "default");
 });
+
+const triggerOptions = ref<Array<TriggerOption>>([{
+    label: 'When a Tour is Booked',
+    value: 'when-a-tour-is-booked'
+}, {
+    label: 'Before the Tour Starts',
+    value: 'before-the-tour-starts'
+}, {    
+    label: 'After the Tour Ends',
+    value: 'after-the-tour-ends'
+}]);
 </script>
 <template>
     <div class="mt-8" v-if="isLoading">
@@ -358,7 +377,7 @@ const smartTagLists = computed(() => {
                 </div>
             </div>
             <!-- field -->
-            <div class="flex items-center gap-4" v-if="! notification.is_default">
+            <!-- <div class="flex items-center gap-4" v-if="! notification.is_default">
                 <div class="basis-[200px]">
                     <label
                         for="schedule_email"
@@ -370,64 +389,91 @@ const smartTagLists = computed(() => {
                 <div class="flex-1">
                     <SwitchToggle v-model="notification.is_scheduled" id="schedule_email" name="schedule_email"/>
                 </div>
-            </div>
+            </div> -->
             <!-- field -->
-            <div class="flex items-end gap-4" v-if="!notification.is_default && notification.is_scheduled">
-                <div class="flex-1">
-                    <label
-                        for="enable_breadcrumb"
-                        class="text-sm font-semibold text-base-100"
-                    >
-                        Schedule
-                    </label>
-                    <v-select
-                        :options="['After Booked Date','Before Tour Starting Date','After Tour End Date']"
-                        clearable
-                        v-model="notification.trigger_timing"
-                        class="w-full text-sm"
-                        placeholder="Schedule"
-                        selectOnTab
-                    >
-                        <template v-slot:no-options>
-                            <span></span>
-                        </template>
-                    </v-select>
+            <template v-if="!notification.is_default">
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <label
+                            for="enable_breadcrumb"
+                            class="text-sm font-semibold text-base-100"
+                        >
+                            Trigger <span class="text-alert-red">*</span>
+                        </label>
+                    </div>
+                    <div class="flex-1">
+                        <v-select
+                            :options="triggerOptions"
+                            clearable
+                            v-model="notification.trigger_timing"
+                            class="w-full text-sm"
+                            placeholder="Trigger"
+                            selectOnTab
+                            label="label"
+                            :reduce="option => option.value"
+                        >
+                            <template v-slot:no-options>
+                                <span></span>
+                            </template>
+                        </v-select>
+                        <ValidationError
+                            :errors="
+                                notificationErrors.trigger_timing ?? []
+                            "
+                        />
+                    </div>
                 </div>
-                <div class=" basis-[250px]">
-                    <label
-                        for="enable_breadcrumb"
-                        class="text-sm font-semibold text-base-100"
-                    >
-                        Choose when
-                    </label>
-                    <v-select
-                        :options="[1,2,3,4,5,6,7,8,9,10]"
-                        clearable
-                        v-model="notification.trigger_duration"
-                        class="w-full text-sm"
-                        placeholder="Duration"
-                        selectOnTab
-                    >
-                        <template v-slot:no-options>
-                            <span></span>
-                        </template>
-                    </v-select>
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <label
+                            for="enable_breadcrumb"
+                            class="text-sm font-semibold text-base-100"
+                        >
+                            Schedule this email <span class="text-alert-red">*</span>
+                        </label>
+                    </div>
+                    <div class="flex-1 flex gap-4">
+                        <div class="flex-1">
+                            <v-select
+                                :options="[1,2,3,4,5,6,7,8,9,10]"
+                                clearable
+                                v-model="notification.trigger_duration"
+                                class="w-full text-sm"
+                                placeholder="Duration"
+                                selectOnTab
+                            >
+                                <template v-slot:no-options>
+                                    <span></span>
+                                </template>
+                            </v-select>
+                            <ValidationError
+                                :errors="
+                                    notificationErrors.trigger_duration ?? []
+                                "
+                            />
+                        </div>
+                        <div class="flex-1">
+                            <v-select
+                                :options="['Minute','Hour','Day','Week','Month']"
+                                clearable
+                                v-model="notification.trigger_unit"
+                                class="w-full text-sm"
+                                placeholder="Period"
+                                selectOnTab
+                            >
+                                <template v-slot:no-options>
+                                    <span></span>
+                                </template>
+                            </v-select>
+                            <ValidationError
+                                :errors="
+                                    notificationErrors.trigger_unit ?? []
+                                "
+                            />
+                        </div>
+                    </div>
                 </div>
-                <div class=" basis-[250px]">
-                    <v-select
-                        :options="['Minute','Hour','Day','Week','Month']"
-                        clearable
-                        v-model="notification.trigger_unit"
-                        class="w-full text-sm"
-                        placeholder="Period"
-                        selectOnTab
-                    >
-                        <template v-slot:no-options>
-                            <span></span>
-                        </template>
-                    </v-select>
-                </div>
-            </div>
+            </template>
             <!-- border -->
             <div class="border-b border-base-30"></div>
             <!-- field -->
