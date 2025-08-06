@@ -58,15 +58,25 @@ const addEmailAddress = () => {
         if (!selectedEmails.value.includes(email)) {
             selectedEmails.value.push(email);
         }
+        
+        // Ensure form_settings exists and is properly structured
+        if (!customForm.value.form_settings) {
+            customForm.value.form_settings = {};
+        }
+        
+        // Use Vue's reactive system properly
+        customForm.value.form_settings = {
+            ...customForm.value.form_settings,
+            admin_notification_to_address: selectedEmails.value.join(", ")
+        };
+        
         typedEmail.value = "";
-        
-        customForm.value.form_settings.admin_notification_to_address = selectedEmails.value.join(", ");
-        
+        console.log(typedEmail.value);
         // Focus the input after adding email
         nextTick(() => {
             if (emailSelect.value) {
                 emailSelect.value.search = "";
-                emailSelect.value.$refs.search.focus();
+                // emailSelect.value.$refs.search.focus();
             }
         });
     }
@@ -74,7 +84,16 @@ const addEmailAddress = () => {
 };
 
 watch(selectedEmails, (newVal) => {
-    customForm.value.form_settings.admin_notification_to_address = newVal.join(", ");
+    // Ensure form_settings exists and is properly structured
+    if (!customForm.value.form_settings) {
+        customForm.value.form_settings = {};
+    }
+    
+    // Use Vue's reactive system properly
+    customForm.value.form_settings = {
+        ...customForm.value.form_settings,
+        admin_notification_to_address: newVal.join(", ")
+    };
 });
 
 </script>
