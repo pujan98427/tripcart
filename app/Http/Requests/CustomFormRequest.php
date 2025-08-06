@@ -32,6 +32,7 @@ class CustomFormRequest extends FormRequest
             'form_fields'         => ['required'],
             'form_fields.*.label' => ['required', 'string', 'max:255'],
             'form_settings'       => ['required'],
+            'form_settings.admin_notification_to_address' => ['required', 'string', 'max:1000'],
             'form_settings.*'     => ['required', 'string'],
         ];
     }
@@ -58,6 +59,7 @@ class CustomFormRequest extends FormRequest
             'form_settings.from_name.required'                     => 'From Name is required',
             'form_settings.reply_to.required'                      => 'Reply To is required',
             'button_label.required'                                => 'Button Label is required',
+            'form_settings.admin_notification_to_address.max'      => 'Admin Notification To Address must be less than 1000 characters',
         ];
     }
 }

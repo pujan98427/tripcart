@@ -114,7 +114,7 @@
 @endsection
 
 @push("scripts")
-<script src="{{ asset('js/axios.min.js') }}"></script>
+<script src="{{ asset('js/axios.min.js') }}?v={{ config('app.app_version') }}"></script>
 <script>
     document.getElementById('loginForm').addEventListener('submit', async function (event) {
         event.preventDefault();

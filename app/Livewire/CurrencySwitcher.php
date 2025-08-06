@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\AgencyCurrencySetting;
 use App\Models\Currency;
+use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use App\Services\Redis\Client\RedisService as ClientRedisService;

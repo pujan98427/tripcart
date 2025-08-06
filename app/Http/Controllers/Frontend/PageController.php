@@ -357,12 +357,15 @@ class PageController extends Controller
                         $smtpTransport,
                         app('events')
                     );
-                    $mailer->to($customFormSetting->admin_notification_to_address)->send(new CustomFormAdmin(
-                        $customFormSetting,
-                        $request->except(['pageable_id', 'pageable_type']),
-                        $agency,
-                        $customFormFields
-                        ));
+                    $adminNotificationToAddress = $customFormSetting->admin_notification_to_address;
+                    foreach($adminNotificationToAddress as $address){
+                        $mailer->to($address)->send(new CustomFormAdmin(
+                            $customFormSetting,
+                            $request->except(['pageable_id', 'pageable_type']),
+                            $agency,
+                            $customFormFields
+                            ));
+                    }
                 }else{
                     throw new \Exception("Other smtp integration not found");
                 }
