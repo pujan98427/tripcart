@@ -15,32 +15,15 @@ class WebhookDispatcher
     /**
      * Dispatch a webhook event for the given agency and eventable model.
      *
-     * @param int $agencyId
      * @param string $event
      * @param Model $eventable
      * @param array $payload
      * @return void
      */
-    public static function dispatch(int $agencyId, string $event, Model $eventable, array $payload = []): void
+    public static function dispatch($webhooks=[], string $event, Model $eventable, array $payload = []): void
     {
         try {
             $payload = empty($payload) ? self::buildPayload($event, $eventable) : $payload;
-
-            $webhooks = Webhook::with([
-                'agency',
-                'events' => function ($query) use ($event, $eventable) {
-                    $query->where([
-                        'status' => WebhookEvents::PENDING->value,
-                        'event' => $event,
-                        'eventable_id' => $eventable->id,
-                        'eventable_type' => $eventable->getMorphClass(),
-                    ]);
-                }
-            ])
-                ->where('agency_id', $agencyId)
-                ->where('is_active', true)
-                ->whereJsonContains('access_type', $event)
-                ->get();
 
             foreach ($webhooks as $webhook) {
                 $rateLimitKey = "webhook:{$webhook->agency_id}";
@@ -69,7 +52,6 @@ class WebhookDispatcher
             Log::error(
                 'Failed to dispatch webhook event.',
                 [
-                    'agency_id' => $agencyId,
                     'event' => $event,
                     'eventable_id' => $eventable->id ?? null,
                     'error_message' => $e->getMessage(),

@@ -9,7 +9,7 @@ use App\Services\Webhook\WebhookDispatcher;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
-class PaymentObserver
+class PaymentObserver extends BaseObserver
 {
     /**
      * Handle the Payment "created" event.
@@ -41,15 +41,17 @@ class PaymentObserver
     protected function dispatchWebhook(string $event, Payment $payment, string $action): void
     {
         try {
-            $payment = $this->withRelationships($payment);
-            $payload = $this->makePayload($event, $payment);
-
-            WebhookDispatcher::dispatch(
-                $payment->booking->agency_id ?? null,
-                $event,
-                $payment,
-                $payload
-            );
+            $webhooks = $this->webhooks($payment->booking->agency_id, $event, $payment);
+            if ($webhooks->isNotEmpty()) {
+                $payment = $this->withRelationships($payment);
+                $payload = $this->makePayload($event, $payment);
+                WebhookDispatcher::dispatch(
+                    $webhooks,
+                    $event,
+                    $payment,
+                    $payload
+                );
+            }
         } catch (Throwable $e) {
             Log::error(
                 "PaymentObserver: Failed to dispatch webhook on payment {$action}.",

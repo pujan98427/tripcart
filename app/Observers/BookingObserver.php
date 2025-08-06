@@ -5,11 +5,12 @@ namespace App\Observers;
 use App\Enums\WebhookEvents;
 use App\Http\Resources\API\Integrations\V1\BookingResource;
 use App\Models\Booking;
+use App\Observers\BaseObserver;
 use App\Services\Webhook\WebhookDispatcher;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
-class BookingObserver
+class BookingObserver extends BaseObserver
 {
     /**
      * Handle the Booking "created" event.
@@ -43,8 +44,11 @@ class BookingObserver
     protected function dispatchWebhook(string $event, Booking $booking): void
     {
         try {
-            $payload = $this->buildPayload($event, $booking);
-            WebhookDispatcher::dispatch($booking->agency_id, $event, $booking, $payload);
+            $webhooks = $this->webhooks($booking->agency_id, $event, $booking);
+            if ($webhooks->isNotEmpty()) {
+                $payload = $this->buildPayload($event, $booking);
+                WebhookDispatcher::dispatch($webhooks, $event, $booking, $payload);
+            }
         } catch (Throwable $e) {
             Log::error("BookingObserver [{$event}] error: {$e->getMessage()}", [
                 'booking_id' => $booking->id ?? null,

@@ -9,7 +9,7 @@ use App\Services\Webhook\WebhookDispatcher;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
-class FormSubmissionObserver
+class FormSubmissionObserver extends BaseObserver
 {
     /**
      * Handle the Lead "created" event.
@@ -20,15 +20,11 @@ class FormSubmissionObserver
     public function created(Lead $lead): void
     {
         try {
-            $event = WebhookEvents::FORM_SUBMITTED->value;
-            $payload = $this->buildPayload($event, $lead);
-
-            WebhookDispatcher::dispatch(
-                $lead->agency_id,
-                $event,
-                $lead,
-                $payload
-            );
+            $webhooks = $this->webhooks($lead->agency_id, WebhookEvents::FORM_SUBMITTED->value, $lead);
+            if ($webhooks->isNotEmpty()) {
+                $payload = $this->buildPayload(WebhookEvents::FORM_SUBMITTED->value, $lead);
+                WebhookDispatcher::dispatch($webhooks, WebhookEvents::FORM_SUBMITTED->value, $lead, $payload);
+            }
         } catch (Throwable $e) {
             Log::error(
                 'FormSubmissionObserver: Error dispatching webhook on lead creation.',
