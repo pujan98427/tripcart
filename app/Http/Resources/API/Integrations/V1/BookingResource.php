@@ -17,14 +17,7 @@ class BookingResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'code'            => $this->slug,
-            'subtotal_amount' => $this->subtotal,
-            'discount_amount' => $this->discount,
-            'coupon_discount' => $this->coupon_discount,
-            'total_amount'    => $this->amount,
-            'booking_fee'     => $this->booking_fee,
-            'paid_amount'     => $this->paid_amount,
-            'customer_note'   => $this->customer_note,
+            'code'            => $this->slug,            
             'trip'            => [
                 'type'       => optional($this->trip)->type,
                 'name'       => optional($this->trip)->name,
@@ -46,6 +39,13 @@ class BookingResource extends JsonResource
                     'nationality' => $traveller->nationality ?? null,
                 ];
             })->values()->all() : [],
+            'subtotal_amount' => $this->subtotal,
+            'discount_amount' => $this->discount,
+            'coupon_discount' => $this->coupon_discount,
+            'total_amount'    => $this->amount,
+            'booking_fee'     => $this->booking_fee,
+            'paid_amount'     => $this->paid_amount,
+            'customer_note'   => $this->customer_note
         ];
     }
 

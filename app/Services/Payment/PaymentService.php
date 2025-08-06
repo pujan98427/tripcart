@@ -7,6 +7,7 @@ namespace App\Services\Payment;
 use App\Exceptions\ClassNotFoundException;
 use App\Models\Booking;
 use App\Models\Payment as PaymentModel;
+use App\Observers\BookingObserver;
 use App\Payments\Payment;
 use Illuminate\Support\Str;
 
@@ -44,7 +45,7 @@ class PaymentService
             $payment->booking->paying_due_amount = true;
         }
         $this->payment->setBooking($payment->booking);
-
+        Booking::observe(BookingObserver::class);
         return $this->payment->success($request, $payment);
     }
 

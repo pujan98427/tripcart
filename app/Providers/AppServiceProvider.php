@@ -9,11 +9,7 @@ use Illuminate\Support\Facades\View;
 use App\Http\View\Composers\CustomScriptComposer;
 use App\Repositories\CurrencyExchange\CurrencyExchange;
 use App\Repositories\CurrencyExchange\ExchangeRateApi;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Log;
 use Opcodes\LogViewer\Facades\LogViewer;
-use App\Observers\BookingObserver;
-use App\Models\Booking;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -29,8 +25,7 @@ class AppServiceProvider extends ServiceProvider
      * Bootstrap any application services.
      */
     public function boot(): void
-    {
-        Booking::observe(BookingObserver::class);
+    {        
         Str::macro('slugify', function ($modelClass, ...$args) {
             $slugField = 'slug';
 
