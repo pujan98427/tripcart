@@ -117,6 +117,7 @@ class AccessCredentialController extends BaseApiController
                 'access_type' => $request->input('access_type'),
                 'api_key'     => encode($request->input('api_key')),
                 'api_secret'  => encode($request->input('api_secret')),
+                'is_active'   => $request->input('is_active'),
             ]);
 
             return $this->successResponse(
@@ -156,6 +157,7 @@ class AccessCredentialController extends BaseApiController
                 'access_type' => $request->input('access_type'),
                 'api_key'     => encode($request->input('api_key')),
                 'api_secret'  => encode($request->input('api_secret')),
+                'is_active'   => $request->input('is_active'),
             ]);
 
             return $this->successResponse(

@@ -12,6 +12,7 @@ class AccessCredential extends Model
 
     protected $casts = [
         'access_type' => 'array',
+        'is_active' => 'boolean',
     ];
 
     public function agency()
