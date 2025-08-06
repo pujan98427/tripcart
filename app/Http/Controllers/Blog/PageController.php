@@ -202,16 +202,6 @@ class PageController extends Controller
         $pagesQuery = BlogPage::query()
             ->select(['id', 'title as label', 'slug'])
             ->where('agency_id', userAgency('id'))
-            ->where(function($query) use ($request) {
-                $query->whereNull('parent_id');
-                if (!empty($request['slug'])) {
-                    $blogPage = BlogPage::query()
-                        ->where('agency_id', userAgency('id'))
-                        ->where('slug', $request['slug'])
-                        ->first();
-                    $query->orWhere('id', $blogPage->parent_id);
-                }
-            })
             ->whereStatus(true)
             ->latest();
 
