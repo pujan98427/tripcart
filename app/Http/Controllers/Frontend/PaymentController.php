@@ -28,6 +28,7 @@ use App\Models\TripRoomSetting;
 use App\Mail\AccountCreationNotification;
 use App\Models\EmailSequenceGlobal;
 use App\Notifications\Client\DuePayment;
+use App\Observers\PaymentObserver;
 use App\Services\Booking\BookingService;
 use App\Services\Email\AccountEmailTemplateFormattingService;
 use App\Services\Payment\PaymentService;
@@ -223,6 +224,10 @@ class PaymentController extends Controller
                     $isSameTransaction = DB::table('trip_booking_status')->where('last_transaction', sha1($booking->slug))->first();
                     if (!$isSameTransaction) {
                         BookingService::bookingCount($booking);
+                        if ($booking->is_payment_settled) {
+                            $paymentObserver = new PaymentObserver();
+                            $paymentObserver->completed($payment);
+                        }   
                     }
                 }
                 $this->makeClientUser($booking);
