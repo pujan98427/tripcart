@@ -378,7 +378,7 @@ class PageController extends Controller
                         $smtpTransport,
                         app('events')
                     );
-                    $adminNotificationToAddress = json_decode($customFormSetting->admin_notification_to_address, true);
+                    $adminNotificationToAddress = $customFormSetting->admin_notification_to_address;
                     foreach($adminNotificationToAddress as $address){
                         $mailer->to($address)->send(new CustomFormAdmin(
                             $customFormSetting,

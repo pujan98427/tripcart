@@ -38,7 +38,7 @@ class CustomFormTester extends Command
                 'message'=>'Hello, I am John Doe. I want to know more about your services.',
             ];
             Mail::to('test@gmail.com')->queue(new CustomForm($customFormSetting, $data));
-            $adminNotificationToAddress = json_decode($customFormSetting->admin_notification_to_address, true);
+            $adminNotificationToAddress = $customFormSetting->admin_notification_to_address;
             foreach($adminNotificationToAddress as $address){
                 Mail::to($address)->queue(new CustomFormAdmin($customFormSetting, $data));
             }
