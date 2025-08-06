@@ -476,9 +476,9 @@ if (!function_exists('planUsagesMapper')) {
             'custom_payment' => $customPayment,
             'custom_booking_link' => $customBookingLink,
             'booking_link' => $bookingLink,
-            'white_label' => $whiteLabel,
-            'access_credentials' => $accessCredentials,
-            'webhooks' => $webhooks,
+            'white_label' => (bool) $whiteLabel,
+            'access_credentials' => (bool) $accessCredentials,
+            'webhooks' => (bool) $webhooks,
         ];
     }
 }

@@ -76,6 +76,8 @@ return [
     'allowed_custom_payment_trial_access' => env('ALLOWED_CUSTOM_PAYMENT_TRAIL_ACCESS', 1),
     'allowed_custom_booking_link_trial_access' => env('ALLOWED_CUSTOM_BOOKING_LINK_TRAIL_ACCESS', 1),
     'allowed_white_label_trial_access' => env('ALLOWED_WHITE_LABEL_TRIAL_ACCESS', false),
+    'allowed_access_credentials_trial_access' => env('ALLOWED_ACCESS_CREDENTIALS_TRIAL_ACCESS', false),
+    'allowed_webhooks_trial_access' => env('ALLOWED_WEBHOOKS_TRIAL_ACCESS', false),
     /**
      * Tripcart user expired days
      */

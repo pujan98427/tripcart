@@ -183,7 +183,7 @@ const {
                     </table>
                 </div>
                 <PaymentUpgradeAlert
-                    v-if="!authStore.user.plansAndUsages.api_keys"
+                    v-if="!authStore.user.plansAndUsages.access_credentials"
                     :padding="true"
                     :buttonLabel="'Upgrade Now'"
                     class="mt-24"

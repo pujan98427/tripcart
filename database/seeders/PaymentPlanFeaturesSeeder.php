@@ -156,7 +156,7 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "tooltip" => "This feature removes the 'Powered by Tripcart' text from your site's footer."
                         ],
                         [
-                            "title" => "Access Credentials",
+                            "title" => "Api Keys",
                             "slug" => "access-credentials",
                             "is_available" => false,
                             "size" => 0,
@@ -313,7 +313,7 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "tooltip" => "This feature removes the 'Powered by Tripcart' text from your site's footer."
                         ],
                         [
-                            "title" => "Access Credentials",
+                            "title" => "Api Keys",
                             "slug" => "access-credentials",
                             "is_available" => true,
                             "size" => 1,
@@ -470,7 +470,7 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "tooltip" => "This feature removes the 'Powered by Tripcart' text from your site's footer."
                         ],
                         [
-                            "title" => "Access Credentials",
+                            "title" => "Api Keys",
                             "slug" => "access-credentials",
                             "is_available" => true,
                             "size" => 1,
