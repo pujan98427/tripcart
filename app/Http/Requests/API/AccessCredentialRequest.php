@@ -26,6 +26,7 @@ class AccessCredentialRequest extends FormRequest
             'access_type' => 'nullable|array',
             'api_key' => 'required|string|max:255',
             'api_secret' => 'required|string|max:255',
+            'is_active' => 'required|boolean',
         ];
     }
 }

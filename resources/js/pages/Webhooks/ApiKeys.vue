@@ -14,6 +14,7 @@ import EmptyCase from "@/components/EmptyCase.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import { storeToRefs } from "pinia";
 import DeleteModal from "@/components/DeleteModal.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 
 
 const store = useAccessCredential();
@@ -41,10 +42,6 @@ const {
     toggleEventCategory,
     toggleEvent,
 } = store;
-
-
-
-
 </script>
 
 <template>
@@ -141,16 +138,9 @@ const {
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-center">
-                                    <span
-                                        v-if="apiKey.is_active"
-                                        class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
-                                        >Active</span
-                                    >
-                                    <span
-                                        v-else
-                                        class="inline-block text-xs text-[#F79009] font-medium px-3 py-0.5 rounded-2xl capitalize bg-[#FFF6EB]"
-                                        >Inactive</span
-                                    >
+                                  
+                                    <SwitchToggle v-model="apiKey.is_active" />
+                              
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-center">
                                     <span class="space-x-4">
@@ -322,6 +312,20 @@ const {
                         </div>
 
                         <p class="text-xs mt-2 text-base-50">Click <span @click="copyApiKey(formData.api_secret)" class="cursor-pointer underline-offset-4 font-medium hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">here</span> to copy the API Secret to your clipboard</p>
+                    </div>
+                </div>
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                        <label
+                            class="text-sm font-semibold text-base-100"
+                            for="is_active"
+                        >
+                            Active
+                        </label>
+                    </div>
+                    <div class="flex-1">
+                        <SwitchToggle v-model="formData.is_active" />
+
                     </div>
                 </div>
                 <div class="border-b border-base-30"></div>
