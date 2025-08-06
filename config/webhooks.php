@@ -12,14 +12,14 @@ return [
     */
     'allowed_events' => [
         'booking' => [
-            'title' => 'Booking Events',
+            'title' => 'Booking',
             'events' => [
                 ['title' => 'Booking Created', 'event' => 'booking.created'],
                 ['title' => 'Booking Updated', 'event' => 'booking.updated'],
             ],
         ],
         'payment' => [
-            'title' => 'Payment Events',
+            'title' => 'Payment',
             'events' => [
                 ['title' => 'Payment Created', 'event' => 'payment.created'],
                 ['title' => 'Payment Updated', 'event' => 'payment.updated'],
@@ -27,7 +27,7 @@ return [
             ],
         ],
         'form' => [
-            'title' => 'Form Events',
+            'title' => 'Form',
             'events' => [
                 ['title' => 'Form Submitted', 'event' => 'form.submitted'],
             ],

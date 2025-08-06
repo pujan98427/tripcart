@@ -97,7 +97,7 @@ const {
                         <thead>
                             <tr class="rounded-t-2xl bg-base-10">
                                 <th
-                                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-left"
+                                    class="pl-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-left"
                                 >
                                     S.N.
                                 </th>
@@ -123,9 +123,9 @@ const {
                                 v-if="apiKeys.length > 0"
                                 v-for="(apiKey, index) in apiKeys"
                                 :key="apiKey.uuid"
-                                class="odd:bg-base-150 rounded-2xl border-b even:bg-base-10 border-base-20 last:border-b-0"
+                                class="odd:bg-base-150 rounded-2xl border-b  even:bg-base-10 border-base-20 last:border-b-0"
                             >
-                                <td class="px-6 py-4 text-sm text-base-70">
+                                <td class="pl-6 py-4 text-sm  text-base-70">
                                     <span class="whitespace-nowrap">{{
                                         index + 1
                                     }}</span>
@@ -133,7 +133,7 @@ const {
                                 <td
                                     class="px-6 py-4 tablet-md:min-w-[500px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
                                 >
-                                    <span class="inline-block">
+                                    <span class="inline-block"  @click="handleEditApiKey(apiKey)">
                                         <span
                                             class="hover:text-primary-100 cursor-pointer"
                                             >{{ apiKey.name }}</span
