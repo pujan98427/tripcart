@@ -61,13 +61,13 @@ class ProcessSequenceEntriesJob
                 $time = now();
                 if ($sequence->is_scheduled) {
                     switch ($sequence->trigger_timing) {
-                        case 'After Booked Date':
+                        case 'when-a-tour-is-booked':
                             $time = $this->trip['created_at'];
                             break;
-                        case 'Before Tour Starting Date':
+                        case 'before-the-tour-starts':
                             $time = $this->startsOn;
                             break;
-                        case 'After Tour End Date':
+                        case 'after-the-tour-ends':
                             $time = $this->endsOn;
                             break;
                         default:
