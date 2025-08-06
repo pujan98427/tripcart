@@ -84,16 +84,7 @@ const addEmailAddress = () => {
 };
 
 watch(selectedEmails, (newVal) => {
-    // Ensure form_settings exists and is properly structured
-    if (!customForm.value.form_settings) {
-        customForm.value.form_settings = {};
-    }
-    
-    // Use Vue's reactive system properly
-    customForm.value.form_settings = {
-        ...customForm.value.form_settings,
-        admin_notification_to_address: newVal.join(", ")
-    };
+    customForm.value.form_settings.admin_notification_to_address = newVal.join(", ");
 });
 
 </script>
@@ -255,7 +246,7 @@ watch(selectedEmails, (newVal) => {
                         <label class="text-sm font-semibold text-base-100" for="email_address"> Reply To </label>
                     </div>
                     <div class="flex-1">
-                        <Input v-model="customForm.form_settings.reply_to" class="w-full" placeholder="%field_id='%'" type="email"/>
+                        <Input v-model="customForm.form_settings.reply_to" class="w-full" placeholder="email address" type="email"/>
                     </div>
                 </div>
 <!--                <div class="flex flex-col tablet-md:flex-row gap-4">-->
