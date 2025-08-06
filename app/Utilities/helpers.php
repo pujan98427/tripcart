@@ -359,7 +359,9 @@ if (!function_exists('basicPlanUsages')) {
                 'discount-coupon',
                 'custom-payment',
                 'custom-booking-link',
-                'white-label'
+                'white-label',
+                'access-credentials',
+                'webhooks'
             ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', $feature['slug']) . "_size";
@@ -386,6 +388,8 @@ if (!function_exists('planUsagesMapper')) {
             $customPayment = config('travel-sass.allowed_custom_payment_trial_access');
             $customBookingLink = config('travel-sass.allowed_custom_booking_link_trial_access');
             $whiteLabel = config('travel-sass.allowed_white_label_trial_access');
+            $accessCredentials = config('travel-sass.allowed_access_credentials_trial_access');
+            $webhooks = config('travel-sass.allowed_webhooks_trial_access');
         } else {
             $email_size = $features['email_notifications_size'] ?? config('travel-sass.allowed_email_notifications_size_to_trial_access');
             $team_size = $features['team_members_size'] ?? config('travel-sass.allowed_team_members_size_to_trial_access');
@@ -397,6 +401,8 @@ if (!function_exists('planUsagesMapper')) {
             $customPayment = $features['custom_payment_size'] ?? config('travel-sass.allowed_custom_payment_trial_access');
             $customBookingLink = $features['custom_booking_link_size'] ?? config('travel-sass.allowed_custom_booking_link_trial_access');
             $whiteLabel = $features['white_label_size'] ?? config('travel-sass.allowed_white_label_trial_access');
+            $accessCredentials = $features['access_credentials_size'] ?? config('travel-sass.allowed_access_credentials_trial_access');
+            $webhooks = $features['webhooks_size'] ?? config('travel-sass.allowed_webhooks_trial_access');
         }
 
         $space_usages = agencyStorageUsages($agencyID);
@@ -471,6 +477,8 @@ if (!function_exists('planUsagesMapper')) {
             'custom_booking_link' => $customBookingLink,
             'booking_link' => $bookingLink,
             'white_label' => $whiteLabel,
+            'access_credentials' => $accessCredentials,
+            'webhooks' => $webhooks,
         ];
     }
 }

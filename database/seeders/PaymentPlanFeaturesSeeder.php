@@ -155,6 +155,20 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "order" => 18,
                             "tooltip" => "This feature removes the 'Powered by Tripcart' text from your site's footer."
                         ],
+                        [
+                            "title" => "Access Credentials",
+                            "slug" => "access-credentials",
+                            "is_available" => false,
+                            "size" => 0,
+                            "order" => 19,
+                        ],
+                        [
+                            "title" => "Webhooks",
+                            "slug" => "webhooks",
+                            "is_available" => false,
+                            "size" => 0,
+                            "order" => 20,
+                        ],
                     ]
                 ],
                 [
@@ -298,6 +312,20 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "order" => 18,
                             "tooltip" => "This feature removes the 'Powered by Tripcart' text from your site's footer."
                         ],
+                        [
+                            "title" => "Access Credentials",
+                            "slug" => "access-credentials",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 19,
+                        ],
+                        [
+                            "title" => "Webhooks",
+                            "slug" => "webhooks",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 20,
+                        ],
                     ]
                 ],
                 [
@@ -440,6 +468,20 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "size" => 1,
                             "order" => 18,
                             "tooltip" => "This feature removes the 'Powered by Tripcart' text from your site's footer."
+                        ],
+                        [
+                            "title" => "Access Credentials",
+                            "slug" => "access-credentials",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 19,
+                        ],
+                        [
+                            "title" => "Webhooks",
+                            "slug" => "webhooks",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 20,
                         ],
                     ]
                 ],
