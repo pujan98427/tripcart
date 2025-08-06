@@ -15,8 +15,12 @@ const formStore = customFormStore();
 const { formSettingTabs, formSettingCurrentTab, customForm, fromAddresses } = storeToRefs(formStore);
 const typedEmail = ref("");
 const emailSelect = ref(null);
-const adminEmails = ref([customForm.value.form_settings.admin_notification_to_address]);
-const selectedEmails = ref([customForm.value.form_settings.admin_notification_to_address]);
+const adminEmails = ref(
+    customForm.value.form_settings.admin_notification_to_address
+        ? customForm.value.form_settings.admin_notification_to_address.split(",").map(email => email.trim()).filter(email => email)
+        : []
+);
+const selectedEmails = ref(adminEmails.value);
 const addSmartTagQuill = (text_to_add) => {
     let div = document.getElementById("editorquill");
     let quill_instance = Quill.find(div);
