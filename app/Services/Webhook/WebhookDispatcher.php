@@ -3,13 +3,12 @@
 namespace App\Services\Webhook;
 
 use App\Enums\WebhookEvents;
-use App\Http\Resources\API\Integrations\V1\BookingResource;
 use App\Models\Webhook\Webhook;
 use App\Models\Webhook\WebhookEvent;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Collection;
 
 class WebhookDispatcher
 {
@@ -48,7 +47,7 @@ class WebhookDispatcher
 
                 if (!RateLimiter::attempt($rateLimitKey, $rateLimit, function () {})) {
                     Log::warning(
-                        "Webhook not dispatched due to rate limit.",
+                        'Webhook not dispatched due to rate limit.',
                         [
                             'agency' => $webhook->agency->title ?? 'N/A',
                             'webhook_url' => $webhook->url,
@@ -67,7 +66,7 @@ class WebhookDispatcher
             }
         } catch (\Throwable $e) {
             Log::error(
-                "Failed to dispatch webhook event.",
+                'Failed to dispatch webhook event.',
                 [
                     'agency_id' => $agencyId,
                     'event' => $event,
@@ -102,7 +101,7 @@ class WebhookDispatcher
     /**
      * Update existing webhook event records with new payload.
      *
-     * @param \Illuminate\Support\Collection $webhookEvents
+     * @param Collection $webhookEvents
      * @param array $payload
      * @return void
      */
@@ -124,33 +123,8 @@ class WebhookDispatcher
      */
     protected static function buildPayload(string $event, Model $eventable): array
     {
-        $payload = [];
-
-        if (in_array($event, [
-            WebhookEvents::BOOKING_CREATED->value,
-            WebhookEvents::BOOKING_UPDATED->value,
-        ], true)) {
-            $payload = self::buildBookingPayload($eventable);
-        }
-
-        $payload['event'] = $event;
-        return $payload;
-    }
-
-    /**
-     * Build the payload for booking-related webhook events.
-     *
-     * @param Model $eventable
-     * @return array
-     */
-    protected static function buildBookingPayload(Model $eventable): array
-    {
-        $eventable->loadMissing([
-            'travellers:id,booking_id,full_name,email,phone,dob,nationality',
-            'trip:id,type,name',
-            'payments:id,booking_id,amount,status',
-        ]);
-
-        return (new BookingResource($eventable))->resolve();
+        return [
+            'event' => $event,
+        ];
     }
 }

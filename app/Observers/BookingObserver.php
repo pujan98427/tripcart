@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Enums\WebhookEvents;
+use App\Http\Resources\API\Integrations\V1\BookingResource;
 use App\Models\Booking;
 use App\Services\Webhook\WebhookDispatcher;
 use Illuminate\Support\Facades\Log;
@@ -10,21 +11,67 @@ use Throwable;
 
 class BookingObserver
 {
+    /**
+     * Handle the Booking "created" event.
+     *
+     * @param  Booking  $booking
+     * @return void
+     */
     public function created(Booking $booking): void
     {
+        $this->dispatchWebhook(WebhookEvents::BOOKING_CREATED->value, $booking);
+    }
+
+    /**
+     * Handle the Booking "updated" event.
+     *
+     * @param  Booking  $booking
+     * @return void
+     */
+    public function updated(Booking $booking): void
+    {
+        $this->dispatchWebhook(WebhookEvents::BOOKING_UPDATED->value, $booking);
+    }
+
+    /**
+     * Dispatch a webhook for the given event and booking.
+     *
+     * @param  string   $event
+     * @param  Booking  $booking
+     * @return void
+     */
+    protected function dispatchWebhook(string $event, Booking $booking): void
+    {
         try {
-            WebhookDispatcher::dispatch($booking->agency_id, WebhookEvents::BOOKING_CREATED->value, $booking);
+            $payload = $this->buildPayload($event, $booking);
+            WebhookDispatcher::dispatch($booking->agency_id, $event, $booking, $payload);
         } catch (Throwable $e) {
-            Log::error('BookingObserver created error: ' . $e->getMessage(), ['exception' => $e]);
+            Log::error("BookingObserver [{$event}] error: {$e->getMessage()}", [
+                'booking_id' => $booking->id ?? null,
+                'agency_id' => $booking->agency_id ?? null,
+                'exception' => $e,
+            ]);
         }
     }
 
-    public function updated(Booking $booking): void
+    /**
+     * Build the payload for the webhook event.
+     *
+     * @param  string   $event
+     * @param  Booking  $booking
+     * @return array
+     */
+    protected function buildPayload(string $event, Booking $booking): array
     {
-        try {
-            WebhookDispatcher::dispatch($booking->agency_id, WebhookEvents::BOOKING_UPDATED->value, $booking);
-        } catch (Throwable $e) {
-            Log::error('BookingObserver updated error: ' . $e->getMessage(), ['exception' => $e]);
-        }
+        $booking->loadMissing([
+            'travellers:id,booking_id,full_name,email,phone,dob,nationality',
+            'trip:id,type,name',
+            'payments:id,booking_id,amount,status'
+        ]);
+
+        $payload = (new BookingResource($booking))->toArray(request());
+        $payload['event'] = $event;
+
+        return $payload;
     }
 }
