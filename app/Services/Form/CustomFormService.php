@@ -93,6 +93,11 @@ class CustomFormService
             DB::beginTransaction();
             $form = CustomForm::create($data + ['agency_id' => userAgency('id')]);
             $form->fields()->createMany($data['form_fields']);
+            if (isset($data['form_settings']['admin_notification_to_address'])) {
+                $adminEmails = explode(',', $data['form_settings']['admin_notification_to_address']);
+                $adminEmails = array_map('trim', $adminEmails);
+                $data['form_settings']['admin_notification_to_address'] = $adminEmails;
+            }
             $form->settings()->create($data['form_settings']);
             DB::commit();
             return ApiResponse::success($data, "Form data saved successfully.", Response::HTTP_CREATED);
@@ -110,6 +115,11 @@ class CustomFormService
             $form = CustomForm::where('slug', $slug)->filterByUserAgency()->first();
             if (!$form) {
                 return ApiResponse::error([], 'Trying to update a non-existing form.');
+            }
+            if(isset($data['form_settings']['admin_notification_to_address'])){
+                $adminEmails = explode(',', $data['form_settings']['admin_notification_to_address']);
+                $adminEmails = array_map('trim', $adminEmails);
+                $data['form_settings']['admin_notification_to_address'] = $adminEmails;
             }
             $form->update($data);
             $form->fields()->delete();
