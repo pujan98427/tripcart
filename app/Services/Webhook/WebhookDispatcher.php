@@ -5,15 +5,16 @@ namespace App\Services\Webhook;
 use App\Enums\WebhookEvents;
 use App\Http\Resources\API\Integrations\V1\BookingResource;
 use App\Models\Webhook\Webhook;
-use Illuminate\Support\Facades\RateLimiter;
+use App\Models\Webhook\WebhookEvent;
 use Illuminate\Database\Eloquent\Model;
-use App\Jobs\Webhook\WebhookJob;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Collection;
 
 class WebhookDispatcher
 {
     /**
-     * Dispatches a webhook event for the given agency and eventable model.
+     * Dispatch a webhook event for the given agency and eventable model.
      *
      * @param int $agencyId
      * @param string $event
@@ -25,7 +26,18 @@ class WebhookDispatcher
     {
         try {
             $payload = empty($payload) ? self::buildPayload($event, $eventable) : $payload;
-            $webhooks = Webhook::with(['agency', 'events'])
+
+            $webhooks = Webhook::with([
+                'agency',
+                'events' => function ($query) use ($event, $eventable) {
+                    $query->where([
+                        'status' => WebhookEvents::PENDING->value,
+                        'event' => $event,
+                        'eventable_id' => $eventable->id,
+                        'eventable_type' => $eventable->getMorphClass(),
+                    ]);
+                }
+            ])
                 ->where('agency_id', $agencyId)
                 ->where('is_active', true)
                 ->get();
@@ -35,21 +47,68 @@ class WebhookDispatcher
                 $rateLimit = config('webhooks.rate_limit', 60);
 
                 if (!RateLimiter::attempt($rateLimitKey, $rateLimit, function () {})) {
-                    Log::warning("Webhook not dispatched due to rate limit. Agency: {$webhook->agency->title}, Webhook URL: {$webhook->url}, Event: {$event}");
+                    Log::warning(sprintf(
+                        "Webhook not dispatched due to rate limit. Agency: %s, Webhook URL: %s, Event: %s",
+                        $webhook->agency->title ?? 'N/A',
+                        $webhook->url,
+                        $event
+                    ));
                     continue;
                 }
 
-                if ($webhook->events->where('event', $event)->isNotEmpty()) {
-                    // WebhookJob::dispatch($webhook, $event, $payload);
+                // If there are no matching events, create a new one. Otherwise, update existing.
+                if ($webhook->events->isEmpty()) {
+                    self::createWebhookEvent($webhook->id, $event, $eventable, $payload);
+                } else {
+                    self::updateWebhookEvent($webhook->events, $payload);
                 }
             }
         } catch (\Throwable $e) {
-            Log::error('Failed to dispatch webhook event for agency: ' . $agencyId . ' and event: ' . $event, [
-                'error_message' => $e->getMessage(),
-                'eventable_id' => $eventable->id ?? null,
-                'exception' => $e
-            ]);
+            Log::error(
+                "Failed to dispatch webhook event for agency: {$agencyId} and event: {$event}",
+                [
+                    'error_message' => $e->getMessage(),
+                    'eventable_id' => $eventable->id ?? null,
+                    'exception' => $e,
+                ]
+            );
         }
+    }
+
+    /**
+     * Create a webhook event record.
+     *
+     * @param int $webhookId
+     * @param string $event
+     * @param Model $eventable
+     * @param array $payload
+     * @return void
+     */
+    protected static function createWebhookEvent(int $webhookId, string $event, Model $eventable, array $payload = []): void
+    {
+        WebhookEvent::create([
+            'webhook_id' => $webhookId,
+            'event' => $event,
+            'eventable_id' => $eventable->id,
+            'eventable_type' => $eventable->getMorphClass(),
+            'payload' => $payload,
+        ]);
+    }
+
+    /**
+     * Update existing webhook event records with new payload.
+     *
+     * @param \Illuminate\Support\Collection $webhookEvents
+     * @param array $payload
+     * @return void
+     */
+    protected static function updateWebhookEvent(Collection $webhookEvents, array $payload = []): void
+    {
+        $webhookEvents->each(function ($webhookEvent) use ($payload) {
+            $webhookEvent->update([
+                'payload' => $payload,
+            ]);
+        });
     }
 
     /**
@@ -65,8 +124,8 @@ class WebhookDispatcher
 
         if (in_array($event, [
             WebhookEvents::BOOKING_CREATED->value,
-            WebhookEvents::BOOKING_UPDATED->value
-        ])) {
+            WebhookEvents::BOOKING_UPDATED->value,
+        ], true)) {
             $payload = self::buildBookingPayload($eventable);
         }
 
@@ -85,7 +144,7 @@ class WebhookDispatcher
         $eventable->loadMissing([
             'travellers:id,booking_id,full_name,email,phone,dob,nationality',
             'trip:id,type,name',
-            'payments:id,booking_id,amount,status'
+            'payments:id,booking_id,amount,status',
         ]);
 
         return (new BookingResource($eventable))->resolve();
