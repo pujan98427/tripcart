@@ -40,8 +40,6 @@ const addSmartTag = (text_to_add, element) => {
     input.dispatchEvent(new Event("input", { bubbles: true }));
 };
 
-
-
 const onSearch = (search) => {
     typedEmail.value = search;
 };
