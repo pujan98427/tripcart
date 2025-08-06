@@ -40,12 +40,24 @@ class PaymentService
 
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
+        $booking = $payment->booking;
         $this->setPayment($payment->paymentGateway->type->value);
         if ($payment->is_due_payment) {
             $payment->booking->paying_due_amount = true;
         }
-        $this->payment->setBooking($payment->booking);
-        Booking::observe(BookingObserver::class);
+        $this->payment->setBooking($booking);
+        if ($booking) {
+            $observer = new BookingObserver();
+            if (
+                $booking->created_at &&
+                $booking->updated_at &&
+                $booking->created_at->diffInSeconds($booking->updated_at) < 40
+            ) {
+                $observer->created($booking);
+            } else {
+                $observer->updated($booking);
+            }
+        }
         return $this->payment->success($request, $payment);
     }
 
