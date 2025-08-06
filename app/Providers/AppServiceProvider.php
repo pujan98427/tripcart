@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Observers\FormSubmissionObserver;
+use App\Models\Lead;
 use Illuminate\Support\Arr;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -49,5 +51,6 @@ class AppServiceProvider extends ServiceProvider
             return $request->user()
                 && in_array($request->user()->email, config('travel-sass.log_accessing_emails'));
         });
+        Lead::observe(FormSubmissionObserver::class);
     }
 }
