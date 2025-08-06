@@ -13,12 +13,10 @@ return new class extends Migration
     {
         Schema::create('webhook_logs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('webhook_id')->constrained('webhooks')->cascadeOnDelete();
-            $table->string('event')->comment('e.g., booking.created');
-            $table->json('payload')->comment('The payload sent to the webhook');
+            $table->foreignId('webhook_event_id')->constrained('webhook_events')->cascadeOnDelete();
             $table->text('response')->nullable()->comment('The response from the webhook');
-            $table->integer('status')->nullable()->comment('The status code of the response');
             $table->text('error_message')->nullable()->comment('The error message if the request failed');
+            $table->integer('status_code')->nullable()->comment('The status code of the response (success: 200, 202, 204)');
             $table->timestamps();
         });
     }

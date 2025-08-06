@@ -10,10 +10,11 @@ class WebhookLog extends Model
     use HasFactory;
 
     protected $fillable = [
-        'webhook_id', 'event', 'payload', 'response', 'status', 'error_message'
+        'webhook_event_id', 'response', 'status_code', 'error_message'
     ];
 
-    protected $casts = [
-        'payload' => 'array',
-    ];
+    public function webhookEvent()
+    {
+        return $this->belongsTo(WebhookEvent::class);
+    }
 }

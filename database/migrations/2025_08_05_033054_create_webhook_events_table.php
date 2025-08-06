@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\WebhookEvents;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,6 +17,8 @@ return new class extends Migration
             $table->foreignId('webhook_id')->constrained('webhooks')->cascadeOnDelete();
             $table->string('event')->comment('e.g., booking.created');
             $table->morphs('eventable');
+            $table->longText('payload')->nullable()->comment('The payload sent to the webhook');
+            $table->string('status')->default(WebhookEvents::PENDING->value)->comment('pending, sent, failed');
             $table->timestamps();
         });
     }

@@ -10,4 +10,7 @@ enum WebhookEvents: string
     case PAYMENT_UPDATED = 'payment.updated';
     case PAYMENT_COMPLETED = 'payment.completed';
     case FORM_SUBMITTED = 'form.submitted';
+    case PENDING = 'pending';
+    case SENT = 'sent';
+    case FAILED = 'failed';
 }
