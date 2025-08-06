@@ -20,7 +20,6 @@ const {
     webhooks,
     loading, 
     showDeleteModal,
-    selectedWebhookIndex,
 } = storeToRefs(webhooksStore);
 const {
     openDeleteModal,    
@@ -110,11 +109,7 @@ const {
                                 >
                                     Events
                                 </th>
-                                <th
-                                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-left"
-                                >
-                                    Tries
-                                </th>
+                             
                                 <th
                                     class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                 >
@@ -141,7 +136,7 @@ const {
                                     </span>
                                 </td>
                                 <td
-                                    class="px-6 py-4 tablet-md:min-w-[250px] tablet-md:max-w-[250px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                    class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[300px] relative font-medium text-sm text-base-100 text-left align-middle"
                                 >
                                     <span class="inline-block">
                                         <router-link
@@ -202,16 +197,7 @@ const {
                                         }}
                                     </span>
                                 </td>
-                                <td class="px-6 py-4 text-sm text-base-70">
-                                    <span class="whitespace-nowrap">
-                                        {{ webhook.logs_count || 0 }}
-                                        {{
-                                            (webhook.logs_count || 0) > 1
-                                                ? "tries"
-                                                : "try"
-                                        }}
-                                    </span>
-                                </td>
+                            
                                 <td class="px-6 py-4 text-sm text-base-70">
                                     <SwitchToggle
                                         :model-value="webhook.is_active"
