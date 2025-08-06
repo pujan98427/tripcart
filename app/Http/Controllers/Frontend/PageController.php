@@ -35,6 +35,7 @@ use Illuminate\View\View;
 use Illuminate\Support\Facades\Config;
 use App\Models\EmailIntegration;
 use App\Models\Feature;
+use App\Observers\FormSubmissionObserver;
 use App\Services\Redis\Client\RedisService as ClientRedisService;
 use Illuminate\Mail\Mailer;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
@@ -316,7 +317,7 @@ class PageController extends Controller
         $otherDetails = $request->except(['name', 'email', 'custom_form_id', '_token', 'pageable_id', 'pageable_type']);
 
         // Save the lead with other details
-        Lead::query()->create([
+        $lead = Lead::query()->create([
             'name'           => $leadData['name'],
             'email'          => $leadData['email'],
             'pageable_id'    => $leadData['pageable_id'],
@@ -325,6 +326,11 @@ class PageController extends Controller
             'agency_id'      => $agency->id,
             'other_details'  => json_encode((object) $otherDetails),
         ]);
+
+        if($lead){
+            $formSubmissionObserver = new FormSubmissionObserver();
+            $formSubmissionObserver->created($lead);
+        }
 
         try {
             if ($customFormSetting && $customFormSetting->reply_to && $customFormSetting->from_name) {
