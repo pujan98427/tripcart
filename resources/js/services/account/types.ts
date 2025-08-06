@@ -57,6 +57,8 @@ export type PlansAndUsages = {
     team_used_percentage: number;
     coupon_discount: boolean;
     custom_payment: boolean;
+    access_credentials: boolean;
+    webhooks: boolean;
 };
 
 export type PublicProfile = {

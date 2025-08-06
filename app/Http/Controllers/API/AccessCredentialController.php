@@ -99,9 +99,16 @@ class AccessCredentialController extends BaseApiController
     public function store(AccessCredentialRequest $request): JsonResponse
     {
         try {
+            $agency = userAgency();
+            $agencyUsages = agencyUsages($agency->id);
             $maxKeys = config('api_integrations.max_api_keys');
             $currentCount = AccessCredential::where('agency_id', $this->userAgencyId())->count();
-
+            if (!data_get($agencyUsages, 'access_credentials')) {
+                return $this->errorResponse(
+                    'API Keys feature is not available in your current plan.',
+                    $this->errorCode(new Exception('Plan restriction'))
+                );
+            }
             if ($maxKeys !== null && $currentCount >= $maxKeys) {
                 $message = 'You have reached the maximum allowed number of API keys. Please delete an existing key before creating a new one.';
                 return $this->errorResponse(

@@ -10,7 +10,7 @@ import {
   generateApiSecret as generateApiSecretService,
   generateApiKeyAndSecret as generateApiKeyAndSecretService,
 } from "@/services/access-credentials";
-
+import { useAuthStore } from "@/store/useAuthStore";
 export const useAccessCredential = defineStore("accessCredential", () => {
 const toast = createToaster();
 const showModal = ref(false);
@@ -30,7 +30,7 @@ const accessTypeLists = ref<Array<any>>([]);
 const maxKeys = ref<number>(5);
 const showDeleteModal = ref(false);
 const itemToDelete = ref<any>(null);
-
+const authStore = useAuthStore();
 const formData = ref({
   name: "",
   api_key: "",
@@ -285,5 +285,6 @@ return {
     isAllSelected,
     toggleEventCategory,
     toggleEvent,
+    authStore
 };
 });

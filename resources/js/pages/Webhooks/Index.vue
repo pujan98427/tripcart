@@ -12,10 +12,13 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
+import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 import { storeToRefs } from "pinia";
 import { useWebhooks } from "@/store/Webhooks";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const webhooksStore = useWebhooks();
+const authStore = useAuthStore();
 const { 
     webhooks,
     loading, 
@@ -38,7 +41,7 @@ const {
             class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
             <section
-                class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto"
+                class="max-w-[1139px] relative p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto"
             >
                 <div class="flex justify-between items-center gap-8">
                     <div class="flex-1">
@@ -247,6 +250,15 @@ const {
                         </tbody>
                     </table>
                 </div>
+                <PaymentUpgradeAlert
+                    v-if="!authStore.user.plansAndUsages.webhooks"
+                    :padding="true"
+                    :buttonLabel="'Upgrade Now'"
+                    class="mt-8"
+                >
+                    Webhooks feature is not available in your current plan. Upgrade
+                    your plan to use this feature.
+                </PaymentUpgradeAlert>
             </section>
         </main>
         <DeleteModal

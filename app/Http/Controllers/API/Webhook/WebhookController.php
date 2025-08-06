@@ -6,6 +6,7 @@ use App\Http\Controllers\API\BaseApiController;
 use App\Http\Requests\API\Webhook\WebhookRequest;
 use App\Models\Webhook\Webhook;
 use App\Http\Resources\API\Webhook\WebhookResource;
+use Exception;
 use Illuminate\Http\JsonResponse;
 
 class WebhookController extends BaseApiController
@@ -50,6 +51,15 @@ class WebhookController extends BaseApiController
     public function store(WebhookRequest $request): JsonResponse
     {
         try {
+            $agency = userAgency();
+            $agencyUsages = agencyUsages($agency->id);
+                
+            if (!data_get($agencyUsages, 'webhooks')) {
+                return $this->errorResponse(
+                    'Webhooks feature is not available in your current plan.',
+                    $this->errorCode(new Exception('Plan restriction'))
+                );
+            }
             $webhook = Webhook::create([
                 'agency_id'   => $this->userAgencyId(),
                 'url'         => $request->get('url'),

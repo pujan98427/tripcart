@@ -15,6 +15,7 @@ import TableLoader from "@/components/TableLoader.vue";
 import { storeToRefs } from "pinia";
 import DeleteModal from "@/components/DeleteModal.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 
 
 const store = useAccessCredential();
@@ -28,6 +29,8 @@ const {
     showModal,
     showDeleteModal,
 } = storeToRefs(store);
+
+const authStore = store.authStore;
 
 const {
     handleAddApiKey,
@@ -49,10 +52,10 @@ const {
         <Header />
         <AsideMenu />
         <main
-            class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
+            class="pl-[282px]  bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
             <section
-                class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto"
+                class="max-w-[1139px] relative p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto"
             >
                 <div class="flex justify-between items-center gap-8">
                     <div>
@@ -179,8 +182,19 @@ const {
                         </tbody>
                     </table>
                 </div>
+                <PaymentUpgradeAlert
+                    v-if="!authStore.user.plansAndUsages.api_keys"
+                    :padding="true"
+                    :buttonLabel="'Upgrade Now'"
+                    class="mt-24"
+                    >
+                    API Keys feature is not available in your current plan. Upgrade
+                    your plan to use this feature.
+                    </PaymentUpgradeAlert
+                    >
             </section>
         </main>
+
         <Modal
             v-if="showModal"
             :max-height="'max-height-auto'"
