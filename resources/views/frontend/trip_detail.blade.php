@@ -888,7 +888,7 @@
         @endif
 
         @if ($related_trips && count($related_trips) > 0)
-            <div class="container-1320 mx-auto mt-8 lg:mt-14">
+            <div class="container-1320 related-trips-container mx-auto mt-8 lg:mt-14">
                 <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
                     <x-related-trips
                         :trips="$related_trips"

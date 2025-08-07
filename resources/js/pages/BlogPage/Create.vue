@@ -35,6 +35,7 @@ const btnText = ref("Publish");
 const createMode = ref(true);
 const loaded = ref(false);
 const submitting = ref(false);
+const draftLoading = ref(false);
 const parentSlug = ref(null);
 const router = useRouter();
 const toast = createToaster();
@@ -218,7 +219,11 @@ const fetchBlogPage = (slug: string): void => {
 };
 
 const createPage = (): void => {
-    submitting.value = true;
+    if (formData.value.published) {
+        submitting.value = true;
+    }else{
+        draftLoading.value = true;
+    }
     // JSON.stringify the description object if it is not a string
     if (typeof formData.value.description !== "string") {
         formData.value.description = JSON.stringify(formData.value.description);
@@ -252,12 +257,15 @@ const createPage = (): void => {
         })
         .finally(() => {
             submitting.value = false;
+            draftLoading.value = false;
         });
 };
 
 const updatePage = (): void => {
     if (formData.value.published) {
         submitting.value = true;
+    }else{
+        draftLoading.value = true;
     }
     if (typeof formData.value.description !== "string") {
         formData.value.description = JSON.stringify(formData.value.description);
@@ -290,6 +298,7 @@ const updatePage = (): void => {
         })
         .finally(() => {
             submitting.value = false;
+            draftLoading.value = false;
         });
 };
 
@@ -420,6 +429,7 @@ const removeSeoSelectedImage = (socialType) => {
                 @toggleImageModalPost="toggleImageModalPost"
                 @removeImageFromGallery="removeImageFromGallery"
                 :loading="submitting"
+                :draftLoading="draftLoading"
             />
             <main >
                 <section class="">
