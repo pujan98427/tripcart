@@ -135,8 +135,13 @@
                         @if ($currentTripadvisorIndex < count($tripadvisor_reviews["reviews"]))
                             <button
                                 wire:click="loadMoreData('tripadvisor')"
-                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
+                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px] inline-flex items-center gap-2"
+                                wire:loading.attr="disabled"
+                                wire:target="loadMoreData('tripadvisor')"
                             >
+                                <span wire:loading.delay wire:target="loadMoreData('tripadvisor')">
+                                    <x-svgs.SpinnerSvg class="animate-spin" />
+                                </span>
                                 {{ translation('load-more-reviews') }}
                             </button>
                         @endif
@@ -286,8 +291,13 @@
                         @if ($currentGoogleIndex < count($google_reviews["reviews"]))
                             <button
                                 wire:click="loadMoreData('google')"
-                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
+                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px] inline-flex items-center gap-2"
+                                wire:loading.attr="disabled"
+                                wire:target="loadMoreData('google')"
                             >
+                                <span wire:loading.delay wire:target="loadMoreData('google')">
+                                    <x-svgs.SpinnerSvg class="animate-spin" />
+                                </span>
                                 {{ translation('load-more-reviews') }}
                             </button>
                         @endif
@@ -439,8 +449,13 @@
                         @if ($currentTrustpilotIndex < count($trustpilot_reviews["reviews"]))
                             <button
                                 wire:click="loadMoreData('trustpilot')"
-                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px]"
+                                class="text-tc_xs font-medium text-base-50 hover:text-[rgb(var(--primary-color-100))] underline underline-offset-4 hover:underline-offset-[6px] inline-flex items-center gap-2"
+                                wire:loading.attr="disabled"
+                                wire:target="loadMoreData('trustpilot')"
                             >
+                                <span wire:loading.delay wire:target="loadMoreData('trustpilot')">
+                                    <x-svgs.SpinnerSvg class="animate-spin" />
+                                </span>
                                 {{ translation('load-more-reviews') }}
                             </button>
                         @endif

@@ -1,4 +1,5 @@
 @use "./abstract";
+@use "./country-flag";
 
 /* Alpine.js x-cloak directive */
 [x-cloak] {
@@ -439,8 +440,12 @@ option[disabled]:not([value="null"]) {
     @apply px-3 py-1 h-full text-sm border border-base-30 rounded bg-white text-base-80 font-medium min-w-[136px];
 }
 
-.accordion-block--read-only .accordion-title :is(h2, h3, h4, h5, h6) {
+.accordion-block--read-only .accordion-title :is(h2, h3, h4, h5, h6, span) {
     @apply text-base font-medium !important;
+}
+
+.accordion-block--read-only .accordion-title span {
+    @apply text-[rgb(var(--base-color-100))];
 }
 
 .accordion-block--read-only .accordion-item {

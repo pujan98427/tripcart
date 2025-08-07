@@ -263,6 +263,11 @@ export const customFormStore = defineStore("customFormStore", () => {
     }
 
     function initializeFormSetting() {
+        // Ensure form_settings is properly initialized as a reactive object
+        if (!customForm.value.form_settings) {
+            customForm.value.form_settings = {};
+        }
+        
         customForm.value.form_settings = {
             admin_notification_to_address: adminEmail,
             admin_notification_subject: "New Inquiry Form Submission",

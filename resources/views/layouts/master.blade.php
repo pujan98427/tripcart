@@ -48,7 +48,7 @@
         @livewireScripts
         @stack("scripts")
         @push('delayed-scripts')
-            loadScript("{{ Vite::asset('resources/js/instant.js') }}", "instant");
+            loadScript("{{ Vite::asset('resources/js/instant.js') }}?v={{ config('app.app_version') }}", "instant");
         @endpush
 
         @if($customHeaders && $customHeaders->custom_scripts_footer)

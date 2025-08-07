@@ -7,6 +7,8 @@ import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
 import { usePackageStore } from "@/store/usePackageStore";
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { useEventBus } from "@/eventBus";
+import { safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { createToaster } from "@/toast";
@@ -91,8 +93,6 @@ async function saveSinglePackage(payload: any = { is_toster: false }) {
         } else {
             toast.error("Error while saving price");
         }
-    } finally {
-        useTrip.$resetLoading();
     }
 }
 
@@ -157,8 +157,6 @@ async function saveMultiPackage(payload: any = {}) {
         } else {
             toast.error("Failed to save packages");
         }
-    } finally {
-        useTrip.$resetLoading();
     }
 }
 
@@ -219,24 +217,32 @@ onMounted(async () => {
     // await initializePackageType();
     await packageStore.fetchCurrency(useAuth.user.currency);
     await packageStore.fetchFeatures();
-    onEvent("tripChangeEventHandler", (data) => {
+    onEvent("tripChangeEventHandler", async (data) => {
         if (data.component == "TripPriceSetting") {
-            savePackageData({ ...data, is_toster: true });
+            await safeTripSave(savePackageData, useTrip, "TripPriceSetting", data);
         }
     });
     await fetchDepositAmount();
 });
 
-onBeforeUnmount(() => {
+onBeforeUnmount(async () => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        savePackageData();
+        await safeTripSave(savePackageData, useTrip, "TripPriceSetting", { is_toster: false });
     }
-    useTrip.$resetLoading();
 });
 </script>
 
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div>
         <div
             class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4 tablet-md:gap-8"

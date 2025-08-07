@@ -3,7 +3,7 @@
 @endsection
 
 @assets
-    <link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.min.css') }}?v={{ config('app.app_version') }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <style>
@@ -1610,7 +1610,7 @@
 
             // First load noUiSlider script
             const script = document.createElement('script');
-            script.src = "{{ isDevEnv() ? asset('noUiSlider/dist/nouislider.min.js') :  secure_asset('noUiSlider/dist/nouislider.min.js') }}";
+            script.src = "{{ isDevEnv() ? asset('noUiSlider/dist/nouislider.min.js') . '?v=' . config('app.app_version') :  secure_asset('noUiSlider/dist/nouislider.min.js') . '?v=' . config('app.app_version') }}";
 
             script.onload = function() {
                 isInitialized = true;

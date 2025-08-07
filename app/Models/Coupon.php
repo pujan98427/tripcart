@@ -53,7 +53,29 @@ class Coupon extends Model
 
     public function isDateAvailable(): bool
     {
-        return now()->between($this->start_date, $this->end_date);
+        $now = now();
+
+        // If both dates are null, consider it always available
+        if (is_null($this->start_date) && is_null($this->end_date)) {
+            return true;
+        }
+
+        // If only start_date is set, check if current date is after or equal to start_date
+        if (!is_null($this->start_date) && is_null($this->end_date)) {
+            return $now->greaterThanOrEqualTo($this->start_date);
+        }
+
+        // If only end_date is set, check if current date is before or equal to end_date
+        if (is_null($this->start_date) && !is_null($this->end_date)) {
+            return $now->lessThanOrEqualTo($this->end_date);
+        }
+
+        // If both dates are set, check if current date is between them
+        if (!is_null($this->start_date) && !is_null($this->end_date)) {
+            return $now->between($this->start_date, $this->end_date);
+        }
+
+        return false;
     }
 
     public function isUsageLimitExceeded(): bool

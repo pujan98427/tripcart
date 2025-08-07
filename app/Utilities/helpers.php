@@ -1002,13 +1002,13 @@ if (!function_exists('setGeoLocation')) {
         }
 
         $response = Http::get('https://ipwhois.app/json/' . $ip);
-
         if ($response->successful()) {
             $currencyInfo = null;
             $data = $response->json();
             $redisService = new ClientRedisService;
 
             if (isset($data['country_code'])) {
+                Log::info('countryCode: ' . $data['country_code']. ' for IP: ' . $ip);
                 $currencies = $redisService->get('currencies');
 
                 if (!$currencies) {

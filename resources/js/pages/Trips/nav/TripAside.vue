@@ -20,11 +20,10 @@ const authStore = useAuthStore();
 import ReviewSvg from '@/svgs/ReviewSvg.vue';
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
-interface PropsInterface {
-    active: string;
-}
 
-const props = withDefaults(defineProps<PropsInterface>(), {
+const props = withDefaults(defineProps<{
+    active: string;
+}>(), {
     active: 'GeneralSetting'
 });
 
@@ -193,7 +192,7 @@ const menus = computed(() => {
             </span></li>
                 <TripAsideItems
                     :label="menu.name" :heading="menu.heading" :divider="menu.divider" :type="menu.type" :class="activeTab == index ? ' text-primary-100 bg-primary-20 menu-active' : ''"
-                    @click="!tripCheckerStack.draft_loading && !tripCheckerStack.save_loading ? showProfileMenu(menu.event, index) : null">
+                    @click="!tripCheckerStack.draft_loading && !tripCheckerStack.save_loading && !tripCheckerStack.data_loading ? showProfileMenu(menu.event, index) : null">
                         <component :is="menu.icon"></component>
                 </TripAsideItems>
 

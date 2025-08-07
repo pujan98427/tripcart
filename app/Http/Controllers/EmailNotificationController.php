@@ -36,6 +36,9 @@ class EmailNotificationController extends Controller
             'name' => 'required|string',
             'subject' => 'required|string',
             'body' => 'required|string',
+            'trigger_timing' => 'required|string',
+            'trigger_duration' => 'required|numeric',
+            'trigger_unit' => 'required|string',
         ]);
         $email_notification = EmailSequenceEmail::updateOrCreate([
             'id'=>$request->id,

@@ -9,9 +9,18 @@ import smartTags from "@/helpers/customFormSmartTags";
 import ValidationError from "@/components/ValidationError.vue";
 import HelpToolSvg from "../../svgs/HelpToolSvg.vue";
 import ToolTip from "../../components/ToolTip.vue";
+import { ref, nextTick, watch } from "vue";
 
 const formStore = customFormStore();
 const { formSettingTabs, formSettingCurrentTab, customForm, fromAddresses } = storeToRefs(formStore);
+const typedEmail = ref("");
+const emailSelect = ref(null);
+const adminEmails = ref(
+    customForm.value.form_settings.admin_notification_to_address
+        ? customForm.value.form_settings.admin_notification_to_address.split(",").map(email => email.trim()).filter(email => email)
+        : []
+);
+const selectedEmails = ref(adminEmails.value);
 const addSmartTagQuill = (text_to_add) => {
     let div = document.getElementById("editorquill");
     let quill_instance = Quill.find(div);
@@ -30,6 +39,53 @@ const addSmartTag = (text_to_add, element) => {
     input.focus();
     input.dispatchEvent(new Event("input", { bubbles: true }));
 };
+
+
+
+const onSearch = (search) => {
+    typedEmail.value = search;
+};
+
+const addEmailAddress = () => {
+    if (typedEmail.value && typedEmail.value.trim()) {
+        const email = typedEmail.value.trim();
+        // Add to adminEmails if not already present
+        if (!adminEmails.value.includes(email)) {
+            adminEmails.value.push(email);
+        }
+
+        // Add to selectedEmails if not already present
+        if (!selectedEmails.value.includes(email)) {
+            selectedEmails.value.push(email);
+        }
+        
+        // Ensure form_settings exists and is properly structured
+        if (!customForm.value.form_settings) {
+            customForm.value.form_settings = {};
+        }
+        
+        // Use Vue's reactive system properly
+        customForm.value.form_settings = {
+            ...customForm.value.form_settings,
+            admin_notification_to_address: selectedEmails.value.join(", ")
+        };
+        
+        typedEmail.value = "";
+        console.log(typedEmail.value);
+        // Focus the input after adding email
+        nextTick(() => {
+            if (emailSelect.value) {
+                emailSelect.value.search = "";
+                // emailSelect.value.$refs.search.focus();
+            }
+        });
+    }
+    typedEmail.value = "";
+};
+
+watch(selectedEmails, (newVal) => {
+    customForm.value.form_settings.admin_notification_to_address = newVal.join(", ");
+});
 
 </script>
 
@@ -89,7 +145,18 @@ const addSmartTag = (text_to_add, element) => {
                     <label class="text-sm font-semibold text-base-100" for="email_address"> To Address </label>
                 </div>
                 <div class="flex-1">
-                    <Input v-model="customForm.form_settings.admin_notification_to_address" class="w-full" placeholder="Email address" type="email"/>
+                    <!-- <Input v-model="customForm.form_settings.admin_notification_to_address" class="w-full" placeholder="Email address" type="email"/> -->
+                    <v-select
+                        ref="emailSelect"
+                        v-model="selectedEmails"
+                        class="w-full text-sm"
+                        :options="adminEmails"
+                        select-on-tab
+                        clearable
+                        multiple
+                        @search="onSearch"
+                        @keyup.enter="addEmailAddress"
+                    />
                 </div>
             </div>
             <div>
@@ -179,7 +246,7 @@ const addSmartTag = (text_to_add, element) => {
                         <label class="text-sm font-semibold text-base-100" for="email_address"> Reply To </label>
                     </div>
                     <div class="flex-1">
-                        <Input v-model="customForm.form_settings.reply_to" class="w-full" placeholder="%field_id='%'" type="email"/>
+                        <Input v-model="customForm.form_settings.reply_to" class="w-full" placeholder="email address" type="email"/>
                     </div>
                 </div>
 <!--                <div class="flex flex-col tablet-md:flex-row gap-4">-->
