@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class WebhookEvent extends Model
 {
     use HasFactory;
-    protected $fillable = ['webhook_id', 'event', 'eventable_id', 'eventable_type', 'payload', 'status'];
+    protected $fillable = ['agency_id', 'webhook_id', 'event', 'eventable_id', 'eventable_type', 'payload', 'status'];
 
     protected $casts = [
         'payload' => 'array',

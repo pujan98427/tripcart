@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -9,12 +10,13 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('webhooks')->group(function () {
-    Route::any('/', function () {
-        \Log::info('Tripcart webhook received', [
+    Route::post('/', function () {
+        Log::info('Tripcart webhook received', [
             'data' => request()->all(),
         ]);
         return response()->json([
-            'message' => 'Hello World'
+            'status' => 'success',
+            'message' => 'Webhook received successfully',
         ]);
     });
 });

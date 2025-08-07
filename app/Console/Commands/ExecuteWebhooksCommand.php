@@ -4,7 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
-use App\Models\Agency;
+use Illuminate\Support\Facades\Http;
 use App\Models\Webhook\WebhookEvent;
 
 class ExecuteWebhooksCommand extends Command
@@ -25,76 +25,63 @@ class ExecuteWebhooksCommand extends Command
 
     /**
      * Execute the console command.
+     *
+     * @return int
      */
     public function handle()
     {
         $agencyId = $this->argument('agency_id');
-        $startMsg = str_repeat('#', 30) . ' Starting Webhooks Execution ' . str_repeat('#', 30);
-        $endMsg = str_repeat('#', 30) . ' Webhooks Execution Completed ' . str_repeat('#', 30);
-
-        $this->info($startMsg);
-        Log::info($startMsg);
-
         if ($agencyId) {
-            $this->executeWebhooksForAgency($agencyId);
+            $webhookEvents = $this->webhookEventsQuery($agencyId)->get();
         } else {
-            $this->executeWebhooksForAllAgencies();
+            $webhookEvents = $this->webhookEventsQuery()->get();
         }
+        $this->processWebhookEvents($webhookEvents);
 
-        $this->info($endMsg);
-        Log::info($endMsg);
+        return self::SUCCESS;
     }
 
     /**
-     * Execute webhooks for a specific agency.
+     * Build the query for fetching webhook events.
      *
-     * @param int $agencyId
-     * @return void
+     * @param int|null $agencyId
+     * @return \Illuminate\Database\Eloquent\Builder
      */
-    private function executeWebhooksForAgency($agencyId)
+    private function webhookEventsQuery($agencyId = null)
     {
-        $agency = Agency::find($agencyId);
+        $query = WebhookEvent::query()
+            ->where('status', '!=', 'sent')
+            ->whereHas('webhook', function ($q) {
+                $q->where('is_active', true);
+            })
+            ->orderBy('created_at', 'asc')
+            ->limit(5);
 
-        if (!$agency) {
-            $errorMsg = "Agency with ID {$agencyId} not found for webhooks execution.";
-            $this->error($errorMsg);
-            Log::error($errorMsg);
-            return;
+        if ($agencyId) {
+            $query->where('agency_id', $agencyId);
         }
 
-        $webhookEvents = WebhookEvent::where('agency_id', $agencyId)->get();
+        return $query;
+    }
 
+    /**
+     * Process a collection of webhook events.
+     *
+     * @param \Illuminate\Support\Collection $webhookEvents
+     * @return void
+     */
+    private function processWebhookEvents($webhookEvents): void
+    {
         if ($webhookEvents->isEmpty()) {
-            $this->info("No webhook events found for agency ID: {$agencyId}");
             return;
         }
 
         foreach ($webhookEvents as $webhookEvent) {
-            $this->executeWebhookEvent($webhookEvent);
-        }
-
-        $this->info("Webhooks execution for agency ID: {$agencyId} completed.");
-    }
-
-    /**
-     * Execute webhooks for all agencies.
-     *
-     * @return void
-     */
-    private function executeWebhooksForAllAgencies()
-    {
-        $webhookEvents = WebhookEvent::all();
-
-        if ($webhookEvents->isEmpty()) {
-            $this->info("No webhook events found for any agency.");
-            return;
-        }
-
-        // Group events by agency to avoid repeated agency lookups
-        $eventsByAgency = $webhookEvents->groupBy('agency_id');
-
-        foreach ($eventsByAgency as $agencyId => $events) {
-            $this->executeWebhooksForAgency($agencyId);
+            if ($webhookEvent instanceof WebhookEvent) {
+                $this->executeWebhookEvent($webhookEvent);
+            } else {
+                $this->logUnexpectedWebhookEvent($webhookEvent);
+            }
         }
     }
 
@@ -104,8 +91,153 @@ class ExecuteWebhooksCommand extends Command
      * @param \App\Models\Webhook\WebhookEvent $webhookEvent
      * @return void
      */
-    private function executeWebhookEvent(WebhookEvent $webhookEvent)
+    private function executeWebhookEvent(WebhookEvent $webhookEvent): void
     {
-        Log::info("Executing webhook event ID: ", ['event' => $webhookEvent]);
+        $webhook = $webhookEvent->webhook;
+
+        if (!$webhook || !$webhook->is_active) {
+            return;
+        }
+
+        try {
+            $webhook->refresh();
+
+            if ($webhook->error_count >= config('webhooks.max_retries')) {
+                return;
+            }
+
+            $response = $this->sendWebhookRequest($webhook->url, $webhookEvent->payload);
+
+            if ($response->successful()) {
+                $this->handleSuccessfulWebhook($webhookEvent, $webhook, $response);
+            } else {
+                $this->handleFailedWebhook($webhookEvent, $webhook, $response);
+            }
+
+            $webhook->save();
+        } catch (\Throwable $e) {
+            $this->handleWebhookException($webhookEvent, $webhook, $e);
+        } finally {
+            $webhook->refresh();
+            if ($webhook->error_count >= config('webhooks.max_retries')) {
+                $webhook->is_active = false;
+                $webhook->save();
+            }
+            $webhookEvent->save();
+        }
+    }
+
+    /**
+     * Send the webhook HTTP request.
+     *
+     * @param string $url
+     * @param array $payload
+     * @return \Illuminate\Http\Client\Response
+     */
+    private function sendWebhookRequest($url, $payload)
+    {
+        return Http::withOptions([
+                'timeout' => 10,
+            ])
+            ->acceptJson()
+            ->asJson()
+            ->post($url, $payload);
+    }
+
+    /**
+     * Handle a successful webhook response.
+     *
+     * @param \App\Models\Webhook\WebhookEvent $webhookEvent
+     * @param $webhook
+     * @param \Illuminate\Http\Client\Response $response
+     * @return void
+     */
+    private function handleSuccessfulWebhook(WebhookEvent $webhookEvent, $webhook, $response): void
+    {
+        $webhookEvent->status = 'sent';
+        $webhook->error_count = 0;
+        $webhookEvent->logs()->create([
+            'response' => $response->body(),
+            'status_code' => $response->status(),
+        ]);
+    }
+
+    /**
+     * Handle a failed webhook response.
+     *
+     * @param \App\Models\Webhook\WebhookEvent $webhookEvent
+     * @param $webhook
+     * @param \Illuminate\Http\Client\Response $response
+     * @return void
+     */
+    private function handleFailedWebhook(WebhookEvent $webhookEvent, $webhook, $response): void
+    {
+        $webhookEvent->status = 'failed';
+        $webhook->error_count = ($webhook->error_count ?? 0) + 1;
+
+        $errorMessage = $this->extractErrorMessage($response->body());
+
+        $webhookEvent->logs()->create([
+            'error_message' => $errorMessage,
+            'status_code' => $response->status(),
+        ]);
+    }
+
+    /**
+     * Extract error message from response body.
+     *
+     * @param string $responseBody
+     * @return string
+     */
+    private function extractErrorMessage($responseBody): string
+    {
+        $errorMessage = 'Unknown error';
+
+        if (!empty($responseBody)) {
+            $decoded = json_decode($responseBody, true);
+            if (is_array($decoded) && isset($decoded['message'])) {
+                $errorMessage = $decoded['message'];
+            } else {
+                $errorMessage = $responseBody;
+            }
+        }
+
+        return $errorMessage;
+    }
+
+    /**
+     * Handle exception during webhook execution.
+     *
+     * @param \App\Models\Webhook\WebhookEvent $webhookEvent
+     * @param $webhook
+     * @param \Throwable $e
+     * @return void
+     */
+    private function handleWebhookException(WebhookEvent $webhookEvent, $webhook, \Throwable $e): void
+    {
+        Log::error("Exception while sending webhook event ID: {$webhookEvent->id}", [
+            'error' => $e->getMessage(),
+        ]);
+        $webhookEvent->status = 'failed';
+        $webhook->error_count = ($webhook->error_count ?? 0) + 1;
+        $webhook->save();
+        $webhookEvent->logs()->create([
+            'error_message' => $e->getMessage(),
+            'status_code' => $e->getCode(),
+        ]);
+    }
+
+    /**
+     * Log unexpected webhook event type.
+     *
+     * @param mixed $webhookEvent
+     * @return void
+     */
+    private function logUnexpectedWebhookEvent($webhookEvent): void
+    {
+        Log::warning(sprintf(
+            'Expected instance of WebhookEvent, got %s',
+            is_object($webhookEvent) ? get_class($webhookEvent) : gettype($webhookEvent)
+        ));
     }
 }

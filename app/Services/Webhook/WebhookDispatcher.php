@@ -13,18 +13,18 @@ use Illuminate\Support\Facades\RateLimiter;
 class WebhookDispatcher
 {
     /**
-     * Dispatch a webhook event for the given agency and eventable model.
+     * Dispatch webhook events for the given webhooks, event, and eventable model.
      *
+     * @param array $webhooks
      * @param string $event
      * @param Model $eventable
      * @param array $payload
      * @return void
      */
-    public static function dispatch($webhooks=[], string $event, Model $eventable, array $payload = []): void
+    public static function dispatch($webhooks, string $event, Model $eventable, array $payload = []): void
     {
         try {
             $payload = empty($payload) ? self::buildPayload($event, $eventable) : $payload;
-
             foreach ($webhooks as $webhook) {
                 $rateLimitKey = "webhook:{$webhook->agency_id}";
                 $rateLimit = config('webhooks.rate_limit', 60);
@@ -33,17 +33,17 @@ class WebhookDispatcher
                     Log::warning(
                         'Webhook not dispatched due to rate limit.',
                         [
-                            'agency' => $webhook->agency->title ?? 'N/A',
+                            'agency'      => $webhook->agency->title ?? 'N/A',
                             'webhook_url' => $webhook->url,
-                            'event' => $event,
+                            'event'       => $event,
                         ]
                     );
                     continue;
                 }
 
-                // Create a new event if none exist, otherwise update existing ones.
+                // If no events exist for this webhook, create one; otherwise, update existing events.
                 if ($webhook->events->isEmpty()) {
-                    self::createWebhookEvent($webhook->id, $event, $eventable, $payload);
+                    self::createWebhookEvent($webhook, $event, $eventable, $payload);
                 } else {
                     self::updateWebhookEvents($webhook->events, $payload);
                 }
@@ -52,10 +52,10 @@ class WebhookDispatcher
             Log::error(
                 'Failed to dispatch webhook event.',
                 [
-                    'event' => $event,
-                    'eventable_id' => $eventable->id ?? null,
+                    'event'         => $event,
+                    'eventable_id'  => $eventable->id ?? null,
                     'error_message' => $e->getMessage(),
-                    'exception' => $e,
+                    'exception'     => $e,
                 ]
             );
         }
@@ -64,20 +64,21 @@ class WebhookDispatcher
     /**
      * Create a webhook event record.
      *
-     * @param int $webhookId
+     * @param Webhook $webhook
      * @param string $event
      * @param Model $eventable
      * @param array $payload
      * @return void
      */
-    protected static function createWebhookEvent(int $webhookId, string $event, Model $eventable, array $payload = []): void
+    protected static function createWebhookEvent(Webhook $webhook, string $event, Model $eventable, array $payload = []): void
     {
         WebhookEvent::create([
-            'webhook_id' => $webhookId,
-            'event' => $event,
-            'eventable_id' => $eventable->id,
+            'agency_id'      => $webhook->agency_id,
+            'webhook_id'     => $webhook->id,
+            'event'          => $event,
+            'eventable_id'   => $eventable->id,
             'eventable_type' => $eventable->getMorphClass(),
-            'payload' => $payload,
+            'payload'        => $payload,
         ]);
     }
 
@@ -108,6 +109,7 @@ class WebhookDispatcher
     {
         return [
             'event' => $event,
+            // Optionally, add more eventable data here if needed in the future.
         ];
     }
 }
