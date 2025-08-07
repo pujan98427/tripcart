@@ -139,17 +139,128 @@
                             </span>
                             <div class="space-y-1">
                                 <h3 class="text-tc_xl ">
-                                    {{-- TODO: Translation --}}
+                                    {{-- TODO: Replace with the value from "Section Title" --}}
                                     Add Travel Insurance
                                 </h3>
-                                <p class="text-tc_xs insurance-short-description leading-6">
+                                <p class="text-tc_xs insurance-description leading-6">
                                     {{-- TODO: Replace with description from database --}}
                                     Would you like to add travel insurance to your booking?
                                 </p>
                             </div>
-                        </div>
+                        </div> 
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
-        
+                        {{-- TODO: Check if Travel Insurance is mandatory --}}
+                        @if (true)
+                            <div class="flex items-center gap-3">
+                                <span class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                    {{-- TODO: Replace with the value from "Question for Travel Insurance" --}}
+                                    Do You Need Travel Insurance?
+                                </span>
+                                <div class="flex items-center gap-6">
+                                    <div class="inline-flex gap-2 items-center">
+                                        <div
+                                            class="relative flex items-center rounded-full cursor-pointer">
+                                            <input type="radio" id="travel_insurance_yes" name="travel_insurance" value="yes"
+                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
+                                            <span
+                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                        </div>
+                                        <label
+                                            class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize text-tc_sm"
+                                            for="travel_insurance_yes">
+                                            {{-- TODO: Replace with the value from "Yes Label" --}}
+                                            Yes
+                                        </label>
+                                    </div>
+                                    <div class="inline-flex gap-2 items-center">
+                                        <div
+                                            class="relative flex items-center rounded-full cursor-pointer">
+                                            <input type="radio" id="travel_insurance_no" name="travel_insurance" value="no"
+                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
+                                            <span
+                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                        </div>
+                                        <label
+                                            class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize text-tc_sm"
+                                            for="travel_insurance_no">
+                                            {{-- TODO: Replace with the value from "No Label" --}}
+                                            No
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+                        {{-- TODO: Check if Travel Insurance length --}}
+                        @if (true)
+                            <div class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3">
+                                {{-- TODO: Replace with the value from "Travel Insurance Plans Title" --}}
+                                <p class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"> Choose Your Travel Insurance Plan <span class="text-alert-red">*</span></p>
+                                <div class="space-y-6">
+                                    @for ($i = 1; $i <= 3; $i++)
+                                        <div class="[&:not(:last-child)]:pb-6 [&:not(:last-child)]:border-b border-[rgb(var(--primary-color-20))] first:pt-3 last:pb-3 space-y-2"
+                                        x-data="{ showDetails: false }" x-cloak
+                                        >
+                                            <div class="flex items-center justify-between">
+                                                <div class="space-y-1 flex-shrink-0 max-w-[532px] w-full">
+                                                    <div class="inline-flex gap-3 items-center">
+                                                        <div
+                                                            class="relative flex items-center rounded-full cursor-pointer">
+                                                            <input type="radio" id="travel_insurance_plan_{{ $i }}" name="travel_insurance_plan" value="no"
+                                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
+                                                            <span
+                                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                                        </div>
+                                                        <label
+                                                            class="text-[rgb(var(--base-color-100))] font-semibold cursor-pointer capitalize text-tc_sm"
+                                                            for="travel_insurance_plan_{{ $i }}">
+                                                            {{-- TODO: Replace with the value from "Plan Name" --}}
+                                                            Plan {{ $i }}
+                                                        </label>
+                                                        <button type="button" class="group text-tc_sm text-[rgb(var(--primary-color-100))] flex items-center gap-1.5" x-on:click="showDetails = !showDetails">
+                                                            {{-- TODO: Replace with the value from "View Details Button Label" --}}
+                                                            <span class="underline underline-offset-4 group-hover:underline-offset-[6px] transition-all duration-300 ease-in-out">View Details</span>
+                                                            <span class="text-[rgb(var(--primary-color-100))] toggle-button transition duration-300 ease-in-out" :class="showDetails ? 'rotate-0' : 'rotate-180'">
+                                                                <x-svgs.ChevronDownSvg />
+                                                            </span>
+                                                        </button>
+                                                        {{-- TODO: Check if Plan has a label--}}
+                                                        @if (true)
+                                                            <span class="bg-alert-green/5 text-tc_xxs border border-alert-green text-alert-green rounded-2xl px-2 py-0.5">Recommended</span>
+                                                        @endif
+                                                    </div>
+                                                    <p class="text-tc_sm insurance-short-description leading-6 ml-8 text-[rgb(var(--base-color-90))]">
+                                                        {{-- TODO: Replace with the value from "Plan Short Description" --}}
+                                                        Plan {{ $i }} Short Description
+                                                    </p>
+                                                </div>
+                                                <div class="space-y-1.5 flex-1 min-w-0 text-right text-[rgb(var(--base-color-60))] text-tc_xs">
+                                                    <span class="block">
+                                                        <span class="text-tc_lg font-semibold text-[rgb(var(--base-color-100))]">$350</span>
+                                                        / {{ translation('traveler') }}
+                                                    </span>
+                                                    <span class="font-medium block">
+                                                        {{-- TODO: Replace with the value from "Plan Per Day" --}}
+                                                        ($93.75 per day)
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="bg-white rounded-lg border border-[rgb(var(--primary-color-20))] p-6" 
+                                                x-show="showDetails"
+                                                x-transition:enter="transition ease-out duration-300"
+                                                x-transition:enter-start="opacity-0 transform scale-95"
+                                                x-transition:enter-end="opacity-100 transform scale-100"
+                                                x-transition:leave="transition ease-in duration-200"
+                                                x-transition:leave-start="opacity-100 transform scale-100"
+                                                x-transition:leave-end="opacity-0 transform scale-95">
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">Plan {{ $i }} Details</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endfor
+                                </div>
+                            </div>
+                        @endif
                     </div>
                     @endif
                     
