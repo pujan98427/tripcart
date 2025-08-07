@@ -59,17 +59,17 @@ class ClientAccountDetail extends Component
             // Handle password change
             if ($this->current_password || $this->new_password || $this->new_password_confirmation) {
                 if (!Hash::check($this->current_password, $user->password)) {
-                    session()->flash('error', 'The current password you entered is incorrect.');
+                    $this->dispatch('showError', 'The current password you entered is incorrect.');
                     return;
                 }
                 $user->password = Hash::make($this->new_password);
             }
 
             $user->save();
-            session()->flash('message', 'Your details have been successfully updated.');
+            $this->dispatch('showMessage', 'Your details have been successfully updated.');
             return;
         }
-        session()->flash('error', 'You are not authorized to make these changes.');
+        $this->dispatch('showError', 'You are not authorized to make these changes.');
     }
 
 

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\API\AccessCredentialController;
+use App\Http\Controllers\API\Webhook\WebhookController;
 use App\Http\Controllers\ReusableBlockController;
 use App\Http\Controllers\SocialSharingController;
 use App\Http\Controllers\Auth\OAuthController;
@@ -691,6 +693,25 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
             Route::post('/', [CheckoutFormTravelerController::class, 'store'])->name('store');
             Route::post('/settings', [CheckoutFormTravelerController::class, 'updateSettings'])->name('settings');
         });
+    });
+    Route::prefix('api-access-credentials')->group(function () {
+        Route::get('/access-type-lists', [AccessCredentialController::class, 'accessTypeLists']);
+        Route::get('/generate-secret', [AccessCredentialController::class, 'generateSecret']);
+        Route::get('/generate-api-key-and-secret', [AccessCredentialController::class, 'generateApiKeyAndSecret']);
+        Route::get('/', [AccessCredentialController::class, 'index']);
+        Route::post('/', [AccessCredentialController::class, 'store']);
+        Route::patch('/{uuid}', [AccessCredentialController::class, 'update']);
+        Route::delete('/{uuid}', [AccessCredentialController::class, 'destroy']);
+        Route::patch('/{uuid}/change-status', [AccessCredentialController::class, 'changeStatus']);
+    });
+    Route::prefix('webhooks')->group(function () {
+        Route::get('/access-type-lists', [WebhookController::class, 'accessTypeLists']);
+        Route::get('/', [WebhookController::class, 'index']);
+        Route::get('/{code}', [WebhookController::class, 'show']);
+        Route::post('/', [WebhookController::class, 'store']);
+        Route::patch('/{code}', [WebhookController::class, 'update']);
+        Route::patch('/{code}/change-status', [WebhookController::class, 'changeStatus']);
+        Route::delete('/{code}', [WebhookController::class, 'destroy']);
     });
 });
 

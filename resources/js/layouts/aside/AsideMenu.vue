@@ -399,6 +399,7 @@ const allMenuItems = [
             "import",
             "altitude-chart",
             "itinerary-info",
+
         ],
         submenu: [
             {
@@ -445,6 +446,22 @@ const allMenuItems = [
                 to: { name: "form" },
                 title: "Tools",
                 description: "Manage tools and features",
+                onboarding: false,
+            },
+            {
+                label: "Webhooks",
+                icon: false,
+                to: { name: "webhooks" },
+                title: "Webhooks",
+                description: "",
+                onboarding: false,
+            },
+            {
+                label: "API Keys",
+                icon: false,
+                to: { name: "api-keys" },
+                title: "API Keys",
+                description: "",
                 onboarding: false,
             },
             {

@@ -129,6 +129,7 @@ let routes = [
             auth: true,
         },
     },
+  
     {
         path: "/app/tools/recaptcha",
         name: "recaptcha",
@@ -519,6 +520,42 @@ let routes = [
         component: importPageFromDir("Reviews", "Index"),
         meta: {
             title: "Reviews",
+        },
+    },
+    {
+        path: "/app/webhooks",
+        name: "webhooks",
+        component: importPageFromDir("Webhooks", "Index"),
+        meta: {
+            title: "Webhooks",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/webhooks/create/",
+        name: "create-webhook",
+        component: importPageFromDir("Webhooks", "Create"),
+        meta: {
+            title: "Create Webhook",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/webhooks/edit/:code",
+        name: "edit-webhook",
+        component: importPageFromDir("Webhooks", "Create"),
+        meta: {
+            title: "Edit Webhook",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/api-keys",
+        name: "api-keys",
+        component: importPageFromDir("Webhooks", "ApiKeys"),
+        meta: {
+            title: "API Keys",
+            auth: true,
         },
     },
     {

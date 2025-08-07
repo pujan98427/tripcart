@@ -2,6 +2,7 @@
 
 namespace App\Http;
 
+use App\Http\Middleware\CheckApiKey;
 use App\Http\Middleware\DomainValidation;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\ExcludeVueRoutes;
@@ -78,6 +79,7 @@ class Kernel extends HttpKernel
         'exclude_vue_routes' => ExcludeVueRoutes::class,
         'guest.auth' => GuestSession::class,
         'seen-time' => SeenTimeRequest::class,
-        'active.user' => EnsureUserIsActive::class
+        'active.user' => EnsureUserIsActive::class,
+        'auth.api' => CheckApiKey::class,
     ];
 }

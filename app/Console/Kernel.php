@@ -20,6 +20,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
+        $schedule->command('app:execute-webhooks')->everyFifteenSeconds()->withoutOverlapping();
         $schedule->job(new ProcessFactoryTripJob)->timezone('Asia/Kathmandu')->dailyAt('01:00')->withoutOverlapping();
         $schedule->job(new DuePaymentReminderJob)->everyTenMinutes()->withoutOverlapping();
         $schedule->job(new ProcessSequenceEntriesExecutionJob)->everyThirtySeconds()->withoutOverlapping();

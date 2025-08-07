@@ -1,6 +1,11 @@
 @use "./abstract";
 @use "./country-flag";
 
+/* Alpine.js x-cloak directive */
+[x-cloak] {
+    display: none !important;
+}
+
 * {
     margin: 0;
     padding: 0;
