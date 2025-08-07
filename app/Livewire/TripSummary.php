@@ -572,7 +572,7 @@ class TripSummary extends Component
             }
 
 //           // Check if the coupon value exceeds the actual subtotal and show an alert if so
-            if ($value > $this->actualSubTotal()){
+            if ($value > $this->travellerTotalPrice()){
                 $this->couponAlertMessage = "The coupon code is only applicable for amount more than $this->currency$value";
                 $this->couponDiscount = 0;
                 return;
@@ -616,6 +616,7 @@ class TripSummary extends Component
         $this->selectedCoupon = null;
         $this->couponDiscount = 0;
         $this->couponCode = '';
+        $this->couponAlertMessage = null;
         $this->generateSubtotalAndDiscount();
         $this->dispatch('coupon-removed');
     }
