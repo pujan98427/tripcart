@@ -73,6 +73,11 @@ class TripSummary extends Component
     public bool $initialized = false;
     public bool $displayToast = false;
 
+    // Insurance related properties
+    public $selectedInsurancePlan = null;
+    public $insuranceTotal = 0;
+    public $insurancePricePerTraveler = 0;
+
     public function mount(
         Trip $trip,
         $params,
@@ -147,6 +152,17 @@ class TripSummary extends Component
             $this->updateTripRoomPrice($tripRooms->toArray());
         }
 
+        // Handle insurance data from old form data
+        if (isset($oldData["travel_insurance_plan_id"])) {
+            $this->selectedInsurancePlan = $oldData["travel_insurance_plan_id"];
+            if (isset($oldData["insurance_total"])) {
+                $this->insuranceTotal = $oldData["insurance_total"];
+            }
+            if (isset($oldData["insurance_price_per_traveler"])) {
+                $this->insurancePricePerTraveler = $oldData["insurance_price_per_traveler"];
+            }
+        }
+
         if (request()->has('discount')) {
             $this->couponCode = request()->discount;
             $this->applyDiscountCoupon();
@@ -196,6 +212,8 @@ class TripSummary extends Component
                 $this->calculateGroupDiscount($id);
             }
             $this->generateSubtotalAndDiscount();
+            // Dispatch subtotal update for insurance calculations
+            $this->updateSubtotalForInsurance();
             return;
         }
         if ($type === 'add') {
@@ -209,6 +227,8 @@ class TripSummary extends Component
             $this->applyDiscountCoupon();
             // Dispatch event when traveller count is updated in trip summary
             $this->dispatch('traveller-count-updated-in-summary', $id, $this->travellerDetail[$id]);
+            // Dispatch subtotal update for insurance calculations
+            $this->updateSubtotalForInsurance();
             return;
         }
         if ($this->travellerDetail[$id] > 0) {
@@ -222,6 +242,8 @@ class TripSummary extends Component
             $this->applyDiscountCoupon();
             // Dispatch event when traveller count is updated in trip summary
             $this->dispatch('traveller-count-updated-in-summary', $id, $this->travellerDetail[$id]);
+            // Dispatch subtotal update for insurance calculations
+            $this->updateSubtotalForInsurance();
         }
     }
 
@@ -248,6 +270,8 @@ class TripSummary extends Component
         $this->dispatch('update-deposit-amount');
         $this->dispatch('update-full-payment-discount', 'full', $this->paymentGateway ?? null, true);
         $this->applyDiscountCoupon();
+        // Dispatch subtotal update for insurance calculations
+        $this->updateSubtotalForInsurance();
 
         // Dispatch payingAmount event to re-enable the "Book Now" button after calculations
         $total = $this->actualSubTotal() - $this->fullPaymentDiscountValue - $this->couponDiscount + $this->travellerBookingFee();
@@ -277,6 +301,8 @@ class TripSummary extends Component
         $this->dispatch('update-deposit-amount');
         $this->dispatch('update-full-payment-discount', 'full', null, true);
         $this->applyDiscountCoupon();
+        // Dispatch subtotal update for insurance calculations
+        $this->updateSubtotalForInsurance();
     }
 
     #[Computed] public function totalTraveller(): int
@@ -612,6 +638,30 @@ class TripSummary extends Component
     }
 
     /**
+     * Handle insurance plan selection
+     */
+    #[On('insurance-plan-selected')]
+    public function handleInsurancePlanSelected($planId, $insuranceTotal, $insurancePricePerTraveler)
+    {
+        $this->selectedInsurancePlan = $planId;
+        $this->insuranceTotal = $insuranceTotal;
+        $this->insurancePricePerTraveler = $insurancePricePerTraveler;
+
+        // Dispatch event to update deposit and payment calculations
+        $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', 'full', $this->paymentGateway ?? null, true);
+    }
+
+    /**
+     * Update subtotal for insurance calculations
+     */
+    public function updateSubtotalForInsurance()
+    {
+        $subtotal = $this->actualSubTotal();
+        $this->dispatch('update-subtotal', $subtotal);
+    }
+
+    /**
      * Actual subtotal: get the total price of traveller, extra service, trip room and booking fee
      */
     #[Computed]
@@ -619,6 +669,12 @@ class TripSummary extends Component
     {
         $subTotal = 0;
         $subTotal = $this->travellerSubtotal + $this->extraServiceSubtotal + $this->tripRoomPriceTotal - $this->travellerDiscount;
+
+        // Add insurance total if selected
+        if ($this->selectedInsurancePlan && $this->insuranceTotal > 0) {
+            $subTotal += $this->insuranceTotal;
+        }
+
         if ($showInFrontend) {
             return $subTotal + $this->travellerBookingFee();
         }

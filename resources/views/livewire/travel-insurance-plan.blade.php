@@ -8,7 +8,9 @@
                     <div class="inline-flex gap-3 items-center flex-wrap">
                         <div
                             class="relative flex items-center rounded-full cursor-pointer">
-                            <input type="radio" id="travel_insurance_plan_{{ $i }}" name="travel_insurance_plan" value="{{ $insurancePlan->travel_insurance_id }}" {{ $insurancePlan->is_default ? 'checked' : '' }}
+                            <input type="radio" id="travel_insurance_plan_{{ $i }}" name="travel_insurance_plan" value="{{ $insurancePlan->travel_insurance_id }}" 
+                                   {{ $selectedInsurancePlan == $insurancePlan->travel_insurance_id ? 'checked' : '' }}
+                                   wire:click="selectInsurancePlan({{ $insurancePlan->travel_insurance_id }})"
                                    class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
                             <span
                                 class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
@@ -35,15 +37,29 @@
                 <div class="space-y-1.5 min-w-0 text-right text-[rgb(var(--base-color-60))]">
                     <span class="block">
                         @if($insurancePlan->pricing_type == "fixed")
-                            <span class="text-tc_xl font-semibold text-[rgb(var(--base-color-100))]">{{ $currency.$insurancePlan->price }}</span>
+                            <span class="text-tc_xl font-semibold text-[rgb(var(--base-color-100))]">{{ $currency }}{{ $insurancePlan->price }}</span>
                         @else
-                            <span class="text-tc_xl font-semibold text-[rgb(var(--base-color-100))]">{{ $currency.$insurancePlan->price_per_traveler }}</span>
+                            <span class="text-tc_xl font-semibold text-[rgb(var(--base-color-100))]">
+                                @if($selectedInsurancePlan == $insurancePlan->travel_insurance_id)
+                                    {{ $currency }}{{ $insurancePricePerTraveler }}
+                                @else
+                                    {{ $currency }}{{ roundOff(($subtotal * ($insurancePlan->percentage ?? 0)) / 100 / max($travellerCount, 1)) }}
+                                @endif
+                            </span>
                         @endif
                         <span class="text-tc_xs">/ {{ translation('traveler') }}</span>
                     </span>
                     @if($travelInsurance["display_per_day_price_breakdown"] ?? false)
                         <span class="font-medium block text-tc_xs">
-                            ({{ $currency.$insurancePlan->price_per_day }} / {{ translation('day') }})
+                            @if($insurancePlan->pricing_type == "fixed")
+                                ({{ $currency }}{{ $insurancePlan->price_per_day }} / {{ translation('day') }})
+                            @else
+                                @if($selectedInsurancePlan == $insurancePlan->travel_insurance_id)
+                                    ({{ $currency }}{{ roundOff($insurancePricePerTraveler / $days) }} / {{ translation('day') }})
+                                @else
+                                    ({{ $currency }}{{ roundOff((($subtotal * ($insurancePlan->percentage ?? 0)) / 100 / max($travellerCount, 1) / $days)) }} / {{ translation('day') }})
+                                @endif
+                            @endif
                         </span>
                     @endif
                 </div>
@@ -63,4 +79,9 @@
             </div>
         </div>
     @endforeach
+    
+    <!-- Hidden input for form submission -->
+    @if($selectedInsurancePlan)
+        <input type="hidden" name="travel_insurance_plan_id" value="{{ $selectedInsurancePlan }}" form="checkout-form" />
+    @endif
 </div>

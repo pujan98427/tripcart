@@ -18,6 +18,12 @@ class TravelInsurancePlan extends Component
     public float $pricePerTraveler = 0;
     private Collection $categories;
 
+    // Insurance plan selection and pricing
+    public $selectedInsurancePlan = null;
+    public $subtotal = 0;
+    public $insuranceTotal = 0;
+    public $insurancePricePerTraveler = 0;
+
     /**
      * Mount the component with initial data.
      *
@@ -53,6 +59,17 @@ class TravelInsurancePlan extends Component
             $this->travellerCount = 0;
             $categories->each(fn($category) => $this->travellerCount += $category->counter);
         }
+
+        // Set default selected plan if available
+        if (count($oldData) && isset($oldData['travel_insurance_plan_id'])) {
+            $this->selectedInsurancePlan = $oldData['travel_insurance_plan_id'];
+        } else {
+            // Find the default plan
+            $defaultPlan = collect($this->insurancePlans)->firstWhere('is_default', 1);
+            $this->selectedInsurancePlan = $defaultPlan ? $defaultPlan['travel_insurance_id'] : null;
+        }
+
+        $this->calculateInsurancePricing();
     }
 
     public function pricePerTraveler(TravelInsurance $insurancePlan): float
@@ -61,6 +78,7 @@ class TravelInsurancePlan extends Component
             return roundOff($insurancePlan->pivot->price);
         } else {
             $percentage = $insurancePlan->pivot->price ?? 0;
+            return roundOff($percentage);
         }
     }
 
@@ -77,6 +95,57 @@ class TravelInsurancePlan extends Component
     public function toggleInsurancePlan($id) {}
 
     /**
+     * Select an insurance plan and calculate pricing
+     */
+    public function selectInsurancePlan($planId)
+    {
+        $this->selectedInsurancePlan = $planId;
+        $this->calculateInsurancePricing();
+        $this->dispatch('insurance-plan-selected', $planId, $this->insuranceTotal, $this->insurancePricePerTraveler);
+    }
+
+    /**
+     * Calculate insurance pricing based on selected plan and current subtotal
+     */
+    public function calculateInsurancePricing()
+    {
+        if (!$this->selectedInsurancePlan) {
+            $this->insuranceTotal = 0;
+            $this->insurancePricePerTraveler = 0;
+            return;
+        }
+
+        $selectedPlan = collect($this->insurancePlans)->firstWhere('travel_insurance_id', $this->selectedInsurancePlan);
+
+        if (!$selectedPlan) {
+            $this->insuranceTotal = 0;
+            $this->insurancePricePerTraveler = 0;
+            return;
+        }
+
+        if ($selectedPlan['pricing_type'] === 'fixed') {
+            $this->insurancePricePerTraveler = roundOff($selectedPlan['price']);
+            $this->insuranceTotal = $this->insurancePricePerTraveler * $this->travellerCount;
+        } else {
+            // Percentage pricing - calculate based on subtotal
+            $percentage = $selectedPlan['percentage'] ?? 0;
+            $this->insuranceTotal = roundOff(($this->subtotal * $percentage) / 100);
+            $this->insurancePricePerTraveler = $this->travellerCount > 0 ? roundOff($this->insuranceTotal / $this->travellerCount) : 0;
+        }
+    }
+
+    /**
+     * Update subtotal from trip summary
+     */
+    #[On('update-subtotal')]
+    public function updateSubtotal($subtotal)
+    {
+        $this->subtotal = $subtotal;
+        $this->calculateInsurancePricing();
+        $this->dispatch('insurance-plan-selected', $this->selectedInsurancePlan, $this->insuranceTotal, $this->insurancePricePerTraveler);
+    }
+
+    /**
      * Update the traveller count and reset room quantities.
      *
      * @param  string  $type
@@ -91,5 +160,9 @@ class TravelInsurancePlan extends Component
         } else {
             $this->travellerCount--;
         }
+
+        // Recalculate insurance pricing when traveller count changes
+        $this->calculateInsurancePricing();
+        $this->dispatch('insurance-plan-selected', $this->selectedInsurancePlan, $this->insuranceTotal, $this->insurancePricePerTraveler);
     }
 }

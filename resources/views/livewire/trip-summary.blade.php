@@ -382,6 +382,31 @@
                             </div>
                         @endif
         
+                        @if ($selectedInsurancePlan && $insuranceTotal > 0)
+                            <div class="space-y-1">
+                                <label class="text-tc_sm font-semibold block">{{ translation('insurance') ?? 'Insurance' }}</label>
+                                <div class="space-y-1">
+                                    <div class="flex justify-between gap-4 items-center">
+                                        <div class="max-w-[220px]">
+                                            <div class="[rgb(var(--base-color-80))] text-tc_xs">
+                                                {{ translation('insurance-plan') ?? 'Insurance Plan' }}:
+                                                <span class="[rgb(var(--base-color-70))] ">
+                                                    {{ $this->totalTraveller }} x
+                                                    {{ $currency }}{{ $insurancePricePerTraveler }}
+                                                </span>
+                                                <input type="hidden" name="insurance_plan_id" form="checkout-form" value="{{ $selectedInsurancePlan }}" />
+                                                <input type="hidden" name="insurance_total" form="checkout-form" value="{{ $insuranceTotal }}" />
+                                                <input type="hidden" name="insurance_price_per_traveler" form="checkout-form" value="{{ $insurancePricePerTraveler }}" />
+                                            </div>
+                                        </div>
+                                        <span class="font-semibold whitespace-nowrap text-tc_sm text-[rgb(var(--base-color-100))]">
+                                            {{ $currency }}{{ $insuranceTotal }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+        
                         <div class="discount justify-between gap-4 text-tc_sm hidden">
                             <label class="max-w-[160px] text-alert-green w-full" for="">
                                 {{ translation('discount') }}
