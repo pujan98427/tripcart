@@ -216,28 +216,60 @@
         </div>
     </form>
 
-    <!-- Flash Messages -->
-    @if (session()->has("message"))
-        <div id="success-alert"
-            class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
-        >
-            <div
-                class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]"
-            >
-                <p>{{ session("message") }}</p>
-            </div>
-        </div>
-    @endif
 
-    @if (session()->has("error"))
-        <div id="error-alert"
-            class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
-        >
-            <div
-                class="rounded py-4 px-6  font-medium text-base-100 text-tc_sm bg-alert-red/10 border border-alert-red"
-            >
-                <p>{{ session("error") }}</p>
-            </div>
+    <div 
+    x-data="{
+        showSuccess: false,
+        showError: false,
+        successMessage: '',
+        errorMessage: '',
+        init() {
+            Livewire.on('showMessage', (message) => {
+                this.successMessage = message;
+                this.showSuccess = true;
+                setTimeout(() => this.showSuccess = false,5000);
+            });
+            
+            Livewire.on('showError', (error) => {
+                this.errorMessage = error;
+                this.showError = true;
+                setTimeout(() => this.showError = false, 5000);
+            });
+        }
+    }"
+    class="fixed right-10 bottom-32 z-[99999]"
+>
+    <!-- Success Message -->
+    <div 
+        x-show="showSuccess"
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="transform translate-x-full opacity-0"
+        x-transition:enter-end="transform translate-x-0 opacity-100"
+        x-transition:leave="transition ease-in duration-300"
+        x-transition:leave-start="transform translate-x-0 opacity-100"
+        x-transition:leave-end="transform translate-x-full opacity-0"
+        class="success-alert"
+    >
+        <div class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]">
+            <p x-text="successMessage"></p>
         </div>
-    @endif
+    </div>
+
+    <!-- Error Message -->
+    <div 
+        x-show="showError"
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="transform translate-x-full opacity-0"
+        x-transition:enter-end="transform translate-x-0 opacity-100"
+        x-transition:leave="transition ease-in duration-300"
+        x-transition:leave-start="transform translate-x-0 opacity-100"
+        x-transition:leave-end="transform translate-x-full opacity-0"
+        class="error-alert"
+    >
+        <div class="rounded py-4 px-6 font-medium text-base-100 text-tc_sm bg-alert-red/10 border border-alert-red">
+            <p x-text="errorMessage"></p>
+        </div>
+    </div>
+</div>
+
 </div>

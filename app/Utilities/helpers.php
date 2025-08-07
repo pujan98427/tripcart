@@ -113,22 +113,22 @@ if (!function_exists('throttleKey')) {
         return Str::lower(request()->ip()) . "|$key";
     }
 }
-
+// If you need to improve this function, please create a new one instead of modifying it.
 if (!function_exists('encode')) {
     function encode($data = '')
     {
-        $key = config('travel-sass.encryption.key'); // Replace with your actual secret key
-        $iv = config('travel-sass.encryption.iv'); // Replace with a fixed IV (16 bytes for AES-256-CBC)
+        $key = config('travel-sass.encryption.key');
+        $iv = config('travel-sass.encryption.iv');
         $data = strval($data);
         $encrypted = openssl_encrypt($data, 'aes-256-cbc', $key, 0, $iv);
         $encoded_data = base64_encode($encrypted);
         $encoded_data = rtrim($encoded_data, '=');
         $encoded_data = str_replace('/', '_', $encoded_data);
         $encoded_data = str_replace('+', '-', $encoded_data);
-        return $encoded_data;  // Return the encoded data
+        return $encoded_data;
     }
 }
-
+// If you need to improve this function, please create a new one instead of modifying it.
 if (!function_exists('decode')) {
     function decode($data = '')
     {
@@ -140,12 +140,12 @@ if (!function_exists('decode')) {
         }
         $decoded_data = base64_decode($data);
         if ($decoded_data === false) {
-            return '';  // Return empty string if decoding fails
+            return '';
         }
-        $key = config('travel-sass.encryption.key'); // Replace with your actual secret key
-        $iv = config('travel-sass.encryption.iv'); // Replace with a fixed IV (16 bytes for AES-256-CBC)
+        $key = config('travel-sass.encryption.key');
+        $iv = config('travel-sass.encryption.iv');
         $decrypted = openssl_decrypt($decoded_data, 'aes-256-cbc', $key, 0, $iv);
-        return $decrypted;  // Return the decrypted data
+        return $decrypted;
     }
 }
 
@@ -359,7 +359,9 @@ if (!function_exists('basicPlanUsages')) {
                 'discount-coupon',
                 'custom-payment',
                 'custom-booking-link',
-                'white-label'
+                'white-label',
+                'access-credentials',
+                'webhooks'
             ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', $feature['slug']) . "_size";
@@ -386,6 +388,8 @@ if (!function_exists('planUsagesMapper')) {
             $customPayment = config('travel-sass.allowed_custom_payment_trial_access');
             $customBookingLink = config('travel-sass.allowed_custom_booking_link_trial_access');
             $whiteLabel = config('travel-sass.allowed_white_label_trial_access');
+            $accessCredentials = config('travel-sass.allowed_access_credentials_trial_access');
+            $webhooks = config('travel-sass.allowed_webhooks_trial_access');
         } else {
             $email_size = $features['email_notifications_size'] ?? config('travel-sass.allowed_email_notifications_size_to_trial_access');
             $team_size = $features['team_members_size'] ?? config('travel-sass.allowed_team_members_size_to_trial_access');
@@ -397,6 +401,8 @@ if (!function_exists('planUsagesMapper')) {
             $customPayment = $features['custom_payment_size'] ?? config('travel-sass.allowed_custom_payment_trial_access');
             $customBookingLink = $features['custom_booking_link_size'] ?? config('travel-sass.allowed_custom_booking_link_trial_access');
             $whiteLabel = $features['white_label_size'] ?? config('travel-sass.allowed_white_label_trial_access');
+            $accessCredentials = $features['access_credentials_size'] ?? config('travel-sass.allowed_access_credentials_trial_access');
+            $webhooks = $features['webhooks_size'] ?? config('travel-sass.allowed_webhooks_trial_access');
         }
 
         $space_usages = agencyStorageUsages($agencyID);
@@ -470,7 +476,9 @@ if (!function_exists('planUsagesMapper')) {
             'custom_payment' => $customPayment,
             'custom_booking_link' => $customBookingLink,
             'booking_link' => $bookingLink,
-            'white_label' => $whiteLabel,
+            'white_label' => (bool) $whiteLabel,
+            'access_credentials' => (bool) $accessCredentials,
+            'webhooks' => (bool) $webhooks,
         ];
     }
 }
@@ -1636,3 +1644,70 @@ if (!function_exists('checkEditorNodeHasValue')) {
     }
 }
 
+
+
+if (!function_exists('editorNodeToJson')) {
+    /**
+     * Converts the given Editor.js JSON description to an array of blocks with type and data, or null if invalid.
+     *
+     * @param string|array|null $description
+     * @return array|null
+     */
+    function editorNodeToJson($description = null)
+    {
+        if (empty($description)) {
+            return null;
+        }
+
+        // Accept both JSON string and array input
+        if (is_string($description)) {
+            $decoded = json_decode($description);
+        } elseif (is_array($description)) {
+            $decoded = (object)$description;
+        } else {
+            return null;
+        }
+
+        if ($decoded && isset($decoded->blocks) && is_array($decoded->blocks)) {
+            return array_map(function($block) {
+                return [
+                    'type' => $block->type ?? null,
+                    'data' => $block->data ?? null
+                ];
+            }, $decoded->blocks);
+        }
+        return null;
+    }
+}
+
+
+
+
+if (!function_exists('editorNodeListToJson')) {
+    /**
+     * Converts the given Editor.js JSON description to an array or object, or null if invalid.
+     *
+     * @param string|array|object|null $description
+     * @return array|object|null
+     */
+    function editorNodeListToJson($description = null)
+    {
+        if (empty($description)) {
+            return null;
+        }
+
+        // If string, try to decode JSON
+        if (is_string($description)) {
+            $decoded = json_decode($description, true);
+            $blocks = collect($decoded['blocks'])->map(function ($block) {
+                return [
+                    'type' => $block['type'],
+                    'data' => $block['data'] ?? null
+                ];
+            });
+            return $blocks;
+        }
+
+        return null;
+    }
+}

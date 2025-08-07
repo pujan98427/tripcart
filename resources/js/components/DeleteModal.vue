@@ -33,7 +33,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
                 <div class="bg-white relative rounded-2xl p-8">
                     <div class="flex items-center justify-between">
                         <h2 class="text-xl text-base-100">
-                            Are you sure you want to delete?
+                            {{ title || "Are you sure you want to delete?" }}
                         </h2>
                         <button
                             class="text-alert-red hover:opacity-70"

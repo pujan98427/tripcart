@@ -68,4 +68,15 @@ class Lead extends Model
     {
         return $this->belongsTo(CustomForm::class);
     }
+
+
+    public function inquiryForm()
+    {
+        return $this->belongsTo(TripInquiryForm::class, 'custom_form_id','custom_form_id');
+    }
+
+    public function soldOutForm()
+    {
+        return $this->belongsTo(TripSoldOutForm::class, 'custom_form_id','custom_form_id');
+    }
 }

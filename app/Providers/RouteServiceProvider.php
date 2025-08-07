@@ -41,10 +41,37 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perHour(20)->by($request->user()?->id ?: $request->ip());
         });
 
+        RateLimiter::for('private-api-key', function (Request $request) {
+            $apiKey = $request->header('X-API-Key');
+            if (!$apiKey) {
+                return Limit::none();
+            }
+
+            $limits = [];
+
+            $perMinute = config('api_integrations.throttle.max_requests_per_minute');
+            if ($perMinute) {
+                $limits[] = Limit::perMinute($perMinute)->by($apiKey);
+            }
+
+            $perHour = config('api_integrations.throttle.max_requests_per_hour');
+            if ($perHour) {
+                $limits[] = Limit::perHour($perHour)->by($apiKey);
+            }
+
+            $perDay = config('api_integrations.throttle.max_requests_per_day');
+            if ($perDay) {
+                $limits[] = Limit::perDay($perDay)->by($apiKey);
+            }
+
+            return $limits;
+        });
+
         $this->routes(function () {
             Route::middleware('web')->group(base_path('routes/webhooks.php'));
             Route::middleware('web')->group(base_path('routes/client.php'));
-            Route::middleware('web')->prefix('api')->group(base_path('routes/api.php'));
+            Route::middleware('web')->prefix('api/integrations/v1')->group(base_path('routes/api/integrations/v1.php'));
+            Route::middleware('web')->prefix('api/test')->group(base_path('routes/api/test.php'));
             Route::middleware('web')->prefix('api/v1')->group(base_path('routes/api_v1.php'));
             Route::middleware('web')->group(base_path('routes/general.php'));
             Route::middleware('web')->group(base_path('routes/preview.php'));

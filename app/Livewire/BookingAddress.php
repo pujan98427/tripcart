@@ -35,7 +35,7 @@ class BookingAddress extends Component
 
         try {
             ClientUserAddress::updateOrCreate(
-                ['id' => $this->address['id']],
+                ['id' => $this->address['id']??null],
                 [
                     'company_name'    => $this->address['company_name'],
                     'billing_name'    => $this->address['billing_name'],
@@ -49,9 +49,9 @@ class BookingAddress extends Component
                 ]
             );
 
-            session()->flash('message', 'Address saved successfully.');
+            $this->dispatch('showMessage', 'Address saved successfully.');
         } catch (\Exception $e) {
-            session()->flash('error', 'An error occurred while saving the address.');
+            $this->dispatch('showError', 'An error occurred while saving the address.');
         }
     }
 
