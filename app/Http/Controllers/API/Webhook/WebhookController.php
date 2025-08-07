@@ -149,7 +149,13 @@ class WebhookController extends BaseApiController
                 ? filter_var(request()->get('is_active'), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE)
                 : !$webhook->is_active;
 
-            $webhook->update(['is_active' => $isActive]);
+            $data = ['is_active' => $isActive];
+
+            if ($isActive === true) {
+                $data['error_count'] = 0;
+            }
+
+            $webhook->update($data);
 
             return $this->successResponse(
                 new WebhookResource($webhook),
