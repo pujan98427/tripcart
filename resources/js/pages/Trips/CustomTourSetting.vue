@@ -9,6 +9,8 @@ import { checkTripExists, updateTripCustomTourSetting,fetchCustomTourSetting } f
 import { onMounted, onUnmounted, watch } from "vue";
 import { useEventBus } from '@/eventBus';
 import { getAllTools } from "@/editorjs/editorTools.ts";
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 import moment from "moment";
 import { computed, ref } from "vue";
 
@@ -39,19 +41,18 @@ const saveNote = (note) => {
     custom_description.value = note;
 };
 onMounted(async () => {
-    onEvent('tripChangeEventHandler', (data) => {
+    onEvent('tripChangeEventHandler', async (data) => {
         if(data.component== 'CustomTourSetting'){
-            updateCustomTourSetting({...data,is_toster:true});
+            await safeTripSave(updateCustomTourSetting, tripStore, "CustomTourSetting", data);
         }
       });
     fetchCustomTourData(currentSection.value,generalTrip.value.id);
 });
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
-        updateCustomTourSetting({is_toster:false});
+        await safeTripSave(updateCustomTourSetting, tripStore, "CustomTourSetting", {is_toster:false});
     }
-    tripStore.$resetLoading()
 });
 
 const checkIfTripExists = async (slug = "") => {
@@ -93,19 +94,24 @@ const updateCustomTourSetting = async (payload:any) => {
     } catch (error) {
         isCatchError=true
         toast.error("Unable to save custom tour setting");
-    } finally {
-        tripStore.$resetLoading()
-        if (showToast && !isCatchError) {
-            emitEvent('tripSavedEventHandler');
-        }
+    }
+    if (showToast && !isCatchError) {
+        emitEvent('tripSavedEventHandler');
     }
 };
 
 const fetchCustomTourData = async (tourTabId:string,tripId:string) => {
     loading.value = true;
-    const response = await fetchCustomTourSetting(tourTabId,tripId);
-    custom_description.value = response.data.data.customTourTab?JSON.parse(response.data.data.customTourTab.description):null;
-    loading.value = false;
+    try {
+        await withDataLoading(async () => {
+            const response = await fetchCustomTourSetting(tourTabId,tripId);
+            custom_description.value = response.data.data.customTourTab?JSON.parse(response.data.data.customTourTab.description):null;
+        }, tripStore);
+    } catch (error) {
+        console.error("Error fetching custom tour data:", error);
+    } finally {
+        loading.value = false;
+    }
 }
 watch(
     generalTrip,
@@ -130,6 +136,15 @@ watch(
 const selectedEditorTools = getAllTools(["nestedList"]);
 </script>
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div v-if="!loading">
         <Editor
           :note="custom_description"

@@ -247,7 +247,7 @@ class TripSummary extends Component
         $this->dispatch('update-deposit-amount');
         $this->dispatch('update-full-payment-discount', 'full', $this->paymentGateway ?? null, true);
         $this->applyDiscountCoupon();
-        
+
         // Dispatch payingAmount event to re-enable the "Book Now" button after calculations
         $total = $this->actualSubTotal() - $this->fullPaymentDiscountValue - $this->couponDiscount + $this->travellerBookingFee();
         if ($this->partialPayment) {
@@ -344,9 +344,9 @@ class TripSummary extends Component
         } else {
             $this->dispatch('payingAmount', $total);
         }
-        
 
-        
+
+
         return $total;
     }
 
@@ -555,7 +555,9 @@ class TripSummary extends Component
             }
 
             $this->couponCode = strtoupper($this->couponCode);
-            $coupon = Coupon::where('code', $this->couponCode)->firstOrFail();
+            $coupon = Coupon::query()
+                ->where('agency_id', agency('id'))
+                ->where('code', $this->couponCode)->firstOrFail();
             $value = $coupon->getDiscountValue($this->trip);
 
             if (isset($coupon->one_time_use) and $coupon->one_time_use) {
@@ -569,8 +571,16 @@ class TripSummary extends Component
                 }
             }
 
+//           // Check if the coupon value exceeds the actual subtotal and show an alert if so
+            if ($value > $this->actualSubTotal()){
+                $this->couponAlertMessage = "The coupon code is only applicable for amount more than $this->currency$value";
+                $this->couponDiscount = 0;
+                return;
+            }
+
             if (isset($coupon->min_amount) and !blank($coupon->min_amount) and ($this->travellerTotalPrice() < $coupon->min_amount)) {
                 $this->couponAlertMessage = "The coupon code is only applicable for amount more than $this->currency$coupon->min_amount";
+                $this->couponDiscount = 0;
             } else {
                 if ($value) {
                     $this->selectedCoupon = json_encode(new CouponResource($coupon));
@@ -616,7 +626,6 @@ class TripSummary extends Component
     #[Computed]
     public function actualSubTotal($showInFrontend = false)
     {
-        $subTotal = 0;
         $subTotal = $this->travellerSubtotal + $this->extraServiceSubtotal + $this->tripRoomPriceTotal - $this->travellerDiscount;
         if($showInFrontend){
             return $subTotal + $this->travellerBookingFee();

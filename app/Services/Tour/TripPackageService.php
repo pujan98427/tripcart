@@ -7,6 +7,7 @@ use App\Enums\GroupDiscountType;
 use App\Enums\TripPackageType;
 use App\Models\Galleryable;
 use App\Models\Trip;
+use App\Models\TripDatePrice;
 use App\Models\TripGroupDiscount;
 use App\Models\TripPackage;
 use App\Models\TripPrice;
@@ -23,6 +24,10 @@ class TripPackageService
     {
         try {
             DB::beginTransaction();
+
+            // Delete prices and related data for removed categories before bulk delete
+            $this->deleteRemovedCategoryPricesForPackages($trip, $request);
+
             $this->bulkDeleteExistingData($trip);
 
             $categories = TripPriceCategory::where('agency_id', userAgency('id'))
@@ -50,7 +55,7 @@ class TripPackageService
 
                 $package = TripPackage::query()->updateOrCreate([
                     'slug' => ($packageData['general']['slug']) ?? Str::uuid()->toString(),
-                ],[
+                ], [
                     'trip_id'     => $trip->id,
                     'name'        => $packageData['general']['name'],
                     'label'       => $packageData['general']['label'],
@@ -99,10 +104,10 @@ class TripPackageService
                     }
                 }
             }
-//            delete packages that are not in the updated list
+            //            delete packages that are not in the updated list
             $trip->packages()->whereNotIn('slug', $packageSlugsToUpdatedOrCreated)->delete();
 
-//            delete single package trip date prices
+            //            delete single package trip date prices
             $toDeleteTripDatePrices = array_filter($toDeleteTripDatePrices);
             $toDeleteTripDatePrices = array_unique($toDeleteTripDatePrices);
             if (!empty($toDeleteTripDatePrices)) {
@@ -127,10 +132,10 @@ class TripPackageService
                 'package_type'                   => TripPackageType::MULTIPLE->value,
                 'primary_trip_price_category_id' => $tripPriceCategory->id
             ];
-            if(request()->has('is_deposit_amount_enabled')){
+            if (request()->has('is_deposit_amount_enabled')) {
                 $tripUpdateData['is_deposit_amount_enabled'] = booleanValToNum($request['is_deposit_amount_enabled']);
             }
-            if(request()->has('published_on') && request()->published_on){
+            if (request()->has('published_on') && request()->published_on) {
                 $tripUpdateData['published_on'] = request()->published_on;
             }
 
@@ -143,7 +148,7 @@ class TripPackageService
             return true;
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Package save failed: '.$e->getMessage());
+            Log::error('Package save failed: ' . $e->getMessage());
             return false;
         }
     }
@@ -245,6 +250,111 @@ class TripPackageService
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
+        }
+    }
+
+    /**
+     * Delete TripPrice, TripDatePrice records and their group discounts for categories that are no longer in the request (for multiple packages)
+     */
+    private function deleteRemovedCategoryPricesForPackages(Trip $trip, array $request): void
+    {
+        // Get all category keys from all packages in the request
+        $requestCategorySlugs = [];
+        foreach ($request['packages'] as $packageData) {
+            if (isset($packageData['priceCategories'])) {
+                foreach ($packageData['priceCategories'] as $category) {
+                    $requestCategorySlugs[] = $category['key'];
+                }
+            }
+        }
+
+        // Remove duplicates
+        $requestCategorySlugs = array_unique($requestCategorySlugs);
+
+        if (empty($requestCategorySlugs)) {
+            return;
+        }
+
+        // Get category IDs from slugs
+        $categoryIds = TripPriceCategory::where('agency_id', userAgency('id'))
+            ->whereIn('slug', $requestCategorySlugs)
+            ->pluck('id')
+            ->toArray();
+
+        if (empty($categoryIds)) {
+            return;
+        }
+
+        // Get all trip dates for this trip
+        $tripDateIds = $trip->dates()->pluck('id')->toArray();
+
+        if (!empty($tripDateIds)) {
+            // Delete TripDatePrice records package-wise
+            $this->deletePackageSpecificTripDatePrices($trip, $request, $tripDateIds);
+        }
+    }
+
+    /**
+     * Delete TripDatePrice records package-wise for categories that are no longer in each package
+     */
+    private function deletePackageSpecificTripDatePrices(Trip $trip, array $request, array $tripDateIds): void
+    {
+        // Get category mapping for slug to ID conversion
+        $allCategories = TripPriceCategory::where('agency_id', userAgency('id'))
+            ->get(['id', 'slug'])
+            ->keyBy('slug');
+
+        // Get existing packages for this trip
+        $existingPackages = $trip->packages()->get(['id', 'slug']);
+
+        foreach ($request['packages'] as $packageData) {
+            $packageSlug = $packageData['general']['slug'] ?? null;
+
+            if (!$packageSlug) {
+                continue;
+            }
+
+            // Find the existing package
+            $existingPackage = $existingPackages->where('slug', $packageSlug)->first();
+
+            if (!$existingPackage) {
+                continue;
+            }
+
+            // Get categories for this specific package from request
+            $packageCategoryIds = [];
+            if (isset($packageData['priceCategories'])) {
+                foreach ($packageData['priceCategories'] as $category) {
+                    if (isset($allCategories[$category['key']])) {
+                        $packageCategoryIds[] = $allCategories[$category['key']]->id;
+                    }
+                }
+            }
+
+            if (empty($packageCategoryIds)) {
+                // If no categories in this package, delete all TripDatePrice records for this package
+                $tripDatePriceIdsToDelete = TripDatePrice::whereIn('trip_date_id', $tripDateIds)
+                    ->where('trip_package_id', $existingPackage->id)
+                    ->pluck('id')
+                    ->toArray();
+            } else {
+                // Delete TripDatePrice records for this package that have categories not in the new list
+                $tripDatePriceIdsToDelete = TripDatePrice::whereIn('trip_date_id', $tripDateIds)
+                    ->where('trip_package_id', $existingPackage->id)
+                    ->whereNotIn('trip_price_category_id', $packageCategoryIds)
+                    ->pluck('id')
+                    ->toArray();
+            }
+
+            if (!empty($tripDatePriceIdsToDelete)) {
+                // Delete group discounts for the date prices being removed
+                TripGroupDiscount::where('discountable_type', TripDatePrice::class)
+                    ->whereIn('discountable_id', $tripDatePriceIdsToDelete)
+                    ->delete();
+
+                // Delete the TripDatePrice records
+                TripDatePrice::whereIn('id', $tripDatePriceIdsToDelete)->delete();
+            }
         }
     }
 }

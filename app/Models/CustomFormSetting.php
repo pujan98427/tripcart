@@ -20,6 +20,10 @@ class CustomFormSetting extends Model
         'confirmation_message',
     ];
 
+    protected $casts = [
+        'admin_notification_to_address' => 'array',
+    ];
+    
     public function customForm()
     {
         return $this->belongsTo(CustomForm::class);

@@ -20,6 +20,8 @@ import "vue-select/dist/vue-select.css";
 import { storeToRefs } from "pinia";
 import ValidationError from "@/components/ValidationError.vue";
 import { useEventBus } from "@/eventBus";
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import draggable from "vuedraggable";
 import DragSvg from "@/svgs/DragSvg.vue";
@@ -133,19 +135,18 @@ onMounted(async () => {
             selectExtraServices.value.map((data) => data.slug),
         );
     }
-    onEvent("tripChangeEventHandler", (data) => {
+    onEvent("tripChangeEventHandler", async (data) => {
         if (data.component == "TripExtraServiceSetting") {
-            createTripExtraService({ ...data, is_toster: true });
+            await safeTripSave(createTripExtraService, useTrip, "TripExtraServiceSetting", data);
         }
     });
 });
 
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        createTripExtraService({ is_toster: false });
+        await safeTripSave(createTripExtraService, useTrip, "TripExtraServiceSetting", { is_toster: false });
     }
-    useTrip.$resetLoading();
 });
 
 const emits = defineEmits<{
@@ -193,10 +194,12 @@ const getCurrencies = async () => {
 
 const fetchTripExtraService = async () => {
     try {
-        const response = await getTripExtraService(routeSlug.value);
-        selectExtraServices.value = response.data.data.extraServices.map(
-            (data) => ({ label: data.title, slug: data.slug }),
-        );
+        await withDataLoading(async () => {
+            const response = await getTripExtraService(routeSlug.value);
+            selectExtraServices.value = response.data.data.extraServices.map(
+                (data) => ({ label: data.title, slug: data.slug }),
+            );
+        }, useTrip);
     } catch (error) {
         console.log(error);
     }
@@ -208,11 +211,13 @@ const fetchTripExtraService = async () => {
 
 const fetchExtraService = async () => {
     try {
-        const response = await getExtraServiceByParent();
-        extraService.value = response.data.data.extraServices.map((data) => ({
-            label: data.title,
-            slug: data.slug,
-        }));
+        await withDataLoading(async () => {
+            const response = await getExtraServiceByParent();
+            extraService.value = response.data.data.extraServices.map((data) => ({
+                label: data.title,
+                slug: data.slug,
+            }));
+        }, useTrip);
     } catch (error) {
         console.log(error);
     }
@@ -538,6 +543,15 @@ const arrangeItemServices = async (event: any): void => {
 };
 </script>
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div>
         <div class="flex items-center justify-between">
             <h2 class="text-3xl text-base-90">Add-ons</h2>

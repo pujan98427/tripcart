@@ -40,13 +40,14 @@ import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import TripDatePackage from "./TripDatePackage.vue";
 import moment from "moment";
+import { withDataLoading, safeTripSave } from "@/utils/tripDataLoader";
+import TripLoader from "@/components/TripLoader.vue";
 
 const useAuth = useAuthStore();
 const packageStore = usePackageStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref("");
-const isDataLoading = ref(false);
 const showDeleteModal = ref(false);
 const currentIndex = ref(null);
 const deleteId = ref(null);
@@ -392,7 +393,6 @@ async function saveDate(payload: any): void {
             toast.error("Unable to save trip date");
         }
     } finally {
-        useTrip.$resetLoading();
         if (showToast && !isCatchError) {
             emitEvent("tripSavedEventHandler");
         }
@@ -503,16 +503,18 @@ function warningIfRepeatDateExceeds(
 
 async function fetchDates() {
     try {
-        const response = await getTripDate(useTrip.getOldSlug);
-        dates.value = reformTripDates(response.data?.data);
+        await withDataLoading(async () => {
+            const response = await getTripDate(useTrip.getOldSlug);
+            dates.value = reformTripDates(response.data?.data);
 
-        // Initialize navigation state for all dates to "General"
-        dates.value.forEach((_, index) => {
-            dateNavigations.value[index] = {
-                label: "General",
-                key: "general",
-            };
-        });
+            // Initialize navigation state for all dates to "General"
+            dates.value.forEach((_, index) => {
+                dateNavigations.value[index] = {
+                    label: "General",
+                    key: "general",
+                };
+            });
+        }, useTrip);
     } catch (error) {
         toast.error("Unable to fetch the trip dates");
     }
@@ -540,20 +542,19 @@ onMounted(async () => {
         }
     }
 
-    onEvent("tripChangeEventHandler", (data) => {
+    onEvent("tripChangeEventHandler", async (data) => {
         if (data.component == "TripDateSetting") {
-            saveDate({ ...data, is_toster: true });
+            await safeTripSave(saveDate, useTrip, "TripDateSetting", { ...data });
             saveBlockDates();
         }
     });
 });
-onUnmounted(() => {
+onUnmounted(async () => {
     offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        saveDate({ is_toster: false });
+        await safeTripSave(saveDate, useTrip, "TripDateSetting", { is_toster: false });
         saveBlockDates();
     }
-    useTrip.$resetLoading();
 });
 async function fetchPriceCategory() {
     try {
@@ -849,7 +850,6 @@ function removeBlockDateFromList(index: string | number) {
  * Fetch block dates
  */
 async function fetchBlockDates() {
-    isDataLoading.value = true;
     try {
         const response = await getBlockDates(generalTrip.value.slug);
         if (response) {
@@ -857,9 +857,7 @@ async function fetchBlockDates() {
         }
     } catch (e) {
         toast.error("Error fetching block dates");
-    } finally {
-        isDataLoading.value = false;
-    }
+    } 
 }
 
 /**
@@ -883,7 +881,6 @@ async function saveBlockDates() {
  * Confirm delete
  */
 async function confirmDelete() {
-    isDataLoading.value = true;
     // Delete the unsaved block date as the identifier is null
     if (!deleteId.value) {
         blockDates.value = blockDates.value.filter(
@@ -891,7 +888,6 @@ async function confirmDelete() {
         );
         deleteId.value = null;
         showDeleteModal.value = false;
-        isDataLoading.value = false;
         toast.success("Block date deleted successfully");
         return;
     }
@@ -908,7 +904,6 @@ async function confirmDelete() {
     } finally {
         showDeleteModal.value = false;
         deleteId.value = null;
-        isDataLoading.value = false;
     }
 }
 const dayNight = ref([
@@ -924,6 +919,15 @@ const dayNight = ref([
 </script>
 
 <template>
+    <!-- Trip Loader Component -->
+    <TripLoader
+        :data-loading="tripCheckerStack.data_loading"
+        :draft-loading="tripCheckerStack.draft_loading"
+        :save-loading="tripCheckerStack.save_loading"
+        :show-overlay="true"
+        :show-inline="true"
+    />
+    
     <div class="">
         <div class="">
             <div class="space-y-6">
@@ -1928,12 +1932,8 @@ const dayNight = ref([
                             />
                         </div>
                     </div>
-                    <template v-if="isDataLoading">
-                        <div class="mt-5">
-                            <ArticleLoader :editor="true" />
-                        </div>
-                    </template>
-                    <template v-else>
+               
+                    <template >
                         <div class="space-y-6 mt-5">
                             <div
                                 class="flex items-start gap-4"

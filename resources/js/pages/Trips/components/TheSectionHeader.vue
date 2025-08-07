@@ -104,7 +104,6 @@ async function savedAsPublished() {
             return;
         }
         tripCheckerStack.value.is_published = true;
-        tripCheckerStack.value.save_loading = true;
         emitEvent("save-focus-keyword");
         emitEvent("tripChangeEventHandler", {
             component: props.currentComponent?.__name ?? "",
@@ -123,7 +122,6 @@ async function savedAsDraft() {
             return;
         }
         tripCheckerStack.value.is_published = false;
-        tripCheckerStack.value.draft_loading = true;
         emitEvent("save-focus-keyword");
         emitEvent("tripChangeEventHandler", {
             component: props.currentComponent?.__name ?? "",
