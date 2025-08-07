@@ -14,6 +14,7 @@ return new class extends Migration
     {
         Schema::create('webhook_events', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('agency_id')->constrained('agencies')->cascadeOnDelete();
             $table->foreignId('webhook_id')->constrained('webhooks')->cascadeOnDelete();
             $table->string('event')->comment('e.g., booking.created');
             $table->morphs('eventable');
