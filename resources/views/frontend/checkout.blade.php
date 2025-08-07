@@ -216,7 +216,7 @@
                                                             {{-- TODO: Replace with the value from "Plan Name" --}}
                                                             Plan {{ $i }}
                                                         </label>
-                                                        <button type="button" class="group text-tc_sm text-[rgb(var(--primary-color-100))] flex items-center gap-1.5" x-on:click="showDetails = !showDetails">
+                                                        <button type="button" class="group text-tc_xs text-[rgb(var(--primary-color-100))] flex items-center gap-1.5" x-on:click="showDetails = !showDetails">
                                                             {{-- TODO: Replace with the value from "View Details Button Label" --}}
                                                             <span class="underline underline-offset-4 group-hover:underline-offset-[6px] transition-all duration-300 ease-in-out">View Details</span>
                                                             <span class="text-[rgb(var(--primary-color-100))] toggle-button transition duration-300 ease-in-out" :class="showDetails ? 'rotate-0' : 'rotate-180'">
