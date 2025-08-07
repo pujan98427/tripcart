@@ -188,7 +188,7 @@ class BulkImportRedirectionService
 
                 $filtered = [];
                 foreach ($segments as $segment) {
-                    if (end($filtered) !== $segment) {
+                    if (!in_array($segment, $filtered)) {
                         $filtered[] = $segment;
                     }
                 }
