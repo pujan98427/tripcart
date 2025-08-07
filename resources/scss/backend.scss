@@ -268,7 +268,9 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .dp__input {
     min-height: 44px;
 }
-
+.vs__search.vs--open  .vs__search {
+    width:auto!important;
+}
 .vs__selected {
     --vs-border-radius: 4px;
     --vs-selected-bg: #eff1f5;
