@@ -35,6 +35,7 @@ import PreviewLink from "@/components/PreviewLink.vue";
 import SeoAnalyzer from "../PageSeoSetting/SeoAnalyzer.vue";
 import { getAllTools } from "@/editorjs/editorTools.ts";
 import Editor from "@/components/Editor.vue";
+import { ESLint } from "eslint";
 
 const router = useRouter();
 const editTitle = ref(false);
@@ -43,6 +44,8 @@ const route = useRoute();
 const btnText = ref("Publish");
 const createMode = ref(true);
 const loaded = ref(false);
+const submitting = ref(false);
+const draftSubmit = ref(false);
 const toast = createToaster();
 const seoData = ref<Array<any>>([]);
 const accountStore = useAccountStore();
@@ -270,6 +273,11 @@ const fetchPost = async (slug: string): void => {
 
 const createPost = async (): void => {
     try {
+        if (formData.value.published) {
+            submitting.value = true;
+        }else{
+            draftSubmit.value = true;
+        }
         if (typeof formData.value.description !== "string") {
             formData.value.description = JSON.stringify(
                 formData.value.description,
@@ -296,11 +304,19 @@ const createPost = async (): void => {
         if (error.response?.status === 422) {
             validationErrors.value = error.response.data.errors;
         }
+    } finally {
+        submitting.value = false;
+        draftSubmit.value = false;
     }
 };
 
 const updatePost = async () => {
     try {
+        if (formData.value.published) {
+            submitting.value = true;
+        }else{
+            draftSubmit.value = true;
+        }
         if (typeof formData.value.description !== "string") {
             formData.value.description = JSON.stringify(
                 formData.value.description,
@@ -329,6 +345,9 @@ const updatePost = async () => {
         }, 10000);
     } catch (error) {
         validationErrors.value = error.response.data.errors;
+    } finally {
+        submitting.value = false;
+        draftSubmit.value = false;
     }
 };
 
@@ -440,6 +459,8 @@ const removeSeoSelectedImage = (socialType) => {
                 @toggleImageModalPost="toggleImageModalPost"
                 @removeImageFromGallery="removeImageFromGallery"
                 @toggleCategoryModalPost="toggleCategoryModal"
+                :loading="submitting"
+                :draftSubmit="draftSubmit"
             />
             <main>
                 <section>
