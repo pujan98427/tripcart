@@ -9,6 +9,7 @@ import {
   deleteApiKey as deleteApiKeyService,
   generateApiSecret as generateApiSecretService,
   generateApiKeyAndSecret as generateApiKeyAndSecretService,
+  changeApiKeyStatus as changeApiKeyStatusService,
 } from "@/services/access-credentials";
 import { useAuthStore } from "@/store/useAuthStore";
 export const useAccessCredential = defineStore("accessCredential", () => {
@@ -23,6 +24,7 @@ const loadingEffect = ref({
   deleteApiKey: false,
   fetchApiKeys: false,
   fetchAccessTypeLists: false,
+  toggleApiKeyStatus: false,
 });
 const apiKeys = ref<Array<any>>([]);
 const selectedApiKey = ref<any>(null);
@@ -256,6 +258,19 @@ async function fetchAccessTypeListsData() {
   }
 }
 
+async function toggleApiKeyStatus(apiKey: any) {
+  loadingEffect.value.toggleApiKeyStatus = true;
+  try {
+    await changeApiKeyStatusService(apiKey.uuid, { is_active: apiKey.is_active });
+    toast.success(apiKey.is_active ? "API Key activated successfully." : "API Key deactivated successfully.");
+  } catch (error) {
+    console.error("Error updating API key status:", error);
+    toast.error("Failed to update API key status.");
+  } finally {
+    loadingEffect.value.toggleApiKeyStatus = false;
+  }
+}
+
 onMounted(async () => {
   await fetchAccessTypeListsData();
   await fetchApiKeysList();
@@ -284,6 +299,7 @@ return {
     handleSaveApiKey,
     isAllSelected,
     toggleEventCategory,
+    toggleApiKeyStatus,
     toggleEvent,
     authStore
 };

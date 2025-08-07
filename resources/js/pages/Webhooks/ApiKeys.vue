@@ -44,6 +44,7 @@ const {
     cancelDelete,
     toggleEventCategory,
     toggleEvent,
+    toggleApiKeyStatus,
 } = store;
 </script>
 
@@ -118,9 +119,8 @@ const {
                                 </th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody v-if="apiKeys?.length">
                             <tr
-                                v-if="apiKeys.length > 0"
                                 v-for="(apiKey, index) in apiKeys"
                                 :key="apiKey.uuid"
                                 class="odd:bg-base-150 rounded-2xl border-b  even:bg-base-10 border-base-20 last:border-b-0"
@@ -142,7 +142,9 @@ const {
                                 </td>
                                 <td class="px-6 py-4 text-center">
                                   
-                                    <SwitchToggle v-model="apiKey.is_active" />
+                                    <SwitchToggle v-model="apiKey.is_active" :disabled="loadingEffect.toggleApiKeyStatus" @update:model-value="
+                                            toggleApiKeyStatus(apiKey)
+                                        "/>
                               
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-center">

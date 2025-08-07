@@ -107,16 +107,20 @@ class WebhookController extends BaseApiController
     public function update(WebhookRequest $request, $code): JsonResponse
     {
         try {
+            $data = [
+                'url'         => $request->get('url'),
+                'access_type' => $request->get('access_type', []),
+                'is_active'   => $request->get('is_active'),
+            ];
+            if ($request->filled('is_active') && filter_var($request->get('is_active'), FILTER_VALIDATE_BOOLEAN)) {
+                $data['error_count'] = 0;
+            }
             $webhook = Webhook::updateOrCreate(
                 [
                     'agency_id' => $this->userAgencyId(),
                     'id'        => decode($code),
                 ],
-                [
-                    'url'         => $request->get('url'),
-                    'access_type' => $request->get('access_type', []),
-                    'is_active'   => $request->get('is_active'),
-                ]
+                $data
             );
             return $this->successResponse(new WebhookResource($webhook), 'Webhook updated successfully.');
         } catch (\Throwable $e) {
@@ -145,7 +149,13 @@ class WebhookController extends BaseApiController
                 ? filter_var(request()->get('is_active'), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE)
                 : !$webhook->is_active;
 
-            $webhook->update(['is_active' => $isActive]);
+            $data = ['is_active' => $isActive];
+
+            if ($isActive === true) {
+                $data['error_count'] = 0;
+            }
+
+            $webhook->update($data);
 
             return $this->successResponse(
                 new WebhookResource($webhook),
