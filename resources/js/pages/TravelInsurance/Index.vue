@@ -566,9 +566,9 @@ onMounted(async () => {
                                 </div>
                             </div>
                         </div>
-                        <div class="small-v-scroll overflow-x-auto overflow-y-hidden">
+                        <div class="small-v-scroll max-[1280px]:overflow-x-auto max-[1280px]:overflow-y-hidden">
                             <div
-                                class="min-w-[960px] rounded-2xl border border-base-20 p-1.5"
+                                class="min-w-[860px] rounded-2xl border border-base-20 p-1.5"
                             >
                                 <div class="rounded-xl bg-base-20 px-6 py-4">
                                     <h2 class="text-xl text-base-90">
@@ -594,7 +594,7 @@ onMounted(async () => {
                                                     <HelpToolSvg />
                                                     <ToolTip
                                                         class="!z-[99999]"
-                                                        :centerMode="true"
+                                                        :rightMode="false"
                                                         :bottomMode="true"
                                                     >
                                                         Set the title for the
