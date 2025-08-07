@@ -21,11 +21,10 @@ class WebhookDispatcher
      * @param array $payload
      * @return void
      */
-    public static function dispatch(array $webhooks = [], string $event, Model $eventable, array $payload = []): void
+    public static function dispatch($webhooks, string $event, Model $eventable, array $payload = []): void
     {
         try {
             $payload = empty($payload) ? self::buildPayload($event, $eventable) : $payload;
-
             foreach ($webhooks as $webhook) {
                 $rateLimitKey = "webhook:{$webhook->agency_id}";
                 $rateLimit = config('webhooks.rate_limit', 60);
