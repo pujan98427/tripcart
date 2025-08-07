@@ -31,7 +31,7 @@ class CreateCouponRequest extends FormRequest
                 }
             }],
             'value_type' => 'required',
-            'start_date' => 'required',
+            'start_date' => 'nullable',
             'end_date' => 'nullable',
         ];
     }
