@@ -131,7 +131,7 @@
 
                     {{-- TODO: Check if Travel Insurance is enabled --}}
                     @if (true)
-                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]" x-data="{ answer: 'yes' }" x-cloak>
                         <div class="inline-flex items-start gap-4">
                             <span
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
@@ -161,7 +161,7 @@
                                         <div
                                             class="relative flex items-center rounded-full cursor-pointer">
                                             <input type="radio" id="travel_insurance_yes" name="travel_insurance" value="yes"
-                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
+                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" x-model="answer" />
                                             <span
                                                 class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                                         </div>
@@ -176,7 +176,7 @@
                                         <div
                                             class="relative flex items-center rounded-full cursor-pointer">
                                             <input type="radio" id="travel_insurance_no" name="travel_insurance" value="no"
-                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
+                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" x-model="answer" />
                                             <span
                                                 class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                                         </div>
@@ -192,7 +192,15 @@
                         @endif
                         {{-- TODO: Check if Travel Insurance length --}}
                         @if (true)
-                            <div class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3">
+                            <div 
+                                class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3" 
+                                x-show="answer === 'yes'"
+                                x-transition:enter="transition ease-out duration-300"
+                                x-transition:enter-start="opacity-0 transform scale-90"
+                                x-transition:enter-end="opacity-100 transform scale-100"
+                                x-transition:leave="transition ease-in duration-300"
+                                x-transition:leave-start="opacity-100 transform scale-100"
+                                x-transition:leave-end="opacity-0 transform scale-90">
                                 {{-- TODO: Replace with the value from "Travel Insurance Plans Title" --}}
                                 <p class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"> Choose Your Travel Insurance Plan <span class="text-alert-red">*</span></p>
                                 <div class="space-y-6">
@@ -247,11 +255,11 @@
                                             <div class="bg-white rounded-lg border border-[rgb(var(--primary-color-20))] p-6" 
                                                 x-show="showDetails"
                                                 x-transition:enter="transition ease-out duration-300"
-                                                x-transition:enter-start="opacity-0 transform scale-95"
+                                                x-transition:enter-start="opacity-0 transform scale-90"
                                                 x-transition:enter-end="opacity-100 transform scale-100"
-                                                x-transition:leave="transition ease-in duration-200"
+                                                x-transition:leave="transition ease-in duration-300"
                                                 x-transition:leave-start="opacity-100 transform scale-100"
-                                                x-transition:leave-end="opacity-0 transform scale-95">
+                                                x-transition:leave-end="opacity-0 transform scale-90">
                                                 <div class="flex items-center justify-between">
                                                     {{--<x-editor-description :content="Plan {{ $i }} Details" />--}}
                                                     <span class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">Plan {{ $i }} Details</span>
