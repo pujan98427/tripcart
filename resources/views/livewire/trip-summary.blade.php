@@ -2,7 +2,9 @@
     :class="{
         '  md:flex-[0_0_380px] md:h-full  hidden lg:block ': tripType === 'desktop',
         '': !(tripType === 'desktop')
-    }">
+    }"
+    x-on:livewire:loading="$dispatch('trip-summary-loading')"
+    x-on:livewire:loading-finished="$dispatch('trip-summary-loading-finished')">
     <div class="bg-[rgb(var(--white-color))] shadow-6 py-4  border border-[rgb(var(--base-color-30))] rounded-2xl"
         x-data="{ tourInfo: true }" x-cloak>
         <div class="flex px-6 items-center justify-between filter-toggle cursor-pointer"
@@ -203,7 +205,6 @@
                                     </div>
                                 </div>
                                 <button class="text-alert-red hover:opacity-80 p-1 close-btn" href="#"
-                                    onclick="if(window.updateAlpineState) window.updateAlpineState(true);"
                                     wire:click="removeCoupon,coupon=false ">
                                     <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -231,7 +232,6 @@
                                         wire:model="couponCode" />
                                     <button
                                         class="text-tc_sm coupon-btn text-[rgb(var(--primary-color-100))] leading-6 font-medium px-3.5 py-3 absolute right-0 top-1/2 transform -translate-y-1/2 underline-offset-2 hover:underline hover:underline-offset-4 transition-all duration-300"
-                                        onclick="if(window.updateAlpineState) window.updateAlpineState(true);"
                                         wire:click="applyDiscountCoupon" x-click>Apply</button>
                                 </div>
     
