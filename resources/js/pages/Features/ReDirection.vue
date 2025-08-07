@@ -556,7 +556,7 @@ async function saveAllRedirections() {
                                                                 redirect.from
                                                             "
                                                             target="_blank"
-                                                            class="hover:text-primary-100 cursor-pointer"
+                                                            class="hover:text-primary-100 break-word cursor-pointer"
                                                         >
                                                             {{ redirect.from }}
                                                         </a>
@@ -567,7 +567,7 @@ async function saveAllRedirections() {
                                                     <a
                                                         :href="redirect.to"
                                                         target="_blank"
-                                                        class="hover:text-primary-100 cursor-pointer"
+                                                        class="hover:text-primary-100 cursor-pointer break-word"
                                                     >
                                                         {{ redirect.to }}
                                                     </a>

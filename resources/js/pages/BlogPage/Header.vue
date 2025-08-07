@@ -103,6 +103,7 @@ const props = defineProps<{
     pageUrl?: string;
     pages?: [];
     loading: false;
+    draftLoading: false;
 }>();
 
 const publishedOn = ref(props.formData.published_on??new Date());
@@ -165,14 +166,17 @@ const updatePublishedOn = (date: string) => {
             </button>
             <Button
                 :primaryOutline="true"
+                :loading="draftLoading"
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 @click="submit(false)"
+                :disabled="draftLoading"
                 >Draft</Button
             >
             <Button
                 :loading="loading"
                 classes="py-[11px]  inline-flex   px-6  text-sm"
                 @click="submit(true)"
+                :disabled="loading"
             >
                 {{ formData.published ? btnText : "Publish" }}
             </Button>
