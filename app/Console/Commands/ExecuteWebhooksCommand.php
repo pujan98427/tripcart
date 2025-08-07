@@ -90,7 +90,11 @@ class ExecuteWebhooksCommand extends Command
         }
 
         foreach ($webhookEvents as $webhookEvent) {
-            $this->executeWebhookEvent($webhookEvent);
+            if ($webhookEvent instanceof WebhookEvent) {
+                $this->executeWebhookEvent($webhookEvent);
+            } else {
+                Log::warning("Expected instance of WebhookEvent, got " . (is_object($webhookEvent) ? get_class($webhookEvent) : gettype($webhookEvent)));
+            }
         }
 
         $msg = "Webhooks execution for agency ID: {$agencyId} completed.";
