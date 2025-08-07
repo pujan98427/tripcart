@@ -233,12 +233,12 @@
                                                         Plan {{ $i }} Short Description (Comprehensive plan with high medical cover, cancellations, and adventure sports coverage.)
                                                     </p>
                                                 </div>
-                                                <div class="space-y-1.5 min-w-0 text-right text-[rgb(var(--base-color-60))] text-tc_xs">
+                                                <div class="space-y-1.5 min-w-0 text-right text-[rgb(var(--base-color-60))]">
                                                     <span class="block">
-                                                        <span class="text-tc_lg font-semibold text-[rgb(var(--base-color-100))]">$350</span>
-                                                        / {{ translation('traveler') }}
+                                                        <span class="text-tc_xl font-semibold text-[rgb(var(--base-color-100))]">$350</span>
+                                                        <span class="text-tc_xs">/ {{ translation('traveler') }}</span>
                                                     </span>
-                                                    <span class="font-medium block">
+                                                    <span class="font-medium block text-tc_xs">
                                                         {{-- TODO: Replace with the value from "Plan Per Day" --}}
                                                         ($93.75 per day)
                                                     </span>
