@@ -40,13 +40,15 @@ const fetchBookingLink = async () => {
     try {
         await withDataLoading(async () => {
             const response = await getCustomBookingLink(route.params.slug as string);
-            if (response.data.data) {
-                tripCustomBookingLink.value = response.data.data.enabled;
+            if (response.data?.data) {
+                console.log('main response.data?.data', response.data?.data);
+                tripCustomBookingLink.value = response.data?.data?.enabled ?? false;
+                console.log('main tripCustomBookingLink.value', tripCustomBookingLink.value);
                 // if(tripCustomBookingLink.value){
-                    bookingLinkType.value = response.data.data.type;
-                    bookingLink.value = response.data.data.link || '';
-                    openInNewTab.value = response.data.data.open_in_new_tab ?? true;
-                    htmlCode.value = response.data.data.html_code || '';
+                    bookingLinkType.value = response.data?.data?.type ?? 'external_link';
+                    bookingLink.value = response.data?.data?.link || '';
+                    openInNewTab.value = response.data?.data?.open_in_new_tab ?? true;
+                    htmlCode.value = response.data?.data?.html_code || '';
                 // }
             }
         }, tripStore);
