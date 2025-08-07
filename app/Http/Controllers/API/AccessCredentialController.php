@@ -211,4 +211,36 @@ class AccessCredentialController extends BaseApiController
             );
         }
     }
+
+    public function changeStatus(string $uuid): JsonResponse
+    {
+        try {
+            $accessCredential = AccessCredential::where('agency_id', $this->userAgencyId())
+                ->where('uuid', $uuid)
+                ->first();
+
+            if (!$accessCredential) {
+                return $this->errorResponse(
+                    'Access credential not found.',
+                    $this->errorCode(new \Exception('Access credential not found.'))
+                );
+            }
+
+            $isActive = request()->has('is_active')
+                ? filter_var(request()->get('is_active'), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE)
+                : !$accessCredential->is_active;
+
+            $accessCredential->update(['is_active' => $isActive]);
+
+            return $this->successResponse(
+                new AccessCredentialResource($accessCredential),
+                'Access credential status changed successfully.'
+            );
+        } catch (\Throwable $e) {
+            return $this->errorResponse(
+                'Failed to change access credential status.',
+                $this->errorCode($e)
+            );
+        }
+    }
 }

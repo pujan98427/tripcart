@@ -702,6 +702,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::post('/', [AccessCredentialController::class, 'store']);
         Route::patch('/{uuid}', [AccessCredentialController::class, 'update']);
         Route::delete('/{uuid}', [AccessCredentialController::class, 'destroy']);
+        Route::patch('/{uuid}/change-status', [AccessCredentialController::class, 'changeStatus']);
     });
     Route::prefix('webhooks')->group(function () {
         Route::get('/access-type-lists', [WebhookController::class, 'accessTypeLists']);

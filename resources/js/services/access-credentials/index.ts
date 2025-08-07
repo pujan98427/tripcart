@@ -55,3 +55,6 @@ export async function getApiKey(uuid) {
     return Api().get(`/api-access-credentials/${uuid}`);
 }
 
+export async function changeApiKeyStatus(uuid, formData) {
+    return Api().patch(`/api-access-credentials/${uuid}/change-status`, formData);
+}
