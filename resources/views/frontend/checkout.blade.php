@@ -200,7 +200,7 @@
                                         <div class="[&:not(:last-child)]:pb-6 [&:not(:last-child)]:border-b border-[rgb(var(--primary-color-20))] first:pt-3 last:pb-3 space-y-6 lg:space-y-3"
                                         x-data="{ showDetails: false }" x-cloak
                                         >
-                                            <div class="flex items-center justify-between flex-wrap gap-y-4">
+                                            <div class="flex items-start justify-between flex-wrap gap-y-4">
                                                 <div class="space-y-3 max-w-[532px] w-full lg:space-y-1">
                                                     <div class="inline-flex gap-3 items-center flex-wrap">
                                                         <div
