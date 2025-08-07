@@ -50,6 +50,29 @@ class ExecuteWebhooksCommand extends Command
     }
 
     /**
+     * Get the common query for fetching webhook events.
+     *
+     * @param int|null $agencyId
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    private function webhookEventsQuery($agencyId = null)
+    {
+        $query = WebhookEvent::query()
+            ->where('status', '!=', 'sent')
+            ->whereHas('webhook', function ($query) {
+                $query->where('is_active', true);
+            })
+            ->orderBy('created_at', 'asc')
+            ->limit(5);
+
+        if ($agencyId) {
+            $query->where('agency_id', $agencyId);
+        }
+
+        return $query;
+    }
+
+    /**
      * Execute webhooks for a specific agency.
      *
      * @param int $agencyId
@@ -57,12 +80,7 @@ class ExecuteWebhooksCommand extends Command
      */
     private function executeWebhooksForAgency($agencyId): void
     {
-        $webhookEvents = WebhookEvent::where('agency_id', $agencyId)
-            ->where('status', '!=', 'sent')
-            ->whereHas('webhook', function ($query) {
-                $query->where('is_active', true);
-            })
-            ->get();
+        $webhookEvents = $this->webhookEventsQuery($agencyId)->get();
 
         if ($webhookEvents->isEmpty()) {
             $msg = "No webhook events found for agency ID: {$agencyId}";
@@ -87,11 +105,7 @@ class ExecuteWebhooksCommand extends Command
      */
     private function executeWebhooksForAllAgencies(): void
     {
-        $webhookEvents = WebhookEvent::where('status', '!=', 'sent')
-            ->whereHas('webhook', function ($query) {
-                $query->where('is_active', true);
-            })
-            ->get();
+        $webhookEvents = $this->webhookEventsQuery()->get();
 
         if ($webhookEvents->isEmpty()) {
             $msg = "No webhook events found for any agency.";
