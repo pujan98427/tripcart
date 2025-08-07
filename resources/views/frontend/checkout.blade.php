@@ -253,6 +253,7 @@
                                                 x-transition:leave-start="opacity-100 transform scale-100"
                                                 x-transition:leave-end="opacity-0 transform scale-95">
                                                 <div class="flex items-center justify-between">
+                                                    {{--<x-editor-description :content="Plan {{ $i }} Details" />--}}
                                                     <span class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">Plan {{ $i }} Details</span>
                                                 </div>
                                             </div>
