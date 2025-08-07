@@ -151,7 +151,7 @@
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         {{-- TODO: Check if Travel Insurance is mandatory --}}
                         @if (true)
-                            <div class="flex items-center gap-3">
+                            <div class="flex items-center gap-3 flex-wrap">
                                 <span class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
                                     {{-- TODO: Replace with the value from "Question for Travel Insurance" --}}
                                     Do You Need Travel Insurance?
@@ -197,12 +197,12 @@
                                 <p class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"> Choose Your Travel Insurance Plan <span class="text-alert-red">*</span></p>
                                 <div class="space-y-6">
                                     @for ($i = 1; $i <= 3; $i++)
-                                        <div class="[&:not(:last-child)]:pb-6 [&:not(:last-child)]:border-b border-[rgb(var(--primary-color-20))] first:pt-3 last:pb-3 space-y-2"
+                                        <div class="[&:not(:last-child)]:pb-6 [&:not(:last-child)]:border-b border-[rgb(var(--primary-color-20))] first:pt-3 last:pb-3 space-y-6 lg:space-y-3"
                                         x-data="{ showDetails: false }" x-cloak
                                         >
-                                            <div class="flex items-center justify-between">
-                                                <div class="space-y-1 flex-shrink-0 max-w-[532px] w-full">
-                                                    <div class="inline-flex gap-3 items-center">
+                                            <div class="flex items-center justify-between flex-wrap gap-y-4">
+                                                <div class="space-y-3 max-w-[532px] w-full lg:space-y-1">
+                                                    <div class="inline-flex gap-3 items-center flex-wrap">
                                                         <div
                                                             class="relative flex items-center rounded-full cursor-pointer">
                                                             <input type="radio" id="travel_insurance_plan_{{ $i }}" name="travel_insurance_plan" value="no"
@@ -228,12 +228,12 @@
                                                             <span class="bg-alert-green/5 text-tc_xxs border border-alert-green text-alert-green rounded-2xl px-2 py-0.5">Recommended</span>
                                                         @endif
                                                     </div>
-                                                    <p class="text-tc_sm insurance-short-description leading-6 ml-8 text-[rgb(var(--base-color-90))]">
+                                                    <p class="text-tc_sm insurance-short-description leading-6 lg:ml-8 text-[rgb(var(--base-color-90))]">
                                                         {{-- TODO: Replace with the value from "Plan Short Description" --}}
-                                                        Plan {{ $i }} Short Description
+                                                        Plan {{ $i }} Short Description (Comprehensive plan with high medical cover, cancellations, and adventure sports coverage.)
                                                     </p>
                                                 </div>
-                                                <div class="space-y-1.5 flex-1 min-w-0 text-right text-[rgb(var(--base-color-60))] text-tc_xs">
+                                                <div class="space-y-1.5 min-w-0 text-right text-[rgb(var(--base-color-60))] text-tc_xs">
                                                     <span class="block">
                                                         <span class="text-tc_lg font-semibold text-[rgb(var(--base-color-100))]">$350</span>
                                                         / {{ translation('traveler') }}
