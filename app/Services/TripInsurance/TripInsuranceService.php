@@ -50,7 +50,7 @@ class TripInsuranceService
         }
 
         // Get affiliate link data
-        $affiliateLink = $trip->affiliateInsuranceLinks()->first();
+        $affiliateLink = $trip->affiliateInsuranceLink;
         if ($affiliateLink) {
             $tripInsuranceData['affiliateDescription'] = $affiliateLink->description ?? '';
             $tripInsuranceData['affiliateLabel'] = $affiliateLink->link_label ?? '';
@@ -146,7 +146,7 @@ class TripInsuranceService
                     'pricing_type' => $planData['pricingType'] ?? $originalPlan->pricing_type,
                     'price' => $planData['price'] ?? $originalPlan->price,
                     'coverage_details' => $this->formatCoverageDetails($planData['coverageDetails'] ?? []),
-                    'label' => $planData['label'] ?? $originalPlan->label,
+                    'label' => $planData['label'] ?? "",
                     'is_default' => $defaultInsurance == (string)$planData['id'],
                     'order' => $order,
                 ];

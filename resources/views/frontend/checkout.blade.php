@@ -129,9 +129,9 @@
                         @endif
                     </div>
 
-                    {{-- TODO: Check if Travel Insurance is enabled --}}
-                    @if (true)
-                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                    {{-- Insurance--}}
+                    @if ($insuranceData['show_insurance_section'] ?? false)
+                        <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <div class="inline-flex items-start gap-4">
                             <span
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
@@ -139,22 +139,18 @@
                             </span>
                             <div class="space-y-1">
                                 <h3 class="text-tc_xl ">
-                                    {{-- TODO: Replace with the value from "Section Title" --}}
-                                    Add Travel Insurance
+                                    {{ $insuranceData['travel_insurance']['section_title'] ?? '' }}
                                 </h3>
                                 <p class="text-tc_xs insurance-description leading-6">
-                                    {{-- TODO: Replace with description from database --}}
-                                    Would you like to add travel insurance to your booking?
+                                    <x-editor-description :content="$insuranceData['travel_insurance']['description'] ?? '' " />
                                 </p>
                             </div>
-                        </div> 
+                        </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
-                        {{-- TODO: Check if Travel Insurance is mandatory --}}
-                        @if (true)
+                        @if (!$insuranceData['mandatory_insurance'])
                             <div class="flex items-center gap-3 flex-wrap">
                                 <span class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
-                                    {{-- TODO: Replace with the value from "Question for Travel Insurance" --}}
-                                    Do You Need Travel Insurance?
+                                    {{ $insuranceData['travel_insurance']['question'] ?? 'Do you want to add travel insurance?' }}
                                 </span>
                                 <div class="flex items-center gap-6">
                                     <div class="inline-flex gap-2 items-center">
@@ -168,8 +164,7 @@
                                         <label
                                             class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize text-tc_sm"
                                             for="travel_insurance_yes">
-                                            {{-- TODO: Replace with the value from "Yes Label" --}}
-                                            Yes
+                                            {{ $insuranceData['travel_insurance']['yes_label'] ?? 'Yes' }}
                                         </label>
                                     </div>
                                     <div class="inline-flex gap-2 items-center">
@@ -183,88 +178,24 @@
                                         <label
                                             class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize text-tc_sm"
                                             for="travel_insurance_no">
-                                            {{-- TODO: Replace with the value from "No Label" --}}
-                                            No
+                                            {{ $insuranceData['travel_insurance']['no_label'] ?? 'No' }}
                                         </label>
                                     </div>
                                 </div>
                             </div>
                         @endif
-                        {{-- TODO: Check if Travel Insurance length --}}
-                        @if (true)
+                        @if (count($insuranceData["insurance_plans"]))
                             <div class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3">
-                                {{-- TODO: Replace with the value from "Travel Insurance Plans Title" --}}
-                                <p class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"> Choose Your Travel Insurance Plan <span class="text-alert-red">*</span></p>
-                                <div class="space-y-6">
-                                    @for ($i = 1; $i <= 3; $i++)
-                                        <div class="[&:not(:last-child)]:pb-6 [&:not(:last-child)]:border-b border-[rgb(var(--primary-color-20))] first:pt-3 last:pb-3 space-y-6 lg:space-y-3"
-                                        x-data="{ showDetails: false }" x-cloak
-                                        >
-                                            <div class="flex items-start justify-between flex-wrap gap-y-4">
-                                                <div class="space-y-3 max-w-[532px] w-full lg:space-y-1">
-                                                    <div class="inline-flex gap-3 items-center flex-wrap">
-                                                        <div
-                                                            class="relative flex items-center rounded-full cursor-pointer">
-                                                            <input type="radio" id="travel_insurance_plan_{{ $i }}" name="travel_insurance_plan" value="no"
-                                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
-                                                            <span
-                                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
-                                                        </div>
-                                                        <label
-                                                            class="text-[rgb(var(--base-color-100))] font-semibold cursor-pointer capitalize text-tc_sm"
-                                                            for="travel_insurance_plan_{{ $i }}">
-                                                            {{-- TODO: Replace with the value from "Plan Name" --}}
-                                                            Plan {{ $i }}
-                                                        </label>
-                                                        <button type="button" class="group text-tc_xs text-[rgb(var(--primary-color-100))] flex items-center gap-1.5" x-on:click="showDetails = !showDetails">
-                                                            {{-- TODO: Replace with the value from "View Details Button Label" --}}
-                                                            <span class="underline underline-offset-4 group-hover:underline-offset-[6px] transition-all duration-300 ease-in-out">View Details</span>
-                                                            <span class="text-[rgb(var(--primary-color-100))] toggle-button transition duration-300 ease-in-out" :class="showDetails ? 'rotate-0' : 'rotate-180'">
-                                                                <x-svgs.ChevronDownSvg />
-                                                            </span>
-                                                        </button>
-                                                        {{-- TODO: Check if Plan has a label--}}
-                                                        @if (true)
-                                                            <span class="bg-alert-green/5 text-tc_xxs border border-alert-green text-alert-green rounded-2xl px-2 py-0.5">Recommended</span>
-                                                        @endif
-                                                    </div>
-                                                    <p class="text-tc_sm insurance-short-description leading-6 lg:ml-8 text-[rgb(var(--base-color-90))]">
-                                                        {{-- TODO: Replace with the value from "Plan Short Description" --}}
-                                                        Plan {{ $i }} Short Description (Comprehensive plan with high medical cover, cancellations, and adventure sports coverage.)
-                                                    </p>
-                                                </div>
-                                                <div class="space-y-1.5 min-w-0 text-right text-[rgb(var(--base-color-60))]">
-                                                    <span class="block">
-                                                        <span class="text-tc_xl font-semibold text-[rgb(var(--base-color-100))]">$350</span>
-                                                        <span class="text-tc_xs">/ {{ translation('traveler') }}</span>
-                                                    </span>
-                                                    <span class="font-medium block text-tc_xs">
-                                                        {{-- TODO: Replace with the value from "Plan Per Day" --}}
-                                                        ($93.75 per day)
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div class="bg-white rounded-lg border border-[rgb(var(--primary-color-20))] p-6" 
-                                                x-show="showDetails"
-                                                x-transition:enter="transition ease-out duration-300"
-                                                x-transition:enter-start="opacity-0 transform scale-95"
-                                                x-transition:enter-end="opacity-100 transform scale-100"
-                                                x-transition:leave="transition ease-in duration-200"
-                                                x-transition:leave-start="opacity-100 transform scale-100"
-                                                x-transition:leave-end="opacity-0 transform scale-95">
-                                                <div class="flex items-center justify-between">
-                                                    {{--<x-editor-description :content="Plan {{ $i }} Details" />--}}
-                                                    <span class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">Plan {{ $i }} Details</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @endfor
-                                </div>
+                                <p class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                    {{ $insuranceData['travel_insurance']['insurance_plans_title'] ?? 'Choose Your Travel Insurance Plan' }}
+                                    <span class="text-alert-red">*</span>
+                                </p>
+                                <livewire:travel-insurance-plan :days="$insuranceData['trip_days']" :travelInsurance="$insuranceData['travel_insurance']" :insurancePlans="$insuranceData['insurance_plans']" :currency="$currency" :oldData="old()" :categories="$priceCategories" />
                             </div>
                         @endif
                     </div>
                     @endif
-                    
+
                     @if(\Agent::isMobile())
                     <div
                         class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
@@ -554,18 +485,18 @@
     @endif
     <script>
         let totalPrice = null;
-        
+
         // Helper function to safely update Alpine.js state and button
         window.updateAlpineState = function(calculationsInProgress) {
             // Update Alpine.js state
             let alpineUpdated = false;
-            
+
             // Try global reference first
             if (window.checkoutAlpineComponent) {
                 window.checkoutAlpineComponent.calculationsInProgress = calculationsInProgress;
                 alpineUpdated = true;
             }
-            
+
             // Fallback to DOM element
             if (!alpineUpdated) {
                 const element = document.getElementById('checkout-main');
@@ -574,7 +505,7 @@
                     alpineUpdated = true;
                 }
             }
-            
+
             // Manually update button disabled state
             if (window.paymentButton) {
                 window.paymentButton.disabled = calculationsInProgress;
@@ -586,15 +517,15 @@
 
                 }
             }
-            
+
             return alpineUpdated;
         }
-        
+
         // Disable button immediately when traveller count changes
         Livewire.on('update-traveller-count', function(type, id) {
             updateAlpineState(true);
         });
-        
+
         // Re-enable button when traveller count is updated in trip summary
         Livewire.on('traveller-count-updated-in-summary', function(id, count) {
             // Small delay to ensure UI has updated
@@ -602,7 +533,7 @@
                 updateAlpineState(false);
             }, 100);
         });
-        
+
         // Re-enable button when paying amount is calculated (fallback)
         Livewire.on('payingAmount', function(total) {
             totalPrice = total;
@@ -611,9 +542,9 @@
                 updateAlpineState(false);
             }
         });
-        
 
-        
+
+
         Livewire.on('payingAmount', function(total) {
             totalPrice = total;
         });
@@ -1009,12 +940,12 @@
             const observer = new MutationObserver(() => {
                 const coupon = document.getElementById('applied-coupon-code');
                 const alert = document.getElementById('coupon-alert-message');
-                
+
                 // Check if coupon is applied (has content)
                 const hasCoupon = coupon && coupon.textContent.trim() !== '';
                 // Check if there's an error message
                 const hasAlert = alert && alert.textContent.trim() !== '';
-                
+
                 if (hasCoupon || hasAlert) {
                     updateAlpineState(false); // Enable button when coupon is applied or error shown
                 } else {

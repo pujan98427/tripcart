@@ -352,4 +352,9 @@ class Agency extends Model
     {
         return $this->checkoutTravelerForm()->exists();
     }
+
+    public function travelInsurance()
+    {
+        return $this->hasOne(TravelInsurance::class);
+    }
 }

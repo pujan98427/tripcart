@@ -158,7 +158,8 @@ class TripSummary extends Component
     }
 
     #[On('initialized-successfully')]
-    public function initializedSuccessfully() {
+    public function initializedSuccessfully()
+    {
         $this->initialized = true;
     }
 
@@ -247,7 +248,7 @@ class TripSummary extends Component
         $this->dispatch('update-deposit-amount');
         $this->dispatch('update-full-payment-discount', 'full', $this->paymentGateway ?? null, true);
         $this->applyDiscountCoupon();
-        
+
         // Dispatch payingAmount event to re-enable the "Book Now" button after calculations
         $total = $this->actualSubTotal() - $this->fullPaymentDiscountValue - $this->couponDiscount + $this->travellerBookingFee();
         if ($this->partialPayment) {
@@ -344,9 +345,9 @@ class TripSummary extends Component
         } else {
             $this->dispatch('payingAmount', $total);
         }
-        
 
-        
+
+
         return $total;
     }
 
@@ -495,7 +496,7 @@ class TripSummary extends Component
         }
         if ($paymentOption === 'full' && !$this->partialPayment) {
             if ($this->fullPaymentDiscountApplied) {
-                if($this->fullPaymentDiscountValue !== $discount && $nextUpdate){
+                if ($this->fullPaymentDiscountValue !== $discount && $nextUpdate) {
                     $this->fullPaymentDiscountValue = $discount;
                     $this->fullPaymentDiscountPercent = $discountOnFullValue;
                     $this->fullPaymentDiscountApplied = true;
@@ -618,7 +619,7 @@ class TripSummary extends Component
     {
         $subTotal = 0;
         $subTotal = $this->travellerSubtotal + $this->extraServiceSubtotal + $this->tripRoomPriceTotal - $this->travellerDiscount;
-        if($showInFrontend){
+        if ($showInFrontend) {
             return $subTotal + $this->travellerBookingFee();
         }
         return $subTotal;
