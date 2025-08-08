@@ -142,7 +142,7 @@ class TripInsuranceService
                 $syncData[$originalPlan->id] = [
                     'title' => $originalPlan->title, // Keep original title
                     'slug' => $originalPlan->slug, // Keep original slug
-                    'short_description' => $planData['shortDescription'] ?? $originalPlan->short_description,
+                    'short_description' => $planData['shortDescription'],
                     'pricing_type' => $planData['pricingType'] ?? $originalPlan->pricing_type,
                     'price' => $planData['price'] ?? $originalPlan->price,
                     'coverage_details' => $this->formatCoverageDetails($planData['coverageDetails'] ?? []),

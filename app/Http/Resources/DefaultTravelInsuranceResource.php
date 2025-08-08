@@ -22,12 +22,12 @@ class DefaultTravelInsuranceResource extends JsonResource
                 'noLabel' => 'No',
                 'insurancePlansTitle' => 'Insurance Plans',
                 'viewDetailsButtonLabel' => 'View Details',
-                'displayPerDayPriceBreakdown' => false,
+                'displayPerDayPriceBreakdown' => true,
             ],
             'plans' => [],
             'pricingOptions' => [
                 ['label' => 'Fixed Per Person', 'value' => 'fixed'],
-                ['label' => 'Percentage of Trip Cost', 'value' => 'percentage'],
+                ['label' => 'Percentage of Tour Cost', 'value' => 'percentage'],
             ]
         ];
     }

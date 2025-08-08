@@ -110,6 +110,73 @@
                         </div>
                     @endif
 
+                    {{-- Insurance--}}
+                    @if ($insuranceData['show_insurance_section'] ?? false)
+                        <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                            <div class="inline-flex items-start gap-4">
+                            <span
+                                class="flex-shrink-0 bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                {{ $order++ }}
+                            </span>
+                                <div class="space-y-1">
+                                    <h3 class="text-tc_xl ">
+                                        {{ $insuranceData['travel_insurance']['section_title'] ?? '' }}
+                                    </h3>
+                                    <p class="text-tc_xs insurance-description leading-6">
+                                        <x-editor-description :content="$insuranceData['travel_insurance']['description'] ?? '' " />
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                            @if (!$insuranceData['mandatory_insurance'])
+                                <div class="flex items-center gap-3 flex-wrap">
+                                <span class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                    {{ $insuranceData['travel_insurance']['question'] ?? 'Do you want to add travel insurance?' }}
+                                </span>
+                                    <div class="flex items-center gap-6">
+                                        <div class="inline-flex gap-2 items-center">
+                                            <div
+                                                class="relative flex items-center rounded-full cursor-pointer">
+                                                <input type="radio" id="travel_insurance_yes" name="travel_insurance" value="yes"
+                                                       class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
+                                                <span
+                                                    class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                            </div>
+                                            <label
+                                                class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize text-tc_sm"
+                                                for="travel_insurance_yes">
+                                                {{ $insuranceData['travel_insurance']['yes_label'] ?? 'Yes' }}
+                                            </label>
+                                        </div>
+                                        <div class="inline-flex gap-2 items-center">
+                                            <div
+                                                class="relative flex items-center rounded-full cursor-pointer">
+                                                <input type="radio" id="travel_insurance_no" name="travel_insurance" value="no"
+                                                       class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
+                                                <span
+                                                    class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                            </div>
+                                            <label
+                                                class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize text-tc_sm"
+                                                for="travel_insurance_no">
+                                                {{ $insuranceData['travel_insurance']['no_label'] ?? 'No' }}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                            @if (count($insuranceData["insurance_plans"]))
+                                <div class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3">
+                                    <p class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                        {{ $insuranceData['travel_insurance']['insurance_plans_title'] ?? 'Choose Your Travel Insurance Plan' }}
+                                        <span class="text-alert-red">*</span>
+                                    </p>
+                                    <livewire:travel-insurance-plan :days="$insuranceData['trip_days']" :travelInsurance="$insuranceData['travel_insurance']" :insurancePlans="$insuranceData['insurance_plans']" :currency="$currency" :oldData="old()" :categories="$priceCategories" />
+                                </div>
+                            @endif
+                        </div>
+                    @endif
+
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
@@ -129,72 +196,6 @@
                         @endif
                     </div>
 
-                    {{-- Insurance--}}
-                    @if ($insuranceData['show_insurance_section'] ?? false)
-                        <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
-                        <div class="inline-flex items-start gap-4">
-                            <span
-                                class="flex-shrink-0 bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
-                                {{ $order++ }}
-                            </span>
-                            <div class="space-y-1">
-                                <h3 class="text-tc_xl ">
-                                    {{ $insuranceData['travel_insurance']['section_title'] ?? '' }}
-                                </h3>
-                                <p class="text-tc_xs insurance-description leading-6">
-                                    <x-editor-description :content="$insuranceData['travel_insurance']['description'] ?? '' " />
-                                </p>
-                            </div>
-                        </div>
-                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
-                        @if (!$insuranceData['mandatory_insurance'])
-                            <div class="flex items-center gap-3 flex-wrap">
-                                <span class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
-                                    {{ $insuranceData['travel_insurance']['question'] ?? 'Do you want to add travel insurance?' }}
-                                </span>
-                                <div class="flex items-center gap-6">
-                                    <div class="inline-flex gap-2 items-center">
-                                        <div
-                                            class="relative flex items-center rounded-full cursor-pointer">
-                                            <input type="radio" id="travel_insurance_yes" name="travel_insurance" value="yes"
-                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
-                                            <span
-                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
-                                        </div>
-                                        <label
-                                            class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize text-tc_sm"
-                                            for="travel_insurance_yes">
-                                            {{ $insuranceData['travel_insurance']['yes_label'] ?? 'Yes' }}
-                                        </label>
-                                    </div>
-                                    <div class="inline-flex gap-2 items-center">
-                                        <div
-                                            class="relative flex items-center rounded-full cursor-pointer">
-                                            <input type="radio" id="travel_insurance_no" name="travel_insurance" value="no"
-                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
-                                            <span
-                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
-                                        </div>
-                                        <label
-                                            class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize text-tc_sm"
-                                            for="travel_insurance_no">
-                                            {{ $insuranceData['travel_insurance']['no_label'] ?? 'No' }}
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
-                        @if (count($insuranceData["insurance_plans"]))
-                            <div class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3">
-                                <p class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
-                                    {{ $insuranceData['travel_insurance']['insurance_plans_title'] ?? 'Choose Your Travel Insurance Plan' }}
-                                    <span class="text-alert-red">*</span>
-                                </p>
-                                <livewire:travel-insurance-plan :days="$insuranceData['trip_days']" :travelInsurance="$insuranceData['travel_insurance']" :insurancePlans="$insuranceData['insurance_plans']" :currency="$currency" :oldData="old()" :categories="$priceCategories" />
-                            </div>
-                        @endif
-                    </div>
-                    @endif
 
                     @if(\Agent::isMobile())
                     <div
