@@ -115,12 +115,7 @@ async function createWebhook() {
   }
 }
 
-/**
- * Cancel webhook creation and navigate back.
- */
-function cancelCreation() {
-  router.push({ name: "webhooks" });
-}
+
 
 async function fetchAccessTypeLists() {
   loading.value.fetchAccessTypeLists = true;
@@ -241,16 +236,9 @@ onMounted(async () => {
                 :loading="loading.createWebhook"
                 classes="py-[11px] px-6"
               >
-                Create Webhook
+                Save
               </Button>
-              <Button
-                @click="cancelCreation"
-                classes="py-[11px] px-6"
-                type="button"
-                variant="secondary"
-              >
-                Cancel
-              </Button>
+             
             </div>
           </form>
         </div>
