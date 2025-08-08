@@ -77,6 +77,7 @@ class TripSummary extends Component
     public $selectedInsurancePlan = null;
     public $insuranceTotal = 0;
     public $insurancePricePerTraveler = 0;
+    public $selectedInsurancePlanName = '';
 
     public function mount(
         Trip $trip,
@@ -641,11 +642,12 @@ class TripSummary extends Component
      * Handle insurance plan selection
      */
     #[On('insurance-plan-selected')]
-    public function handleInsurancePlanSelected($planId, $insuranceTotal, $insurancePricePerTraveler)
+    public function handleInsurancePlanSelected($planId, $insuranceTotal, $insurancePricePerTraveler, $planName = '')
     {
         $this->selectedInsurancePlan = $planId;
         $this->insuranceTotal = $insuranceTotal;
         $this->insurancePricePerTraveler = $insurancePricePerTraveler;
+        $this->selectedInsurancePlanName = $planName;
 
         // Dispatch event to update deposit and payment calculations
         $this->dispatch('update-deposit-amount');
@@ -658,7 +660,9 @@ class TripSummary extends Component
     public function updateSubtotalForInsurance()
     {
         $subtotal = $this->actualSubTotal();
-        $this->dispatch('update-subtotal', $subtotal);
+        $insuranceTotal = $this->insuranceTotal;
+        $subtotalWithOutInsurance = $subtotal - $insuranceTotal;
+        $this->dispatch('update-subtotal-for-insurance', $subtotalWithOutInsurance);
     }
 
     /**

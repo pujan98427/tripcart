@@ -8,9 +8,9 @@
                     <div class="inline-flex gap-3 items-center flex-wrap">
                         <div
                             class="relative flex items-center rounded-full cursor-pointer">
-                            <input type="radio" id="travel_insurance_plan_{{ $i }}" name="travel_insurance_plan" value="{{ $insurancePlan->travel_insurance_id }}" 
-                                   {{ $selectedInsurancePlan == $insurancePlan->travel_insurance_id ? 'checked' : '' }}
-                                   wire:click="selectInsurancePlan({{ $insurancePlan->travel_insurance_id }})"
+                            <input type="radio" id="travel_insurance_plan_{{ $i }}" name="travel_insurance_plan" value="{{ $insurancePlan->id }}"
+                                   {{ $selectedInsurancePlan == $insurancePlan->id ? 'checked' : '' }}
+                                   wire:click="selectInsurancePlan({{ $insurancePlan->id }})"
                                    class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
                             <span
                                 class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
@@ -23,8 +23,8 @@
                         <button type="button" class="group text-tc_xs text-[rgb(var(--primary-color-100))] flex items-center gap-1.5" x-on:click="showDetails = !showDetails">
                             <span class="underline underline-offset-4 group-hover:underline-offset-[6px] transition-all duration-300 ease-in-out">{{ $travelInsurance["view_details_button_label"] ?? "View Detail" }}</span>
                             <span class="text-[rgb(var(--primary-color-100))] toggle-button transition duration-300 ease-in-out" :class="showDetails ? 'rotate-0' : 'rotate-180'">
-                                                                <x-svgs.ChevronDownSvg />
-                                                            </span>
+                                <x-svgs.ChevronDownSvg />
+                            </span>
                         </button>
                         @if ($insurancePlan->label)
                             <span class="bg-alert-green/5 text-tc_xxs border border-alert-green text-alert-green rounded-2xl px-2 py-0.5">{{ $insurancePlan->label }}</span>
@@ -79,7 +79,7 @@
             </div>
         </div>
     @endforeach
-    
+
     <!-- Hidden input for form submission -->
     @if($selectedInsurancePlan)
         <input type="hidden" name="travel_insurance_plan_id" value="{{ $selectedInsurancePlan }}" form="checkout-form" />

@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\TravelInsurance;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 use Livewire\Attributes\On;
 
@@ -65,11 +66,11 @@ class TravelInsurancePlan extends Component
             $this->selectedInsurancePlan = $oldData['travel_insurance_plan_id'];
         } else {
             // Find the default plan
-            $defaultPlan = collect($this->insurancePlans)->firstWhere('is_default', 1);
-            $this->selectedInsurancePlan = $defaultPlan ? $defaultPlan['travel_insurance_id'] : null;
+            $defaultPlan = collect($this->insurancePlans)->firstWhere('pivot.is_default', 1);
+            $this->selectedInsurancePlan = $defaultPlan ? $defaultPlan['id'] : null;
         }
 
-        $this->calculateInsurancePricing();
+        //        $this->calculateInsurancePricing();
     }
 
     public function pricePerTraveler(TravelInsurance $insurancePlan): float
@@ -101,7 +102,11 @@ class TravelInsurancePlan extends Component
     {
         $this->selectedInsurancePlan = $planId;
         $this->calculateInsurancePricing();
-        $this->dispatch('insurance-plan-selected', $planId, $this->insuranceTotal, $this->insurancePricePerTraveler);
+
+        $selectedPlan = collect($this->insurancePlans)->firstWhere('id', $this->selectedInsurancePlan);
+        $planName = $selectedPlan ? $selectedPlan['title'] : '';
+
+        $this->dispatch('insurance-plan-selected', $planId, $this->insuranceTotal, $this->insurancePricePerTraveler, $planName);
     }
 
     /**
@@ -115,7 +120,7 @@ class TravelInsurancePlan extends Component
             return;
         }
 
-        $selectedPlan = collect($this->insurancePlans)->firstWhere('travel_insurance_id', $this->selectedInsurancePlan);
+        $selectedPlan = collect($this->insurancePlans)->firstWhere('id', $this->selectedInsurancePlan);
 
         if (!$selectedPlan) {
             $this->insuranceTotal = 0;
@@ -137,12 +142,16 @@ class TravelInsurancePlan extends Component
     /**
      * Update subtotal from trip summary
      */
-    #[On('update-subtotal')]
+    #[On('update-subtotal-for-insurance')]
     public function updateSubtotal($subtotal)
     {
         $this->subtotal = $subtotal;
         $this->calculateInsurancePricing();
-        $this->dispatch('insurance-plan-selected', $this->selectedInsurancePlan, $this->insuranceTotal, $this->insurancePricePerTraveler);
+
+        $selectedPlan = collect($this->insurancePlans)->firstWhere('id', $this->selectedInsurancePlan);
+        $planName = $selectedPlan ? $selectedPlan['title'] : '';
+
+        $this->dispatch('insurance-plan-selected', $this->selectedInsurancePlan, $this->insuranceTotal, $this->insurancePricePerTraveler, $planName);
     }
 
     /**
@@ -163,6 +172,10 @@ class TravelInsurancePlan extends Component
 
         // Recalculate insurance pricing when traveller count changes
         $this->calculateInsurancePricing();
-        $this->dispatch('insurance-plan-selected', $this->selectedInsurancePlan, $this->insuranceTotal, $this->insurancePricePerTraveler);
+
+        $selectedPlan = collect($this->insurancePlans)->firstWhere('id', $this->selectedInsurancePlan);
+        $planName = $selectedPlan ? $selectedPlan['title'] : '';
+
+        $this->dispatch('insurance-plan-selected', $this->selectedInsurancePlan, $this->insuranceTotal, $this->insurancePricePerTraveler, $planName);
     }
 }
