@@ -146,7 +146,7 @@
             ' sticky top-8 ': isSticky && tripType === 'desktop',
             '': !(isSticky && tripType === 'desktop')
         }">
-         
+
         <div class="bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
             <div class="w-full  animate-pulse "  wire:loading>
                 <div class=" h-3 max-w-[150px] rounded-2xl w-full bg-gray-200"></div>
@@ -163,7 +163,7 @@
                             </div>
                         </div>
                     @endfor
-    
+
                 </div>
                 <div class="  rounded-full flex items-center justify-between w-full gap-4 bg-gray-200 py-4 px-3 mt-3  ">
                     <div class=" h-2 rounded-2xl max-w-[140px] w-full bg-gray-300"></div>
@@ -234,10 +234,10 @@
                                         class="text-tc_sm coupon-btn text-[rgb(var(--primary-color-100))] leading-6 font-medium px-3.5 py-3 absolute right-0 top-1/2 transform -translate-y-1/2 underline-offset-2 hover:underline hover:underline-offset-4 transition-all duration-300"
                                         wire:click="applyDiscountCoupon" x-click>Apply</button>
                                 </div>
-    
+
                             </div>
                         @endif
-    
+
                         <div x-show="@entangle('$couponAlertMessage')" x-transition:enter="transition ease-out duration-300"
                             x-transition:enter-start="opacity-0 transform scale-90"
                             x-transition:enter-end="opacity-100 transform scale-100"
@@ -246,11 +246,11 @@
                             x-transition:leave-end="opacity-0 transform scale-90">
                             <p id="coupon-alert-message" class="text-alert-red text-tc_xs my-2">{{ $couponAlertMessage }}</p>
                         </div>
-    
+
                         {{-- Coupon discount end --}}
                     @endif
-                   
-               
+
+
                         <h4 class="text-tc_base">{{ translation('price-details') }}</h4>
                         <div class="border-t border-base-30 "></div>
                         <div class="space-y-1">
@@ -272,10 +272,10 @@
                                                     {{-- @if (count($initialPriceForReference) > 1)
                                                             ({{ $price["label"] }})
                                                     @endif --}}
-        
+
                                                     x
                                                     {{ $currency }}{{ $price['selling_price'] }}
-        
+
                                                     @if ($price['discount_percentage'])
                                                         <span
                                                             class="bg-alert-green  py-[1px] px-2 text-[12px] align-text-bottom rounded-[32px] font-semibold text-white">
@@ -305,11 +305,11 @@
                                     @endif
                                 @endforeach
                             </label>
-        
-        
+
+
                         </div>
-                       
-        
+
+
                         @if (count($tripRoomsSummary))
                             <div class="space-y-1">
                                 <label
@@ -324,7 +324,7 @@
                                                         {{ $tripRoom['quantity'] }} x
                                                         {{ $currency }}{{ $tripRoom['price'] }}
                                                     </span>
-        
+
                                                     <input type="hidden" name="trip_rooms[{{ $loop->index }}][global]"
                                                         form="checkout-form"
                                                         value="{{ $tripRoom['global_room_setting_slug'] }}" />
@@ -335,7 +335,7 @@
                                                     <input type="hidden"
                                                         name="trip_rooms[{{ $loop->index }}][travellers_count]"
                                                         form="checkout-form" value="{{ $tripRoom['travellers_count'] }}" />
-        
+
                                                 </div>
                                             </div>
                                             <span class="font-semibold text-tc_sm text-[rgb(var(--base-color-100))]">
@@ -346,7 +346,7 @@
                                 </div>
                             </div>
                         @endif
-        
+
                         @if (count($initialServicesForReference))
                             <div class="space-y-1">
                                 <label class="text-tc_sm font-semibold block">{{ translation('add-ons') }}</label>
@@ -378,10 +378,35 @@
                                         @endif
                                     @endforeach
                                 </div>
-        
+
                             </div>
                         @endif
-        
+
+                        @if ($selectedInsurancePlan && $insuranceTotal > 0)
+                            <div class="space-y-1">
+                                <label class="text-tc_sm font-semibold block">{{  'Insurance' }}</label>
+                                <div class="space-y-1">
+                                    <div class="flex justify-between gap-4 items-center">
+                                        <div class="max-w-[220px]">
+                                            <div class="[rgb(var(--base-color-80))] text-tc_xs">
+                                                {{ $selectedInsurancePlanName ?: (translation('insurance-plan') ?? 'Insurance Plan') }}:
+                                                <span class="[rgb(var(--base-color-70))] ">
+                                                    {{ $this->totalTraveller }} x
+                                                    {{ $currency }}{{ $insurancePricePerTraveler }}
+                                                </span>
+                                                <input type="hidden" name="insurance_plan_id" form="checkout-form" value="{{ $selectedInsurancePlan }}" />
+                                                <input type="hidden" name="insurance_total" form="checkout-form" value="{{ $insuranceTotal }}" />
+                                                <input type="hidden" name="insurance_price_per_traveler" form="checkout-form" value="{{ $insurancePricePerTraveler }}" />
+                                            </div>
+                                        </div>
+                                        <span class="font-semibold whitespace-nowrap text-tc_sm text-[rgb(var(--base-color-100))]">
+                                            {{ $currency }}{{ $insuranceTotal }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+
                         <div class="discount justify-between gap-4 text-tc_sm hidden">
                             <label class="max-w-[160px] text-alert-green w-full" for="">
                                 {{ translation('discount') }}
@@ -420,10 +445,10 @@
                         @else
                             <input type="hidden" name="booking_fee" value="0" form="checkout-form" />
                         @endif
-    
-             
+
+
                 </div>
-    
+
                 <?php
                     $subtotal = $this->actualSubTotal(true);
                 ?>
@@ -466,8 +491,8 @@
                         @endif
                     </div>
                 @endif
-    
-    
+
+
                 <div class="flex  justify-between gap-4 bg-base-10 rounded-[60px] py-2.5 px-3 mt-3 mx-[-12px]">
                     <label
                         class=" text-[rgb(var(--base-color-100))] font-semibold {{ !$partialPayment ? 'text-tc_base' : 'text-tc_sm' }}"
@@ -479,7 +504,7 @@
                     <input type="hidden" name="amount" value="{{ $this->travellerTotalGrandPrice() }}"
                         form="checkout-form" />
                 </div>
-    
+
                 @if ($partialPayment)
                     <div class="" x-show="@entangle('partialPayment')"
                         x-transition:enter-start="opacity-0 transform scale-90"

@@ -128,6 +128,74 @@
                                 :oldData="old()" />
                         @endif
                     </div>
+
+                    {{-- Insurance--}}
+                    @if ($insuranceData['show_insurance_section'] ?? false)
+                        <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                        <div class="inline-flex items-start gap-4">
+                            <span
+                                class="flex-shrink-0 bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                {{ $order++ }}
+                            </span>
+                            <div class="space-y-1">
+                                <h3 class="text-tc_xl ">
+                                    {{ $insuranceData['travel_insurance']['section_title'] ?? '' }}
+                                </h3>
+                                <p class="text-tc_xs insurance-description leading-6">
+                                    <x-editor-description :content="$insuranceData['travel_insurance']['description'] ?? '' " />
+                                </p>
+                            </div>
+                        </div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                        @if (!$insuranceData['mandatory_insurance'])
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <span class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                    {{ $insuranceData['travel_insurance']['question'] ?? 'Do you want to add travel insurance?' }}
+                                </span>
+                                <div class="flex items-center gap-6">
+                                    <div class="inline-flex gap-2 items-center">
+                                        <div
+                                            class="relative flex items-center rounded-full cursor-pointer">
+                                            <input type="radio" id="travel_insurance_yes" name="travel_insurance" value="yes"
+                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
+                                            <span
+                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                        </div>
+                                        <label
+                                            class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize text-tc_sm"
+                                            for="travel_insurance_yes">
+                                            {{ $insuranceData['travel_insurance']['yes_label'] ?? 'Yes' }}
+                                        </label>
+                                    </div>
+                                    <div class="inline-flex gap-2 items-center">
+                                        <div
+                                            class="relative flex items-center rounded-full cursor-pointer">
+                                            <input type="radio" id="travel_insurance_no" name="travel_insurance" value="no"
+                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
+                                            <span
+                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
+                                        </div>
+                                        <label
+                                            class="text-[rgb(var(--base-color-100))] cursor-pointer capitalize text-tc_sm"
+                                            for="travel_insurance_no">
+                                            {{ $insuranceData['travel_insurance']['no_label'] ?? 'No' }}
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+                        @if (count($insuranceData["insurance_plans"]))
+                            <div class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3">
+                                <p class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
+                                    {{ $insuranceData['travel_insurance']['insurance_plans_title'] ?? 'Choose Your Travel Insurance Plan' }}
+                                    <span class="text-alert-red">*</span>
+                                </p>
+                                <livewire:travel-insurance-plan :days="$insuranceData['trip_days']" :travelInsurance="$insuranceData['travel_insurance']" :insurancePlans="$insuranceData['insurance_plans']" :currency="$currency" :oldData="old()" :categories="$priceCategories" />
+                            </div>
+                        @endif
+                    </div>
+                    @endif
+
                     @if(\Agent::isMobile())
                     <div
                         class="block lg:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
@@ -418,23 +486,23 @@
 
     <script>
         let totalPrice = null;
-        
+
         Livewire.on('payingAmount', function(total) {
             totalPrice = total;
         });
-        
+
         // Disable book-now buttons when trip-summary is loading
         document.addEventListener('DOMContentLoaded', function() {
             const tripSummaryComponent = document.querySelector('.trip-summary-component');
             const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
-            
+
             if (tripSummaryComponent) {
                 // Function to check if trip-summary is loading
                 function checkTripSummaryLoading() {
                     // Look for the loading skeleton (the animate-pulse div)
                     const loadingSkeleton = tripSummaryComponent.querySelector('.animate-pulse');
                     const isLoading = loadingSkeleton && loadingSkeleton.offsetParent !== null;
-                    
+
                     bookNowButtons.forEach(function(button) {
                         if (isLoading) {
                             button.disabled = true;
@@ -445,24 +513,24 @@
                         }
                     });
                 }
-                
+
                 // Create a mutation observer to watch for loading states
                 const observer = new MutationObserver(function(mutations) {
                     checkTripSummaryLoading();
                 });
-                
+
                 // Start observing
                 observer.observe(tripSummaryComponent, {
                     childList: true,
                     subtree: true,
                     attributes: true
                 });
-                
+
                 // Initial check
                 checkTripSummaryLoading();
             }
         });
-        
+
         // Also listen for Livewire events that indicate trip-summary is loading
         document.addEventListener('livewire:load', function() {
             // Disable buttons when any Livewire request starts
@@ -473,7 +541,7 @@
                     button.classList.add('opacity-50', 'cursor-not-allowed');
                 });
             });
-            
+
             // Re-enable buttons when Livewire request finishes
             Livewire.on('loading-finished', function() {
                 const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
@@ -482,7 +550,7 @@
                     button.classList.remove('opacity-50', 'cursor-not-allowed');
                 });
             });
-            
+
             // Listen for specific trip-summary events
             Livewire.on('update-traveller-count', function() {
                 const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
@@ -491,7 +559,7 @@
                     button.classList.add('opacity-50', 'cursor-not-allowed');
                 });
             });
-            
+
             Livewire.on('traveller-count-updated-in-summary', function() {
                 const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
                 bookNowButtons.forEach(function(button) {
@@ -499,7 +567,7 @@
                     button.classList.remove('opacity-50', 'cursor-not-allowed');
                 });
             });
-            
+
             Livewire.on('coupon-applying', function() {
                 const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
                 bookNowButtons.forEach(function(button) {
@@ -507,7 +575,7 @@
                     button.classList.add('opacity-50', 'cursor-not-allowed');
                 });
             });
-            
+
             Livewire.on('coupon-applied', function() {
                 const bookNowButtons = document.querySelectorAll('#paymentButton, #AcceptUI, #Authorize-net');
                 bookNowButtons.forEach(function(button) {
@@ -900,7 +968,6 @@
             }
         });
     </script>
-
 
 
 @endpush

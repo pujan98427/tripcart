@@ -47,6 +47,7 @@ const enabledFeatures = ref({
     social_sharing: true,
     google_translate: false,
     reusable_blocks: false,
+    travel_insurance: false,
 });
 const { emitEvent } = useEventBus();
 
@@ -315,6 +316,20 @@ const updateFeatureStatus = (section, value) => {
 
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.reusable_blocks" @update:model-value="updateFeatureStatus('reusable_blocks', enabledFeatures.reusable_blocks)" />
+                                </div>
+                            </div>
+                            <!-- Travel Insurance -->
+                            <div class="border relative border-base-30  rounded-lg flex flex-col justify-between">
+                                <div class="p-4">
+                                    <h3 class="mt-2">Travel Insurance</h3>
+                                    <p class="mt-2 text-sm text-base-70">Offer travel insurance options to protect your customers' trips.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.travel_insurance" @update:model-value="updateFeatureStatus('travel_insurance', enabledFeatures.travel_insurance)" />
+                                    <router-link v-if="enabledFeatures.travel_insurance" :to="{ name: 'travel-insurance-create' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
                         </div>
