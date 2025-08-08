@@ -368,8 +368,8 @@ class Trip extends Model
         return $this->hasOne(TravelInsurancePlanTrip::class)->where('is_default', true);
     }
 
-    public function affiliateInsuranceLinks(): HasMany
+    public function affiliateInsuranceLink(): HasOne
     {
-        return $this->hasMany(TripInsuranceAffiliateLink::class);
+        return $this->hasOne(TripInsuranceAffiliateLink::class);
     }
 }
