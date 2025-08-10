@@ -234,8 +234,9 @@ onMounted(async () => {
                 :loading="loading.createWebhook"
                 classes="py-[11px] px-6"
               >
-                {{route.params.code ? 'Update' : 'Create'}} Webhook
+                Save
               </Button>
+             
             </div>
           </form>
         </div>
