@@ -6,6 +6,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Http;
 use App\Models\Webhook\WebhookEvent;
+use App\Notifications\Webhook\WebhookDeactivatedNotification;
 
 class ExecuteWebhooksCommand extends Command
 {
@@ -54,6 +55,7 @@ class ExecuteWebhooksCommand extends Command
             ->whereHas('webhook', function ($q) {
                 $q->where('is_active', true);
             })
+            ->with('webhook.agency.user')
             ->orderBy('created_at', 'asc')
             ->limit(5);
 
@@ -122,6 +124,9 @@ class ExecuteWebhooksCommand extends Command
             if ($webhook->error_count >= config('webhooks.max_retries')) {
                 $webhook->is_active = false;
                 $webhook->save();
+                if ($webhook->agency->user && $webhook->agency->user->email) {
+                    $webhook->agency->user->notify(new WebhookDeactivatedNotification($webhook));
+                }
             }
             $webhookEvent->save();
         }
