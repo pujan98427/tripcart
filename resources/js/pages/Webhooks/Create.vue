@@ -115,8 +115,6 @@ async function createWebhook() {
   }
 }
 
-
-
 async function fetchAccessTypeLists() {
   loading.value.fetchAccessTypeLists = true;
   try {
@@ -153,7 +151,7 @@ onMounted(async () => {
                             >
                                 <ArrowLeftSvg />
                         </router-link>
-                        <h2 class="text-3xl text-base-90">New Webhook</h2>
+                        <h2 class="text-3xl text-base-90">{{route.params.code ? 'Update' : 'New'}} Webhook</h2>
                     </div>
           
           </div>
