@@ -20,7 +20,7 @@ const props = defineProps<{
     editorTools: object;
     isLoaded: boolean;
 }>();
-
+import FormRow from "@/components/Form/FormRow.vue"; 
 const emit = defineEmits<{
     (e: "delete"): void;
     (e: "duplicate"): void;
@@ -129,32 +129,12 @@ const saveCoverageDetails = (note) => {
         <template v-if="togglePlanDetails">
             <div class="p-6 bg-base-10 rounded-lg">
                 <div class="space-y-5">
-                    <div
-                        class="flex flex-col md:items-center md:flex-row gap-8"
+                    <FormRow
+                        label="Short Description"
+                        labelFor="travel-plan-short-description"
+                        description="Add a quick summary of the coverage."
                     >
-                        <div
-                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                        >
-                            <label
-                                class="text-sm font-semibold text-base-100"
-                                for="travel-plan-short-description"
-                            >
-                                Short Description
-                            </label>
-                            <span
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                            >
-                                <HelpToolSvg />
-                                <ToolTip
-                                    class="!z-[99999]"
-                                    :centerMode="true"
-                                    :bottomMode="true"
-                                >
-                                    Add a quick summary of the coverage.
-                                </ToolTip>
-                            </span>
-                        </div>
-                        <div class="flex-1">
+                        <template #input>
                             <Input
                                 v-model="
                                     props.travelInsurancePlan.shortDescription
@@ -164,151 +144,100 @@ const saveCoverageDetails = (note) => {
                                 placeholder="Short Description"
                                 type="string"
                             />
-                        </div>
-                    </div>
-                    <div
-                        class="flex flex-col md:items-center md:flex-row gap-8"
-                    >
-                        <div
-                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                        >
-                            <label class="text-sm font-semibold text-base-100">
-                                Pricing Type
-                            </label>
-                            <span
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                            >
-                                <HelpToolSvg />
-                                <ToolTip
-                                    class="!z-[99999]"
-                                    :centerMode="true"
-                                    :bottomMode="true"
-                                >
-                                    Set how the insurance price is calculated.
-                                </ToolTip>
-                            </span>
-                        </div>
-                        <div class="flex-1 max-w-[512px] bg-white text-sm">
-                            <v-select
-                                v-model="props.travelInsurancePlan.pricingType"
-                                :options="props.pricingOptions"
-                                class="w-full"
-                                placeholder="Pricing Type"
-                                :clearable="false"
-                                :searchable="false"
-                                :reduce="(option) => option.value"
-                                label="label"
-                            />
-                        </div>
-                    </div>
-                    <div
-                        class="flex flex-col md:items-center md:flex-row gap-8"
-                    >
-                        <div
-                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                        >
-                            <label class="text-sm font-semibold text-base-100">
-                                Price
-                            </label>
-                        </div>
-                        <div class="flex-1 flex items-center gap-4">
-                            <div
-                                v-if="props.travelInsurancePlan.pricingType === 'fixed'"
-                                class="flex items-center bg-white w-full gap-1.5 px-1 rounded border border-base-30 max-w-[184px]"
-                            >
-                                <span
-                                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
-                                >
-                                    {{ props.currency }}
-                                </span>
-                                <Input
-                                    class="w-full border-transparent h-[42px] remove-spin-button"
-                                    type="number"
-                                    v-model="
-                                        props.travelInsurancePlan.fixedPrice
-                                    "
+                        </template>
+                    </FormRow>
+                    <FormRow
+                        label="Pricing Type"
+                        description="Set how the insurance price is calculated."
+                    >   
+                        <template #input>
+                            <div class="max-w-[512px] bg-white text-sm">
+                                <v-select
+                                    v-model="props.travelInsurancePlan.pricingType"
+                                    :options="props.pricingOptions"
+                                    class="w-full"
+                                    placeholder="Pricing Type"
+                                    :clearable="false"
+                                    :searchable="false"
+                                    :reduce="(option) => option.value"
+                                    label="label"
                                 />
                             </div>
-                            <div
-                                v-if="props.travelInsurancePlan.pricingType === 'percentage'"
-                                class="flex items-center bg-white w-full gap-1.5 px-1 rounded border border-base-30 max-w-[184px]"
-                            >
-                                <Input
-                                    class="w-full border-transparent h-[42px] remove-spin-button"
-                                    type="number"
-                                    min="0"
-                                    max="100"
-                                    v-model="
-                                        props.travelInsurancePlan.percentage
-                                    "
-                                />
-                                <span
-                                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                        </template>
+                    </FormRow>
+
+                    <FormRow
+                        label="Price"
+                    >
+                        <template #input>
+                            <div class="flex items-center gap-4">
+                                <div
+                                    v-if="props.travelInsurancePlan.pricingType === 'fixed'"
+                                    class="flex items-center bg-white w-full gap-1.5 px-1 rounded border border-base-30 max-w-[184px]"
                                 >
-                                    %
-                                </span>
+                                    <span
+                                        class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                    >
+                                        {{ props.currency }}
+                                    </span>
+                                    <Input
+                                        class="w-full border-transparent h-[42px] remove-spin-button"
+                                        type="number"
+                                        v-model="
+                                            props.travelInsurancePlan.fixedPrice
+                                        "
+                                    />
+                                </div>
+                                <div
+                                    v-if="props.travelInsurancePlan.pricingType === 'percentage'"
+                                    class="flex items-center bg-white w-full gap-1.5 px-1 rounded border border-base-30 max-w-[184px]"
+                                >
+                                    <Input
+                                        class="w-full border-transparent h-[42px] remove-spin-button"
+                                        type="number"
+                                        min="0"
+                                        max="100"
+                                        v-model="
+                                            props.travelInsurancePlan.percentage
+                                        "
+                                    />
+                                    <span
+                                        class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                                    >
+                                        %
+                                    </span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="flex flex-col md:items-start md:flex-row gap-8">
-                        <div
-                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                        >
-                            <label class="text-sm font-semibold text-base-100">
-                                Coverage Details
-                            </label>
-                            <span
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                            >
-                                <HelpToolSvg />
-                                <ToolTip
-                                    class="!z-[99999]"
-                                    :centerMode="true"
-                                    :bottomMode="true"
-                                >
-                                    Add specific information about what the
+                        </template>
+                    </FormRow>
+
+                    <FormRow
+                        label="Coverage Details"
+                        description="Add specific information about what the
                                     insurance plan covers, such as medical,
-                                    cancellation, or lost baggage.
-                                </ToolTip>
-                            </span>
-                        </div>
-                        <div
-                            class="flex-1 rounded bg-white border border-base-30 pl-10 pr-6 py-3 insurance-description"
-                        >
-                            <Editor
-                                v-if="isLoaded"
-                                :note="props.travelInsurancePlan.coverageDetails"
-                                :tools="props.editorTools"
-                                @save-note="saveCoverageDetails"
-                            />
-                        </div>
-                    </div>
-                    <div
-                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                    cancellation, or lost baggage."
+                        alignLabel="self-start"
                     >
-                        <div
-                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                        >
-                            <label
-                                class="text-sm font-semibold text-base-100"
-                                for="travel-plan-label"
+                        <template #input>
+                            <div
+                            class="rounded bg-white border border-base-30 pl-10 pr-6 py-3 insurance-description"
                             >
-                                Label
-                            </label>
-                            <span
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                            >
-                                <HelpToolSvg />
-                                <ToolTip
-                                    class="!z-[99999]"
-                                    :centerMode="true"
-                                    :bottomMode="true"
-                                >
-                                    Add a tag like "Recommended" or "Best Value" to highlight this plan.
-                                </ToolTip>
-                            </span>
-                        </div>
-                        <div class="flex-1">
+                                <Editor
+                                    v-if="isLoaded"
+                                    :note="props.travelInsurancePlan.coverageDetails"
+                                    :tools="props.editorTools"
+                                    @save-note="saveCoverageDetails"
+                                />
+                            </div>
+                        </template>
+                    </FormRow>
+
+                    <FormRow
+                        label="Label"
+                        labelFor="travel-plan-label"
+                        description="Add a tag like 'Recommended' or 'Best Value' to highlight this plan."
+                    >
+                        <template #input>
                             <Input
                                 v-model="props.travelInsurancePlan.label"
                                 id="travel-plan-label"
@@ -316,8 +245,8 @@ const saveCoverageDetails = (note) => {
                                 placeholder="Label"
                                 type="string"
                             />
-                        </div>
-                    </div>
+                        </template>
+                    </FormRow>
                 </div>
             </div>
         </template>

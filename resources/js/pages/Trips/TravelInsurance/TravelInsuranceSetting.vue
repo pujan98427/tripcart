@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
 import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
@@ -29,6 +28,7 @@ import { storeToRefs } from "pinia";
 import moment from "moment/moment";
 import { checkTripExists } from "@/services/trip";
 import { useRouter } from "vue-router";
+import FileSvg from "@/svgs/FileSvg.vue";
 
 const tripStore = useTripStore();
 const tripSlug = tripStore.getOldSlug;
@@ -219,15 +219,15 @@ onUnmounted(() => {
         <div class="flex items-center justify-between">
             <h2 class="text-3xl text-base-90">Travel Insurance</h2>
             <a
-                href="https://www.youtube.com/watch?v=Bl-J9G97B6U"
+                href="https://docs.tripcart.com/article/custom-domain/"
                 rel="noopener noreferrer nofollow"
                 target="_blank"
                 class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
             >
-                <span class="text-alert-red">
-                    <YoutubeSvg />
+                <span class="text-base-50">
+                    <FileSvg />
                 </span>
-                Video Tutorial
+                Documentation
             </a>
         </div>
         <div class="border-b border-base-30 mt-3 mb-1"></div>
