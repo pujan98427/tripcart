@@ -169,11 +169,16 @@
                                 </div>
                             @endforeach
                         </div>
-{{--                        @if ($package->highlights?->blocks[0]->data->items)--}}
+                        @php
+                            $hasHighlights = checkEditorNodeHasValue($package?->highlights);
+                        @endphp
+                       @if ($hasHighlights)
                             <div
                                 class="border-t border-dashed border-[rgba(var(--base-color-100),0.16)] package-dash-border mt-4 mb-2">
                             </div>
-{{--                        @endif--}}
+                          
+                       @endif
+                        @if ($hasHighlights)
                         <div class="editor-content package-content px-4 text-tc_xs">
 {{--                            <ul class="text-tc_xs px-4">--}}
 {{--                                @foreach ($package->highlights?->blocks[0]->data->items ?? [] as $item)--}}
@@ -185,6 +190,7 @@
                             <div id="editorJsPackageHighlight{{ $package->id }}"></div>
                             <textarea type="hidden" id="blocksPackageHighlight{{ $package->id }}" class="hidden" name="blocks" hidden>{{ $package->highlights }}</textarea>
                         </div>
+                        @endif
 
                     </div>
                 </label>

@@ -12,6 +12,7 @@ import { createToaster } from "@/toast";
 import { createWebhook as createWebhookService, getAccessTypeLists, updateWebhook, getWebhook } from "@/services/webhooks";
 import { useRoute } from "vue-router";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import TableLoader from "@/components/TableLoader.vue";
 
 const router = useRouter();
 const route = useRoute();
@@ -143,6 +144,7 @@ onMounted(async () => {
     <main class="bg-white min-h-full">
       <section class="pl-[282px] pb-8">
         <div>
+          
           <div class="max-w-[1139px] pt-8 px-8 bg-white mx-auto">
             <div class=" flex items-center text-base-90 ">
                         <router-link
@@ -158,7 +160,8 @@ onMounted(async () => {
           <div class="border-t border-base-30 my-6"></div>
         </div>
         <div class="max-w-[1139px] mx-auto px-8">
-          <form @submit.prevent="createWebhook" class="space-y-6">
+            <TableLoader v-if="loading.fetchAccessTypeLists" />
+          <form v-else @submit.prevent="createWebhook" class="space-y-6">
             <!-- Endpoint URL -->
             <div class="flex flex-col tablet-md:items-center tablet-md:flex-row gap-4">
               <div class="tablet-md:basis-[248px]">
@@ -234,8 +237,9 @@ onMounted(async () => {
                 :loading="loading.createWebhook"
                 classes="py-[11px] px-6"
               >
-                {{route.params.code ? 'Update' : 'Create'}} Webhook
+                Save
               </Button>
+             
             </div>
           </form>
         </div>
