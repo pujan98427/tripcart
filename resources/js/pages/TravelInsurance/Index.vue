@@ -267,7 +267,7 @@ onMounted(async () => {
                                     Checkout Page Fields Settings
                                 </h2>
                                 <p class="text-base-70 text-sm mt-1 leading-6">
-                                    Create and customize travel insurance plans and set how they appear at checkout for all your tours.
+                                    Set how insurance appears at checkout and what customers see.
                                 </p>
                             </div>
                             <div class="px-2.5 py-4">
