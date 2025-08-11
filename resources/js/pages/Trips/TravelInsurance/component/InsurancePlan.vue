@@ -1,0 +1,194 @@
+<script setup lang="ts">
+import RadioToggle from "@/components/RadioToggle.vue";
+import {
+    TripInsurancePlan,
+    TripTravelInsurance,
+} from "@/services/travel-insurance/type";
+import DragSvg from "@/svgs/DragSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
+import { ref } from "vue";
+import Input from "@/components/Input.vue";
+import Editor from "@/components/Editor.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
+
+const props = defineProps<{
+    insurancePlan: TripInsurancePlan;
+    tripTravelInsurance: TripTravelInsurance;
+    currency: string;
+    editorTools: object;
+    loaded: boolean;
+}>();
+
+const emit = defineEmits<{
+    (e: "deleteInsurancePlan", id: number): void;
+}>();
+
+const togglePlanDetails = ref(false);
+</script>
+
+<template>
+    <div class="flex justify-between items-center">
+        <div class="flex-1 min-w-[370px] flex items-center">
+            <div class="handle cursor-move p-1 mr-3 text-base-50">
+                <DragSvg />
+            </div>
+            <RadioToggle
+                :value="props.insurancePlan.id.toString()"
+                v-model="props.tripTravelInsurance.defaultInsurance"
+                name="default_insurance"
+                cssClass="truncate max-w-[280px]"
+                :label="props.insurancePlan.title"
+            />
+        </div>
+        <div class="flex-1 min-w-0 pr-2">
+            <Input
+                v-model="props.insurancePlan.shortDescription"
+                placeholder="Short Description"
+                type="string"
+                class="w-full"
+            />
+        </div>
+        <div class="flex-shrink-0 max-w-[224px] px-5">
+            <div
+                class="flex items-center bg-white w-full gap-1.5 px-1 rounded border border-base-30"
+            >
+                <span
+                    v-if="props.insurancePlan.pricingType === 'fixed'"
+                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                >
+                    {{ props.currency }}
+                </span>
+                <Input
+                    v-model="props.insurancePlan.price"
+                    class="w-full border-transparent h-[42px] remove-spin-button"
+                    type="number"
+                />
+                <span
+                    v-if="props.insurancePlan.pricingType === 'percentage'"
+                    class="flex items-center text-base-100 whitespace-nowrap py-0.5 px-3 min-h-[36px] rounded-sm bg-base-20 text-[13px] font-medium"
+                >
+                    %
+                </span>
+            </div>
+        </div>
+        <div
+            class="flex-shrink-0 text-center max-w-[75px] w-full pl-5 flex items-center justify-center gap-4"
+        >
+            <div class="flex items-center gap-4">
+                <button
+                    class="relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                    :class="{ 'text-primary-100': togglePlanDetails }"
+                    @click="togglePlanDetails = !togglePlanDetails"
+                >
+                    <EditSvg />
+                    <span
+                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                    >
+                        <span
+                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                        ></span>
+                        Edit
+                    </span>
+                </button>
+                <button
+                    class="relative group text-base-50 hover:text-alert-red cursor-pointer"
+                    @click="emit('deleteInsurancePlan', props.insurancePlan.id)"
+                >
+                    <DeleteSvg />
+                    <span
+                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block custom-transition"
+                    >
+                        <span
+                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                        ></span>
+                        Delete
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div v-if="togglePlanDetails">
+        <div class="p-6 bg-base-10 rounded-lg">
+            <div class="space-y-5">
+                <div class="flex flex-col md:items-start md:flex-row gap-8">
+                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                        <label class="text-sm font-semibold text-base-100">
+                            Coverage Details
+                        </label>
+                        <span
+                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                            <HelpToolSvg />
+                            <ToolTip
+                                class="!z-[99999]"
+                                :centerMode="true"
+                                :bottomMode="true"
+                            >
+                                Set the title for the section.
+                            </ToolTip>
+                        </span>
+                    </div>
+                    <div
+                        class="flex-1 rounded bg-white border border-base-30 pl-10 pr-6 py-3 insurance-description"
+                    >
+                        <Editor
+                            v-if="props.loaded"
+                            :note="props.insurancePlan.coverageDetails"
+                            :tools="props.editorTools"
+                        />
+                    </div>
+                </div>
+                <div class="flex flex-col md:items-center md:flex-row gap-8">
+                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
+                        <label
+                            class="text-sm font-semibold text-base-100"
+                            for="travel-plan-label"
+                        >
+                            Label
+                        </label>
+                        <span
+                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                            <HelpToolSvg />
+                            <ToolTip
+                                class="!z-[99999]"
+                                :centerMode="true"
+                                :bottomMode="true"
+                            >
+                                Set the title for the section.
+                            </ToolTip>
+                        </span>
+                    </div>
+                    <div class="flex-1">
+                        <Input
+                            v-model="props.insurancePlan.label"
+                            id="travel-plan-label"
+                            class="w-full"
+                            placeholder="Label"
+                            type="string"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+<style>
+.insurance-description .codex-editor__redactor {
+    padding-bottom: 100px !important;
+}
+</style>
+
+<style scoped>
+.remove-spin-button::-webkit-outer-spin-button,
+.remove-spin-button::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.remove-spin-button[type="number"] {
+    -moz-appearance: textfield;
+}
+</style>

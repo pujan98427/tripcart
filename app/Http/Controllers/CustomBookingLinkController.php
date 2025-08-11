@@ -12,10 +12,15 @@ class CustomBookingLinkController extends Controller
     /**
      * Get custom booking link for a trip
      */
-    public function show(Trip $trip): JsonResponse
+    public function show($tripslug): JsonResponse
     {
+        $trip = Trip::query()
+            ->where('agency_id', userAgency('id'))
+            ->where('slug', $tripslug)
+            ->first();
+
         $bookingLink = $trip->customBookingLink;
-        
+
         return response()->json([
             'status' => 'success',
             'data' => $bookingLink ?? [

@@ -21,7 +21,8 @@ class TotalVerificationService
         public Collection $tripPrice,
         public $appliedCoupon = null,
         public $trip = null,
-        public $fullPaymentDiscount = 0
+        public $fullPaymentDiscount = 0,
+        public $requireTravelInsurance = false,
     ) {}
 
     public function startProcess(): void
@@ -41,6 +42,19 @@ class TotalVerificationService
                 $this->roomPriceVerification($account);
             }
         });
+
+        // Add Insurance cost if required
+        if ($this->requireTravelInsurance) {
+            $travelerCount = count(request('person'));
+            $travelInsurancePlan = $this->trip->travelInsurancePlans()->where("travel_insurance_plan_id", request()->input('travel_insurance_plan_id'))->first();
+            if ($travelInsurancePlan && $travelInsurancePlan->price) {
+                if ($travelInsurancePlan->pivot->price_type === 'fixed') {
+                    $this->total += $travelInsurancePlan->pivot->price * $travelerCount;
+                } else {
+                    $this->total += request("insurance_total");
+                }
+            }
+        }
 
         // Apply coupon discount
         if ($this->appliedCoupon) {

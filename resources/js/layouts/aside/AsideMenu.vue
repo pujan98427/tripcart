@@ -472,6 +472,14 @@ const allMenuItems = [
                 description: "",
                 onboarding: false,
             },
+            {
+                label: "Travel Insurance",
+                icon: false,
+                to: { name: "travel-insurance-create" },
+                title: "Travel Insurance",
+                description: "Manage travel insurance settings",
+                onboarding: false,
+            },
         ],
     },
     {
