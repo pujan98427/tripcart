@@ -65,7 +65,7 @@ class PaymentService
             && $payment->updated_at
             && $payment->created_at->diffInSeconds($payment->updated_at) < 40;
 
-        if ($isRecentlyCreated) {
+        if ($isRecentlyCreated && !$payment->is_due_payment) {
             $paymentObserver->created($payment);
         }
 
