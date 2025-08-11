@@ -22,6 +22,7 @@ import useAuthHelper from "@/composables/useAuthHelper";
 import SetupWidget from "@/components/SetupWidget.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import EditorjsRender from "@/editorjs/EditorjsRender.vue";
+import { changeWebhookMessageVisible } from "@/services/webhooks";
 
 const router = useRouter();
 const { onEvent } = useEventBus();
@@ -97,6 +98,23 @@ const chartIntervalCurrent = ref(chartInterval[0].current);
 
 function toggleTableHandler(index) {
     chartIntervalCurrent.value = index;
+}
+
+// Handle webhook link click
+async function handleWebhookClick() {
+    try {
+        // Call the API to disable webhook message visibility
+        await changeWebhookMessageVisible({
+            is_message_visible: false
+        });
+        
+        // Navigate to webhooks page
+        router.push({ name: "webhooks" });
+    } catch (error) {
+        console.error("Error updating webhook message visibility:", error);
+        // Still navigate to webhooks page even if API call fails
+        router.push({ name: "webhooks" });
+    }
 }
 
 function toggleHandler(index) {
@@ -242,12 +260,13 @@ function closeModal(){
                                 </span>
                                 We tried sending data through your webhook 10 times, but it didn’t work. So, we’ve disabled it to avoid issues. Please review your settings and turn it back on to keep things running smoothly.
                                
-                                <router-link
-                                    :to="{ name: 'webhooks' }"
+                                <a
+                                    href="#"
+                                    @click.prevent="handleWebhookClick"
                                     class="text-alert-yellow font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                                 >
                                  Webhooks
-                                </router-link>
+                                </a>
                                 .
                             </p>
                         </div>

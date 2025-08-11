@@ -171,25 +171,16 @@ class WebhookController extends BaseApiController
         }
     }
 
-    public function changeMessageVisible($code)
+    public function changeMessageVisible()
     {
-        $webhook = Webhook::where('agency_id', $this->userAgencyId())
-            ->where('id', decode($code))
-            ->first();
-
-        if (!$webhook) {
-            return $this->errorResponse(
-                'Webhook not found.',
-                $this->errorCode(new \Exception('Webhook not found.'))
-            );
-        }
-
-        $webhook->update(['is_message_visible' => request()->has('is_message_visible')
+        Webhook::where('agency_id', $this->userAgencyId())
+        ->update(['is_message_visible' => request()->has('is_message_visible')
             ? filter_var(request()->get('is_message_visible'), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE)
-            : !$webhook->is_message_visible]);
+            : false]);
 
         return $this->successResponse(
-            new WebhookResource($webhook),
+            new WebhookResource(Webhook::where('agency_id', $this->userAgencyId())
+            ->first()),
             'Webhook message visible changed successfully.'
         );
     }
