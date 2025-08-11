@@ -606,6 +606,14 @@ let routes = [
             title: "Update Coupon",
         },
     },
+    {
+        path: "/travel-insurance/",
+        name: "travel-insurance-create",
+        component: importPageFromDir("TravelInsurance", "Index"),
+        meta: {
+            title: "Travel Insurance",
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes, ...accountRoutes, ...onBoardRoutes, ...importRoutes];

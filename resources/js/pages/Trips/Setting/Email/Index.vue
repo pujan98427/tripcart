@@ -5,7 +5,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Heading from "@/components/Header.vue";
 import Notification from "./Notification/Index.vue";
 import Settings from "./Settings/Index.vue";
-// import EmailLog from "./Log/Index.vue";
+// import EmailLog from "./Log/TravelInsuranceSetting.vue";
 import EmailHeaderFooter from "./HeaderFooter/Index.vue";
 import EmailLog from "./EmailLog/Index.vue";
 import { checkSmtpConfig } from "@/services/trip";
@@ -71,7 +71,7 @@ onMounted(() => {
             <section class="pl-[282px]">
                 <div class="max-w-[1139px] p-8 pr-16 laptop-md:pr-20 bg-white mx-auto">
                     <h2 class="text-3xl text-base-90">Email Settings</h2>
-                    <div 
+                    <div
                         v-if="showSMTPWarning"
                         class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mt-6"
                     >
