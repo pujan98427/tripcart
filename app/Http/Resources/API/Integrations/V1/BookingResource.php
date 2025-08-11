@@ -17,7 +17,8 @@ class BookingResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'code'            => $this->slug,            
+            'code'            => $this->slug,     
+            'status'          => $this->is_payment_settled?'completed':'pending',
             'trip'            => [
                 'type'       => optional($this->trip)->type,
                 'name'       => optional($this->trip)->name,
