@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Builder\CheckoutFormTraveler;
 use App\Models\CustomPayment\CustomPayment;
+use App\Models\Webhook\Webhook;
 use App\Services\AgencyNavigationLinksService;
 use App\Traits\AgencyHomePage;
 use App\Traits\Cacheable;
@@ -351,5 +352,10 @@ class Agency extends Model
     public function hasCheckoutTravelerForm(): bool
     {
         return $this->checkoutTravelerForm()->exists();
+    }
+
+    public function webhooks(): HasMany
+    {
+        return $this->hasMany(Webhook::class);
     }
 }

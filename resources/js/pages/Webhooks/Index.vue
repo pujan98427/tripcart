@@ -143,7 +143,7 @@ const {
                                     </span>
                                 </td>
                                 <td
-                                    class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[300px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                    class="px-6 py-4 tablet-md:min-w-[250px] tablet-md:max-w-[250px] relative font-medium text-sm text-base-100 text-left align-middle"
                                 >
                                     <span class="inline-block">
                                         <router-link
