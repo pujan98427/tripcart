@@ -112,7 +112,11 @@ const {
                                 >
                                     Events
                                 </th>
-                             
+                                <th
+                                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-left"
+                                >
+                                    Error Count
+                                </th>
                                 <th
                                     class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                 >
@@ -200,7 +204,11 @@ const {
                                         }}
                                     </span>
                                 </td>
-                            
+                                <td class="px-6 py-4 text-sm text-base-70">
+                                    <span class="whitespace-nowrap">
+                                        {{ webhook.error_count || 0 }}
+                                    </span>
+                                </td>
                                 <td class="px-6 py-4 text-sm text-base-70">
                                     <SwitchToggle
                                         :model-value="webhook.is_active"

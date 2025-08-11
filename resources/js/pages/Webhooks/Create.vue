@@ -115,13 +115,6 @@ async function createWebhook() {
   }
 }
 
-/**
- * Cancel webhook creation and navigate back.
- */
-function cancelCreation() {
-  router.push({ name: "webhooks" });
-}
-
 async function fetchAccessTypeLists() {
   loading.value.fetchAccessTypeLists = true;
   try {
@@ -158,7 +151,7 @@ onMounted(async () => {
                             >
                                 <ArrowLeftSvg />
                         </router-link>
-                        <h2 class="text-3xl text-base-90">New Webhook</h2>
+                        <h2 class="text-3xl text-base-90">{{route.params.code ? 'Update' : 'New'}} Webhook</h2>
                     </div>
           
           </div>
@@ -241,16 +234,9 @@ onMounted(async () => {
                 :loading="loading.createWebhook"
                 classes="py-[11px] px-6"
               >
-                Create Webhook
+                Save
               </Button>
-              <Button
-                @click="cancelCreation"
-                classes="py-[11px] px-6"
-                type="button"
-                variant="secondary"
-              >
-                Cancel
-              </Button>
+             
             </div>
           </form>
         </div>
