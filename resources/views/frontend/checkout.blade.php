@@ -139,7 +139,7 @@
                                             <div
                                                 class="relative flex items-center rounded-full cursor-pointer">
                                                 <input type="radio" id="travel_insurance_yes" name="travel_insurance" value="yes"
-                                                       x-on:change="showInsurance = true" checked
+                                                       x-on:change="showInsurance = true; $dispatch('restore-insurance-selection')" checked
                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
                                                 <span
                                                     class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
@@ -154,7 +154,7 @@
                                             <div
                                                 class="relative flex items-center rounded-full cursor-pointer">
                                                 <input type="radio" id="travel_insurance_no" name="travel_insurance" value="no"
-                                                       x-on:change="showInsurance = false"
+                                                       x-on:change="showInsurance = false; $dispatch('clear-insurance-selection')"
                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
                                                 <span
                                                     class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>

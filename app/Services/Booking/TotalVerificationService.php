@@ -29,7 +29,7 @@ class TotalVerificationService
     {
         $this->couponDiscountValue = $this->appliedCoupon?->value ?? 0;
         $this->couponDiscountType = $this->appliedCoupon?->value_type;
-
+        $total = $this->total;
         $this->accounting->each(function ($account) {
             if ($account['accountable_type'] === ExtraServiceItem::class) {
                 $this->extraServiceVerification($account);
@@ -45,13 +45,15 @@ class TotalVerificationService
 
         // Add Insurance cost if required
         if ($this->requireTravelInsurance) {
-            $travelerCount = count(request('person'));
+            $travelerCount = request('travelerSize');
             $travelInsurancePlan = $this->trip->travelInsurancePlans()->where("travel_insurance_plan_id", request()->input('travel_insurance_plan_id'))->first();
             if ($travelInsurancePlan && $travelInsurancePlan->price) {
-                if ($travelInsurancePlan->pivot->price_type === 'fixed') {
+                if ($travelInsurancePlan->pivot->pricing_type === 'fixed') {
                     $this->total += $travelInsurancePlan->pivot->price * $travelerCount;
                 } else {
-                    $this->total += request("insurance_total");
+                    $subTotalForInsurance = $this->total - $total;
+//                    $this->total += request("insurance_total");
+                    $this->total += round($travelInsurancePlan->pivot->price / 100 * $subTotalForInsurance);
                 }
             }
         }

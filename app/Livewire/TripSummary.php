@@ -79,6 +79,9 @@ class TripSummary extends Component
     public $insurancePricePerTraveler = 0;
     public $selectedInsurancePlanName = '';
 
+    // Store last insurance plan ID for restoration
+    public $lastInsurancePlanId = null;
+
     public function mount(
         Trip $trip,
         $params,
@@ -357,7 +360,7 @@ class TripSummary extends Component
         if (!$this->bookingFee || ($this->bookingFee && $this->bookingFee->show_booking_fee == false)) {
             return 0;
         }
-        return ($this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->tripRoomPriceTotal) * $this->bookingFee->booking_fee_percentage / 100;
+        return ($this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->tripRoomPriceTotal + $this->insuranceTotal) * $this->bookingFee->booking_fee_percentage / 100;
     }
 
     #[Computed] public function travellerTotalGrandPrice(): int
@@ -599,8 +602,8 @@ class TripSummary extends Component
                 }
             }
 
-//           // Check if the coupon value exceeds the actual subtotal and show an alert if so
-            if ($value > $this->travellerTotalPrice()){
+            //           // Check if the coupon value exceeds the actual subtotal and show an alert if so
+            if ($value > $this->travellerTotalPrice()) {
                 $this->couponAlertMessage = "The coupon code is only applicable for amount more than $this->currency$value";
                 $this->couponDiscount = 0;
                 return;
@@ -660,9 +663,42 @@ class TripSummary extends Component
         $this->insurancePricePerTraveler = $insurancePricePerTraveler;
         $this->selectedInsurancePlanName = $planName;
 
+        // Store last insurance plan ID for restoration
+        $this->lastInsurancePlanId = $planId;
+
         // Dispatch event to update deposit and payment calculations
         $this->dispatch('update-deposit-amount');
         $this->dispatch('update-full-payment-discount', 'full', $this->paymentGateway ?? null, true);
+    }
+
+    /**
+     * Clear insurance selection when user selects "No"
+     */
+    #[On('clear-insurance-selection')]
+    public function clearInsuranceSelection()
+    {
+        // Clear current selection
+        $this->selectedInsurancePlan = null;
+        $this->insuranceTotal = 0;
+        $this->insurancePricePerTraveler = 0;
+        $this->selectedInsurancePlanName = '';
+
+        // Dispatch event to update deposit and payment calculations
+        $this->dispatch('update-deposit-amount');
+        $this->dispatch('update-full-payment-discount', 'full', $this->paymentGateway ?? null, true);
+    }
+
+    /**
+     * Restore insurance selection when user selects "Yes" again
+     */
+    #[On('restore-insurance-selection')]
+    public function restoreInsuranceSelection()
+    {
+        // Only restore if there was a previous selection
+        if ($this->lastInsurancePlanId) {
+            // Dispatch event to trigger click on the last selected plan
+            $this->dispatch('trigger-insurance-plan-click', $this->lastInsurancePlanId);
+        }
     }
 
     /**

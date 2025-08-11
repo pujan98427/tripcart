@@ -256,6 +256,8 @@ class TranslationSeeder extends Seeder
             array('string' => 'Please select at least 1 traveler.', 'slug' => 'please-select-at-least-1-traveler', 'English' => 'Please select at least 1 traveler.', 'Spanish' => 'Por favor, seleccione al menos 1 viajero.', 'German' => 'Bitte wählen Sie mindestens 1 Reisende aus.', 'French' => 'Veuillez sélectionner au moins 1 voyageur.', 'Japanese' => '少なくとも1人の旅行者を選択してください。'),
             array('string' => 'No. of', 'slug' => 'no-of', 'English' => 'No. of', 'Spanish' => 'Nº de', 'German' => 'Anzahl', 'French' => 'Nombre de', 'Japanese' => '数'),
             array('string' => 'Processing', 'slug' => 'processing', 'English' => 'Processing', 'Spanish' => 'Procesando', 'German' => 'Verarbeiten', 'French' => 'En traitement', 'Japanese' => '処理中'),
+            array('string' => 'Travel Insurance', 'slug' => 'travel-insurance', 'English' => 'Travel Insurance', 'Spanish' => 'Seguro de viaje', 'German' => 'Reiseversicherung', 'French' => 'Assurance voyage', 'Japanese' => '旅行保険'),
+            array('string' => 'per day', 'slug' => 'per-day', 'English' => 'per day', 'Spanish' => 'por día', 'German' => 'pro Tag', 'French' => 'par jour', 'Japanese' => '1日あたり'),
         );
         foreach ($translations as $translation) {
             // check if the translation already exists on character by character basis

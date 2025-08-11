@@ -41,6 +41,7 @@ class ProcessSequenceEntriesJob
         public float $travellerSumAmount,
         public float $extraServiceSumAmount,
         public float $tripRoomSumAmount,
+        public float $insuranceAmount,
         public string $currency,
         public $agency
     ) {}
@@ -106,6 +107,7 @@ class ProcessSequenceEntriesJob
                                 'traveller_sum_amount' => $this->travellerSumAmount ?? null,
                                 'extra_service_sum_amount' => $this->extraServiceSumAmount ?? null,
                                 'trip_room_sum_amount' => $this->tripRoomSumAmount ?? null,
+                                'insurance_sum_amount' => $this->insuranceAmount ?? null,
                                 'currency' => $this->currency ?? null
                             ]
                         ),

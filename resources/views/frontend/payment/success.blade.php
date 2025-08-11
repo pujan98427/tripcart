@@ -104,15 +104,14 @@
                     </h3>
                     <div class="space-y-2">
                         <div class="">
-                            <p class="text-[rgb(var(--base-color-100))]">
-                                <label class="text-tc_sm block font-semibold">
-                                    {{ translation('traveler-s') }}:
-                                </label>
-                                @foreach ($booking->bookkeepings as $keeping)
-                                    @if ($keeping->accountable_type === "App\\Models\\TripPriceCategory")
-                                        <div
-                                            class="flex justify-between items-center gap-4"
-                                        >
+                            <span class="text-tc_sm block font-semibold">
+                                {{ translation('traveler-s') }}:
+                            </span>
+                            @foreach ($booking->bookkeepings as $keeping)
+                                @if ($keeping->accountable_type === "App\\Models\\TripPriceCategory")
+                                    <div
+                                        class="flex justify-between items-center gap-4"
+                                    >
                                             <span
                                                 class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]"
                                             >
@@ -134,24 +133,23 @@
                                                     </span>
                                                 @endif
                                             </span>
-                                            <strong
-                                                class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
-                                            >
-                                                {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
-                                            </strong>
-                                        </div>
-                                    @endif
-                                @endforeach
-                            </p>
+                                        <strong
+                                            class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
+                                        >
+                                            {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
+                                        </strong>
+                                    </div>
+                                @endif
+                            @endforeach
                         </div>
                         @if ($tripRoomPrice > 0)
                             <div class="">
-                                <label class="text-tc_sm block font-semibold">
+                                <span class="text-tc_sm block font-semibold">
                                     {{ translation('accommodation-s') }}:
-                                </label>
+                                </span>
                                 @foreach ($booking->bookkeepings as $keeping)
                                     @if ($keeping->accountable_type === "App\\Models\\TripRoomSetting")
-                                        <p
+                                        <div
                                             class="flex justify-between text-tc_sm text-[rgb(var(--base-color-100))]"
                                         >
                                             <span
@@ -168,28 +166,23 @@
                                             >
                                                 {{ $currency }}{{ $keeping->base_price * $keeping->quantity }}
                                             </strong>
-                                        </p>
+                                        </div>
                                     @endif
                                 @endforeach
                             </div>
                         @endif
-
-                        <div class="space-y-1">
-                            @if ($extraServiceSum > 0)
-                                <div class="">
-                                    <p
-                                        class="text-[rgb(var(--base-color-100))]"
+                        @if ($extraServiceSum > 0)
+                            <div class="">
+                                    <span
+                                        class="text-tc_sm block font-semibold"
                                     >
-                                        <label
-                                            class="text-tc_sm block font-semibold"
+                                        {{ translation('add-ons') }}
+                                    </span>
+                                @foreach ($booking->bookkeepings as $keeping)
+                                    @if ($keeping->accountable_type === "App\\Models\\ExtraServiceItem")
+                                        <div
+                                            class="flex justify-between items-center gap-4"
                                         >
-                                            {{ translation('add-ons') }}
-                                        </label>
-                                        @foreach ($booking->bookkeepings as $keeping)
-                                            @if ($keeping->accountable_type === "App\\Models\\ExtraServiceItem")
-                                                <div
-                                                    class="flex justify-between items-center gap-4"
-                                                >
                                                     <span
                                                         class="block mt-1 text-tc_xs text-[rgb(var(--base-color-70))]"
                                                     >
@@ -198,20 +191,43 @@
                                                         x
                                                         {{ $currency }}{{ $keeping->base_price }}
                                                     </span>
-                                                    <strong
-                                                        class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
-                                                    >
-                                                        {{ $currency }}{{ $keeping->quantity * $keeping->base_price }}
-                                                    </strong>
-                                                </div>
-                                            @endif
-                                        @endforeach
-                                    </p>
-                                </div>
-                            @endif
+                                            <strong
+                                                class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
+                                            >
+                                                {{ $currency }}{{ $keeping->quantity * $keeping->base_price }}
+                                            </strong>
+                                        </div>
+                                    @endif
+                                @endforeach
+                            </div>
+                        @endif
+                        @if ($insurancePrice > 0)
+                            <div class="">
+                                    <span class="text-tc_sm block font-semibold">
+                                        {{ translation('travel-insurance') }}:
+                                    </span>
+                                <div
+                                    class="flex justify-between text-tc_sm text-[rgb(var(--base-color-100))]"
+                                >
+                                        <span
+                                            class="block mt-1 text-tc_sm text-[rgb(var(--base-color-70))]"
+                                        >
+                                            {{ $booking->bookingInsurance?->traveler_count ?? '' }}
+                                            {{ $booking->bookingInsurance?->insurance_plan_name }}
+                                            x
+                                            {{ $currency }}{{ $booking->bookingInsurance?->insurance_price_per_traveler }}
+                                        </span>
 
-                            @if ($showBookingFee && $bookingFeeAmount > 0)
-                                <div class="flex items-center justify-between">
+                                    <strong
+                                        class="font-semibold text-[rgb(var(--base-color-100))]"
+                                    >
+                                        {{ $currency }}{{ $booking->bookingInsurance?->insurance_total }}
+                                    </strong>
+                                </div>
+                            </div>
+                        @endif
+                        @if ($showBookingFee && $bookingFeeAmount > 0)
+                            <div class="flex items-center justify-between">
                                     <span
                                         class="inline-flex gap-2 text-tc_xs text-[rgb(var(--base-color-70))]"
                                     >
@@ -234,14 +250,13 @@
                                             </span>
                                         @endif
                                     </span>
-                                    <strong
-                                        class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
-                                    >
-                                        {{ $currency }}{{ $bookingFeeAmount }}
-                                    </strong>
-                                </div>
-                            @endif
-                        </div>
+                                <strong
+                                    class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm"
+                                >
+                                    {{ $currency }}{{ $bookingFeeAmount }}
+                                </strong>
+                            </div>
+                        @endif
                     </div>
                     @if (! blank($booking->coupon_discount) && $booking->coupon_discount > 0)
                         <div
@@ -643,8 +658,8 @@
                     @endif
                 </div>
                 <div class="max-w-[603px] mx-auto">
-                    <x-traveller-info 
-                        :travellers="$booking->travellers" 
+                    <x-traveller-info
+                        :travellers="$booking->travellers"
                     />
                 </div>
 

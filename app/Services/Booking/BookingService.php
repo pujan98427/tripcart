@@ -7,6 +7,7 @@ use App\CacheService\TripCacheService;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingDate;
+use App\Models\BookingInsurance;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
 use App\Models\Coupon;
@@ -94,11 +95,13 @@ class BookingService extends SetterService
             'group_size'         => $group_size,
             'package_name'       => $package_name,
             'discount_on_full_payment' => $fullPaymentDiscount,
-            'traveler_size' => $travelerSize
+            'traveler_size' => $travelerSize,
+            'need_insurance' => request()->has('need_insurance') && request('need_insurance') === 'yes',
         ]);
         static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);
         static::travellers($booking);
+        static::insurance($booking);
         static::duePaymentReminder($booking);
 
         return $booking;
@@ -179,6 +182,35 @@ class BookingService extends SetterService
                 'quantity'         => $accounting['quantity'],
                 'discount_amount'  => $accounting['accountable_type'] === 'App\Models\TripPriceCategory' ? $accounting['discount_amount'] : null, // different traveller categories may have discount but not the extra services
             ]);
+        }
+    }
+
+    private static function insurance(Booking $booking): void
+    {
+        if (request()->has('travel_insurance') && request('travel_insurance') === 'yes') {
+            $travelInsurancePlanId = request()->has('travel_insurance_plan_id') ? request('travel_insurance_plan_id') : null;
+            if ($travelInsurancePlanId) {
+                $trip = Trip::with('affiliateInsuranceLink')->find($booking->trip_id);
+                $travelInsurancePlan = $trip->travelInsurancePlans()->where('travel_insurance_plan_id', $travelInsurancePlanId)->first();
+                if (!$travelInsurancePlan) {
+                    return; // If the travel insurance plan is not found, do not create
+                }
+                $insurancePrice = $travelInsurancePlan->pivot->price;
+                $insurancePlanName = $travelInsurancePlan->title;
+
+                BookingInsurance::create([
+                    'booking_id' => $booking->id,
+                    'traveler_count' => $booking->traveler_size ?? 1,
+                    'insurance_type' => $trip->insurance_type ?? 'predefined',
+                    'travel_insurance_plan_id' => request()->has('travel_insurance_plan_id') ? request('travel_insurance_plan_id') : null,
+                    'insurance_plan_name' => $insurancePlanName ?? null,
+                    'insurance_price' => $insurancePrice ?? null,
+                    'insurance_price_per_traveler' => request('insurance_price_per_traveler') ?? null,
+                    'insurance_total' => request('insurance_total') ?? null,
+                    'pricing_type' => $travelInsurancePlan->pricing_type ?? 'fixed',
+                    'insurance_link' => $trip->affiliateInsuranceLink->link_url ?? null,
+                ]);
+            }
         }
     }
 

@@ -169,6 +169,7 @@ class PaymentController extends Controller
             $bookingFeeLabel = null;
             $bookingFeeTooltip = null;
             $tripRoomSumAmount = 0;
+            $insuranceAmount = $booking->bookingInsurance?->insurance_price ?? 0;
             $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount, &$tripRoomSumAmount) {
                 if ($b->accountable_type === TripPriceCategory::class) {
                     $travellerSumAmount += $b->quantity * $b->base_price;
@@ -217,7 +218,7 @@ class PaymentController extends Controller
             $navigations = $agency->navigationMenuProvider();
 
             if ($paymentDetail) {
-                ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentLabel, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $currency, $agency);
+                ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentLabel, $booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $tripRoomSumAmount, $insuranceAmount, $currency, $agency);
 
                 // Updating the booked seats count of the trip for specific date
                 if ($booking->is_payment_settled || $booking->paid_amount > 0) {
@@ -227,7 +228,7 @@ class PaymentController extends Controller
                         if ($booking->is_payment_settled) {
                             $paymentObserver = new PaymentObserver();
                             $paymentObserver->completed($payment);
-                        }   
+                        }
                     }
                 }
                 $this->makeClientUser($booking);
@@ -244,6 +245,7 @@ class PaymentController extends Controller
                     'bookingFeeAmount' => $bookingFeeAmount,
                     'bookingFeeTooltip' => $bookingFeeTooltip,
                     'tripRoomPrice'    => $tripRoomSumAmount,
+                    'insurancePrice'    => $insuranceAmount,
                     'currency'         => $currency,
                     'navigations'      => $navigations,
                     'bankDetails'      => $bankDetails,
