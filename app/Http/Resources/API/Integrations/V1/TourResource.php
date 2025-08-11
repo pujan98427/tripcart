@@ -14,7 +14,7 @@ class TourResource extends JsonResource
         $tripDefaultPrice = $this->prices->where('is_default', 1)->first();
         $galleries = $this->getGalleryImages($this);
         $multiPackagePricing = $this->getMultiPackagePricing($tripDefaultPrice);
-        $groupDiscounts = $this->getGroupDiscounts();
+        // $groupDiscounts = $this->getGroupDiscounts();
         $tripGroupSizeTitles = optional($this->prices->first())->groupSizeTitles() ?? [];
         $includeExcludes = $this->formatIncludeExcludes();
         $hasIncludeExcludes = $includeExcludes &&
@@ -44,7 +44,7 @@ class TourResource extends JsonResource
             'faqs'                 => $this->faqFormat($this->faqs),
             'other_info'           => $this->other_info ? editorNodeToJson($this->other_info) : null,
             'galleries'            => collect($galleries)->map(fn($gallery) => $this->formatGallery($gallery)),
-            'groupDiscounts'       => $groupDiscounts,
+            // 'groupDiscounts'       => $groupDiscounts,
             'cutOfDetail'          => $this->formatCutOfDetail(),
             'difficulty_level'     => $this->formatDifficultyLevel(),
             'group_size_titles'    => $tripGroupSizeTitles,
@@ -277,18 +277,37 @@ class TourResource extends JsonResource
         ];
     }
 
+    /**
+     * Checks if the given list (JSON string or array) has items.
+     * Handles both string and array input to avoid TypeError in json_decode.
+     */
     protected function listHasItems($listJson): bool
     {
         if (!$listJson) {
             return false;
         }
 
-        $list = json_decode($listJson);
-        if (!$list || !isset($list->blocks)) {
+        // If already an array/object, use as is. If string, decode.
+        if (is_string($listJson)) {
+            $list = json_decode($listJson);
+        } elseif (is_array($listJson) || is_object($listJson)) {
+            $list = $listJson;
+        } else {
             return false;
         }
 
-        $allItems = collect($list->blocks)
+        if (!$list || !isset($list->blocks)) {
+            // If $list is array, try to convert to object for ->blocks access
+            if (is_array($list) && isset($list['blocks'])) {
+                $list = (object)$list;
+            } else {
+                return false;
+            }
+        }
+
+        $blocks = is_array($list->blocks) ? $list->blocks : (array)$list->blocks;
+
+        $allItems = collect($blocks)
             ->filter(fn($block) =>
                 isset($block->type)
                 && in_array($block->type, ['unorderedList', 'orderedList'])

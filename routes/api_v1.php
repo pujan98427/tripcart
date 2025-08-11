@@ -718,6 +718,7 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::post('/', [WebhookController::class, 'store']);
         Route::patch('/{code}', [WebhookController::class, 'update']);
         Route::patch('/{code}/change-status', [WebhookController::class, 'changeStatus']);
+        Route::patch('/{code}/change-message-visible', [WebhookController::class, 'changeMessageVisible']);
         Route::delete('/{code}', [WebhookController::class, 'destroy']);
     });
 

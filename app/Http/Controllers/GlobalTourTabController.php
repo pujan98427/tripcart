@@ -8,6 +8,7 @@ use App\Response\ApiResponse;
 use App\Http\Resources\Tour\TourTabResource;
 use App\Http\Requests\Tour\TourTabRequest;
 use App\Http\Resources\Tour\CustomTourSettingResource;
+use App\Models\CustomTourTab;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -63,7 +64,7 @@ class GlobalTourTabController extends Controller
             if (!$tourTab) {
                 return ApiResponse::error([], 'Tour tab not found', Response::HTTP_NOT_FOUND);
             }
-
+            CustomTourTab::where('tour_tab_id', $tourTab->id)->delete();
             $tourTab->delete();
             return ApiResponse::created('Tour tab deleted successfully', Response::HTTP_OK);
         } catch (\Illuminate\Database\QueryException $e) {

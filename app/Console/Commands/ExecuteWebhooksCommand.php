@@ -123,6 +123,7 @@ class ExecuteWebhooksCommand extends Command
             $webhook->refresh();
             if ($webhook->error_count >= config('webhooks.max_retries')) {
                 $webhook->is_active = false;
+                $webhook->is_message_visible = true;
                 $webhook->save();
                 if ($webhook->agency->user && $webhook->agency->user->email) {
                     $webhook->agency->user->notify(new WebhookDeactivatedNotification($webhook));
