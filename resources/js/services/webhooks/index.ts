@@ -39,6 +39,6 @@ export async function changeWebhookStatus(code, formData) {
 }
 
 // Change webhook message visible
-export async function changeWebhookMessageVisible(code, formData) {
-    return Api().patch(`/webhooks/${code}/change-message-visible`, formData);
+export async function changeWebhookMessageVisible(formData) {
+    return Api().post(`/webhooks/change-message-visible`, formData);
 }
