@@ -1699,13 +1699,23 @@ if (!function_exists('editorNodeListToJson')) {
         // If string, try to decode JSON
         if (is_string($description)) {
             $decoded = json_decode($description, true);
-            $blocks = collect($decoded['blocks'])->map(function ($block) {
-                return [
-                    'type' => $block['type'],
-                    'data' => $block['data'] ?? null
-                ];
-            });
-            return $blocks;
+
+            // Ensure $decoded is an array and has 'blocks' as a non-empty array
+            if (
+                is_array($decoded) &&
+                isset($decoded['blocks']) &&
+                is_array($decoded['blocks'])
+            ) {
+                $blocks = collect($decoded['blocks'])->map(function ($block) {
+                    return [
+                        'type' => $block['type'] ?? null,
+                        'data' => $block['data'] ?? null
+                    ];
+                });
+                return $blocks;
+            }
+
+            return null;
         }
 
         return null;

@@ -44,7 +44,7 @@ class PaymentObserver extends BaseObserver
             $webhooks = $this->webhooks($payment->booking->agency_id, $event, $payment);
             if ($webhooks->isNotEmpty()) {
                 $payment = $this->withRelationships($payment);
-                $payload = $this->makePayload($event, $payment);
+                $payload = $this->makePayload($event, $payment, $action);
                 WebhookDispatcher::dispatch(
                     $webhooks,
                     $event,
@@ -99,10 +99,18 @@ class PaymentObserver extends BaseObserver
     /**
      * Build the webhook payload for the given event and payment.
      */
-    protected function makePayload(string $event, Payment $payment): array
+    protected function makePayload(string $event, Payment $payment, string $action): array
     {
+        $payment = $payment->loadMissing('booking');
         $payload = (new PaymentResource($payment))->toArray(request());
         $payload['event'] = $event;
+        if ($payment->booking->is_payment_settled) {
+            $payload['status'] = 'completed';
+        } elseif ($payment->status == 'completed') {
+            $payload['status'] = 'partially paid';
+        } else {
+            $payload['status'] = $payment->status;
+        }
         return $payload;
     }
 }

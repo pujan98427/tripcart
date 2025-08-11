@@ -17,7 +17,8 @@ class BookingResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'code'            => $this->slug,            
+            'code'            => $this->slug,     
+            'status'          => $this->is_payment_settled?'completed':'pending',
             'trip'            => [
                 'type'       => optional($this->trip)->type,
                 'name'       => optional($this->trip)->name,
@@ -27,7 +28,7 @@ class BookingResource extends JsonResource
             'payments'        => $this->payments ? $this->payments->map(function ($payment) {
                 return [
                     'amount' => $payment->amount,
-                    'status' => $payment->status,
+                    'status' => $this->is_payment_settled ? 'completed' : 'pending',
                 ];
             })->values()->all() : [],
             'travellers'      => $this->travellers ? $this->travellers->map(function ($traveller) {

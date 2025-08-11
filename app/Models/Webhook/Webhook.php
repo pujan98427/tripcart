@@ -10,7 +10,7 @@ class Webhook extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['agency_id', 'url', 'access_type', 'is_active', 'error_count'];
+    protected $fillable = ['agency_id', 'url', 'access_type', 'is_active', 'error_count', 'is_message_visible'];
 
     protected $casts = [
         'access_type' => 'array',

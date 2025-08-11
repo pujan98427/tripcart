@@ -25,6 +25,7 @@ use App\Models\Trip;
 use App\Models\TripBookingStatus;
 use App\Models\TripPriceCategory;
 use App\Models\TripRoomSetting;
+use App\Observers\BookingObserver;
 use App\Response\ApiResponse;
 use App\Services\Booking\BookingService;
 use App\Services\Email\AccountEmailTemplateFormattingService;
@@ -299,6 +300,8 @@ class BookingController extends Controller
                 }
             }
             DB::commit();
+            $bookingObserver = new BookingObserver();
+            $bookingObserver->updated($booking->refresh());
         } catch (\Exception $e) {
             DB::rollBack();
             return ApiResponse::error([], $e->getMessage(), 500);

@@ -114,6 +114,7 @@ class WebhookController extends BaseApiController
             ];
             if ($request->filled('is_active') && filter_var($request->get('is_active'), FILTER_VALIDATE_BOOLEAN)) {
                 $data['error_count'] = 0;
+                $data['is_message_visible'] = false;
             }
             $webhook = Webhook::updateOrCreate(
                 [
@@ -153,6 +154,7 @@ class WebhookController extends BaseApiController
 
             if ($isActive === true) {
                 $data['error_count'] = 0;
+                $data['is_message_visible'] = false;
             }
 
             $webhook->update($data);
@@ -167,6 +169,20 @@ class WebhookController extends BaseApiController
                 $this->errorCode($e)
             );
         }
+    }
+
+    public function changeMessageVisible()
+    {
+        Webhook::where('agency_id', $this->userAgencyId())
+        ->update(['is_message_visible' => request()->has('is_message_visible')
+            ? filter_var(request()->get('is_message_visible'), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE)
+            : false]);
+
+        return $this->successResponse(
+            new WebhookResource(Webhook::where('agency_id', $this->userAgencyId())
+            ->first()),
+            'Webhook message visible changed successfully.'
+        );
     }
 
     /**

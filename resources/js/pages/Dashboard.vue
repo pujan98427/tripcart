@@ -22,6 +22,7 @@ import useAuthHelper from "@/composables/useAuthHelper";
 import SetupWidget from "@/components/SetupWidget.vue";
 import AlertBox from "@/components/AlertBox.vue";
 import EditorjsRender from "@/editorjs/EditorjsRender.vue";
+import { changeWebhookMessageVisible } from "@/services/webhooks";
 
 const router = useRouter();
 const { onEvent } = useEventBus();
@@ -97,6 +98,23 @@ const chartIntervalCurrent = ref(chartInterval[0].current);
 
 function toggleTableHandler(index) {
     chartIntervalCurrent.value = index;
+}
+
+// Handle webhook link click
+async function handleWebhookClick() {
+    try {
+        // Call the API to disable webhook message visibility
+        await changeWebhookMessageVisible({
+            is_message_visible: false
+        });
+        
+        // Navigate to webhooks page
+        router.push({ name: "webhooks" });
+    } catch (error) {
+        console.error("Error updating webhook message visibility:", error);
+        // Still navigate to webhooks page even if API call fails
+        router.push({ name: "webhooks" });
+    }
 }
 
 function toggleHandler(index) {
@@ -214,6 +232,41 @@ function closeModal(){
                                 >
                                 Get Started Now
                                 </router-link>
+                                .
+                            </p>
+                        </div>
+                    </div>
+                    <div v-if="authStore.user?.is_webhook_message_visible"
+                      
+                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mb-6"
+                    >
+                        <div class="space-y-1">
+                            <p class="text-sm pl-9 relative text-base-100">
+                                <span
+                                    class="inline-block mr-4 align-text-bottom absolute left-0 top-0"
+                                >
+                                    <svg
+                                        width="22"
+                                        height="19"
+                                        viewBox="0 0 22 19"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M0 19L11 0L22 19H0ZM11 16C11.2833 16 11.5208 15.9042 11.7125 15.7125C11.9042 15.5208 12 15.2833 12 15C12 14.7167 11.9042 14.4792 11.7125 14.2875C11.5208 14.0958 11.2833 14 11 14C10.7167 14 10.4792 14.0958 10.2875 14.2875C10.0958 14.4792 10 14.7167 10 15C10 15.2833 10.0958 15.5208 10.2875 15.7125C10.4792 15.9042 10.7167 16 11 16ZM10 13H12V8H10V13Z"
+                                            fill="#F2983E"
+                                        />
+                                    </svg>
+                                </span>
+                                We tried sending data through your webhook 10 times, but it didn’t work. So, we’ve disabled it to avoid issues. Please review your settings and turn it back on to keep things running smoothly.
+                               
+                                <a
+                                    href="#"
+                                    @click.prevent="handleWebhookClick"
+                                    class="text-alert-yellow font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
+                                >
+                                 Webhooks
+                                </a>
                                 .
                             </p>
                         </div>

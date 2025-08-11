@@ -27,6 +27,12 @@ class AuthUserResource extends JsonResource
     public function toArray(Request $request): array
     {
         $agency = Agency::find($this->agency_id);
+        $is_webhook_message_visible = false;
+        if ($agency) {
+            $is_webhook_message_visible = $agency->webhooks()
+                ->where('is_message_visible', true)
+                ->exists();
+        }
 
         // Permissions
         $permissionsArray = (object)[
@@ -158,6 +164,7 @@ class AuthUserResource extends JsonResource
             'subscription_remaining_milliseconds' => $subscription_remaining_milliseconds,
             'subscription_remaining_days' => $subscription_remaining_days,
             'subscription_ends_time' => $subscription_ends_time,
+            'is_webhook_message_visible' => $is_webhook_message_visible,
         ];
     }
 
