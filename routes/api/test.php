@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('webhooks')->group(function () {
-    Route::post('/', function () {
+    Route::any('/', function () {
         Log::info('Tripcart webhook received', [
             'data' => request()->all(),
         ]);
