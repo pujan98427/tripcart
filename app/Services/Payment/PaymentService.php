@@ -67,8 +67,6 @@ class PaymentService
 
         if ($isRecentlyCreated) {
             $paymentObserver->created($payment);
-        } else {
-            $paymentObserver->updated($payment);
         }
 
         if ($booking->is_payment_settled) {

@@ -101,9 +101,16 @@ class PaymentObserver extends BaseObserver
      */
     protected function makePayload(string $event, Payment $payment, string $action): array
     {
+        $payment = $payment->loadMissing('booking');
         $payload = (new PaymentResource($payment))->toArray(request());
         $payload['event'] = $event;
-        $payload['status'] = $action == 'completed' ? 'completed' : $payload['status'];
+        if ($payment->booking->is_payment_settled) {
+            $payload['status'] = 'completed';
+        } elseif ($payment->status == 'completed') {
+            $payload['status'] = 'partially paid';
+        } else {
+            $payload['status'] = $payment->status;
+        }
         return $payload;
     }
 }
