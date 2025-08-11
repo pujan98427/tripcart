@@ -218,7 +218,7 @@ function closeModal(){
                             </p>
                         </div>
                     </div>
-                    <div
+                    <div v-if="authStore.user?.is_webhook_message_visible"
                       
                         class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-lg mb-6"
                     >
