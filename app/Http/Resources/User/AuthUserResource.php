@@ -30,7 +30,6 @@ class AuthUserResource extends JsonResource
         $is_webhook_message_visible = false;
         if ($agency) {
             $is_webhook_message_visible = $agency->webhooks()
-                ->where('is_active', true)
                 ->where('is_message_visible', true)
                 ->exists();
         }
