@@ -226,7 +226,7 @@ class PaymentController extends Controller
                         BookingService::bookingCount($booking);
                         if ($booking->is_payment_settled) {
                             $paymentObserver = new PaymentObserver();
-                            $paymentObserver->completed($payment);
+                            $paymentObserver->completed($payment->refresh());
                         }   
                     }
                 }
