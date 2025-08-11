@@ -112,7 +112,8 @@
 
                     {{-- Insurance--}}
                     @if ($insuranceData['show_insurance_section'] ?? false)
-                        <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
+                        <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
+                             x-data="{ showInsurance: true }">
                             <div class="inline-flex items-start gap-4">
                             <span
                                 class="flex-shrink-0 bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
@@ -122,9 +123,9 @@
                                     <h3 class="text-tc_xl ">
                                         {{ $insuranceData['travel_insurance']['section_title'] ?? '' }}
                                     </h3>
-                                    <p class="text-tc_xs insurance-description leading-6">
+                                    <div class="insurance-description editor-content leading-6">
                                         <x-editor-description :content="$insuranceData['travel_insurance']['description'] ?? '' " />
-                                    </p>
+                                    </div>
                                 </div>
                             </div>
                             <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
@@ -138,6 +139,7 @@
                                             <div
                                                 class="relative flex items-center rounded-full cursor-pointer">
                                                 <input type="radio" id="travel_insurance_yes" name="travel_insurance" value="yes"
+                                                       x-on:change="showInsurance = true" checked
                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
                                                 <span
                                                     class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
@@ -152,6 +154,7 @@
                                             <div
                                                 class="relative flex items-center rounded-full cursor-pointer">
                                                 <input type="radio" id="travel_insurance_no" name="travel_insurance" value="no"
+                                                       x-on:change="showInsurance = false"
                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
                                                 <span
                                                     class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
@@ -166,7 +169,14 @@
                                 </div>
                             @endif
                             @if (count($insuranceData["insurance_plans"]))
-                                <div class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3">
+                                <div class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3"
+                                     x-show="showInsurance"
+                                     x-transition:enter="transition ease-out duration-300"
+                                     x-transition:enter-start="opacity-0 transform scale-95"
+                                     x-transition:enter-end="opacity-100 transform scale-100"
+                                     x-transition:leave="transition ease-in duration-200"
+                                     x-transition:leave-start="opacity-100 transform scale-100"
+                                     x-transition:leave-end="opacity-0 transform scale-95">
                                     <p class="font-semibold text-[rgb(var(--base-color-100))] text-tc_sm">
                                         {{ $insuranceData['travel_insurance']['insurance_plans_title'] ?? 'Choose Your Travel Insurance Plan' }}
                                         <span class="text-alert-red">*</span>

@@ -435,7 +435,7 @@ class CheckoutController extends Controller
         /**
          * Verification
          */
-        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee, $appliedCoupon, $trip, $fullPaymentDiscount)) {
+        if (!BookingService::verifyDetails($amount, $discount, $request->booking_fee, $appliedCoupon, $trip, $fullPaymentDiscount, $request["travel_insurance"] ?? "no")) {
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,

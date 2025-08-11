@@ -64,7 +64,7 @@
                     @endif
                 </div>
             </div>
-            <div class="bg-white rounded-lg border border-[rgb(var(--primary-color-20))] p-6"
+            <div class="bg-white rounded-lg border border-[rgb(var(--primary-color-20))] p-6 travel-insurance-plan-details editor-content"
                  x-show="showDetails"
                  x-transition:enter="transition ease-out duration-300"
                  x-transition:enter-start="opacity-0 transform scale-95"
@@ -83,5 +83,43 @@
     <!-- Hidden input for form submission -->
     @if($selectedInsurancePlan)
         <input type="hidden" name="travel_insurance_plan_id" value="{{ $selectedInsurancePlan }}" form="checkout-form" />
+        <input type="hidden" name="travel_insurance" value="yes" form="checkout-form" />
     @endif
 </div>
+@push('styles')
+    <style>
+        :is(.insurance-description, .travel-insurance-plan-details) :is(p, li, ol){
+            font-size: 0.88em;
+            line-height: 1.65;
+        }
+        :is(.insurance-description, .travel-insurance-plan-details) h1 {
+            font-size: clamp(1.556em, 1vw + 1.25em, 1.778em) !important;
+            line-height: 1.25;
+        }
+
+        :is(.insurance-description, .travel-insurance-plan-details) h2 {
+            font-size: clamp(1.333em, 1vw + 1em, 1.556em);
+            line-height: 1.3;
+        }
+
+        :is(.insurance-description, .travel-insurance-plan-details) h3 {
+            font-size: clamp(1.222em, 1vw + 0.75em, 1.333em);
+            line-height: 1.35;
+        }
+
+        :is(.insurance-description, .travel-insurance-plan-details) h4 {
+            font-size: clamp(1.12em, 1vw + 0.75em, 1.223em);
+            line-height: 1.4;
+        }
+
+        :is(.insurance-description, .travel-insurance-plan-details) h5 {
+            font-size: clamp(1em, 2vw + 0.5em, 1.111em);
+            line-height: 1.45;
+        }
+
+        :is(.insurance-description, .travel-insurance-plan-details) h6 {
+            font-size: 1em;
+            line-height: 1.5;
+        }
+    </style>
+@endpush

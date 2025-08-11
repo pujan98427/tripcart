@@ -69,11 +69,9 @@ class TravelInsurancePlan extends Component
             $this->selectedInsurancePlan = $oldData['travel_insurance_plan_id'];
         } else {
             // Find the default plan
-            $defaultPlan = collect($this->insurancePlans)->firstWhere('pivot.is_default', 1);
+            $defaultPlan = collect($this->insurancePlans)->firstWhere('is_default', 1);
             $this->selectedInsurancePlan = $defaultPlan ? $defaultPlan['id'] : null;
         }
-
-        Log::info('AAAA');
 
         $this->calculateInsurancePricing();
     }
