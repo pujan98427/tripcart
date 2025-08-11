@@ -114,6 +114,7 @@ class WebhookController extends BaseApiController
             ];
             if ($request->filled('is_active') && filter_var($request->get('is_active'), FILTER_VALIDATE_BOOLEAN)) {
                 $data['error_count'] = 0;
+                $data['is_message_visible'] = false;
             }
             $webhook = Webhook::updateOrCreate(
                 [
@@ -153,6 +154,7 @@ class WebhookController extends BaseApiController
 
             if ($isActive === true) {
                 $data['error_count'] = 0;
+                $data['is_message_visible'] = false;
             }
 
             $webhook->update($data);
