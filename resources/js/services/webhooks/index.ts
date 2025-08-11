@@ -37,3 +37,8 @@ export async function deleteWebhook(code) {
 export async function changeWebhookStatus(code, formData) {
     return Api().patch(`/webhooks/${code}/change-status`, formData);
 }
+
+// Change webhook message visible
+export async function changeWebhookMessageVisible(code, formData) {
+    return Api().patch(`/webhooks/${code}/change-message-visible`, formData);
+}
