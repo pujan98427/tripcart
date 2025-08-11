@@ -324,7 +324,7 @@ async function saveAllRedirections() {
         <main class="">
             <AsideMenu />
             <section class="pl-[282px] overflow-hidden">
-                <div class="max-w-[1139px] over px-8 py-4 bg-white mx-auto">
+                <div class="max-w-[1139px] over pl-8 pr-16 py-4 bg-white mx-auto">
                     <div class="">
                         <div class="flex items-center text-base-90 font-medium">
                             <router-link
@@ -458,7 +458,7 @@ async function saveAllRedirections() {
                         />
                         <template v-else>
                             <div
-                                class="text-left mb-20 mt-8 bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
+                                class="text-left mb-20 mt-8 bg-white border border-base-20 rounded-lg small-v-scroll max-[1440px]:overflow-x-auto max-[1440px]:overflow-y-hidden"
                             >
                                 <table class="w-full rounded-lg">
                                     <thead class="w-full">
