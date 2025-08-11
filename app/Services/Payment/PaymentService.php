@@ -55,21 +55,21 @@ class PaymentService
                 $booking->created_at->diffInSeconds($booking->updated_at) < 40
             ) {
                 $bookingObserver->created($booking);
+            } else {
+                $bookingObserver->updated($booking);
             }
         }
-
-        $payment = $payment->refresh();
         $paymentObserver = new PaymentObserver();
 
         $isRecentlyCreated = $payment->created_at
             && $payment->updated_at
             && $payment->created_at->diffInSeconds($payment->updated_at) < 40;
 
-        if ($isRecentlyCreated && !$payment->is_due_payment) {
+        if ($isRecentlyCreated) {
             $paymentObserver->created($payment);
         }
 
-        if ($booking->is_payment_settled || $payment->is_due_payment) {
+        if ($booking->is_payment_settled) {
             $paymentObserver->completed($payment);
         }
         return $this->payment->success($request, $payment);
