@@ -240,13 +240,13 @@ function closeModal(){
                                         />
                                     </svg>
                                 </span>
-                                Your webhook is currently disabled. Please enable it to continue receiving updates.
+                                We tried sending data through your webhook 10 times, but it didn’t work. So, we’ve disabled it to avoid issues. Please review your settings and turn it back on to keep things running smoothly.
                                
                                 <router-link
                                     :to="{ name: 'webhooks' }"
                                     class="text-alert-yellow font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                                 >
-                                Get Started Now
+                                 Webhooks
                                 </router-link>
                                 .
                             </p>
