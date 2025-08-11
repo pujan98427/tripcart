@@ -52,7 +52,7 @@ return [
             ],
         ],
         'enquiry_form' => [
-            'title' => 'Enquiry Form',
+            'title' => 'Inquiry Form',
             'events' => [
                 [
                     'title' => ' Get Forms',
