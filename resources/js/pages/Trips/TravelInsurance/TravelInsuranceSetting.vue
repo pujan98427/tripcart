@@ -28,6 +28,7 @@ import { useEventBus } from "@/eventBus";
 import { storeToRefs } from "pinia";
 import moment from "moment/moment";
 import { checkTripExists } from "@/services/trip";
+import { useRouter } from "vue-router";
 
 const tripStore = useTripStore();
 const tripSlug = tripStore.getOldSlug;
@@ -231,10 +232,16 @@ onUnmounted(() => {
         </div>
         <div class="border-b border-base-30 mt-3 mb-1"></div>
         <Subdued>
-            Provide flexible lodging options to suit every guest's preference.
-            From budget to luxury, let customers upgrade their experience at
-            checkout and increase your revenue with upsells. You can add
-            accommodation from global accommodation setting.
+            Set travel insurance options for this tour. Changes made here will override global settings but won’t affect other trips. To add or edit insurance plans, go to the <router-link
+                :to="{ name: 'travel-insurance-create' }"
+                class="text-primary-100"
+                target="_blank"
+            >
+                <b>
+                    Global Travel Insurance Settings
+                </b> 
+                </router-link
+            >.
         </Subdued>
     </div>
     <div class="space-y-6">
@@ -272,7 +279,7 @@ onUnmounted(() => {
                             :centerMode="true"
                             :bottomMode="true"
                         >
-                            Set the title for the section.
+                            Select whether to use predefined plans or link to an external provider.
                         </ToolTip>
                     </span>
                 </div>
@@ -299,7 +306,7 @@ onUnmounted(() => {
                                 :centerMode="true"
                                 :bottomMode="true"
                             >
-                                Set the title for the section.
+                                Pick one or more insurance plans to offer for this tour.
                             </ToolTip>
                         </span>
                     </div>
@@ -426,7 +433,7 @@ onUnmounted(() => {
                                 :centerMode="true"
                                 :bottomMode="true"
                             >
-                                Set the title for the section.
+                                Add specific information about what the insurance plan covers, such as medical, cancellation, or lost baggage.
                             </ToolTip>
                         </span>
                     </div>
@@ -458,7 +465,7 @@ onUnmounted(() => {
                                 :centerMode="true"
                                 :bottomMode="true"
                             >
-                                Set the title for the section.
+                                Label for the travel insurance link.
                             </ToolTip>
                         </span>
                     </div>
@@ -480,6 +487,18 @@ onUnmounted(() => {
                         >
                             Link
                         </label>
+                        <span
+                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                            <HelpToolSvg />
+                            <ToolTip
+                                class="!z-[99999]"
+                                :centerMode="true"
+                                :bottomMode="true"
+                            >
+                                Paste the full affiliate URL where customers can buy travel insurance.
+                            </ToolTip>
+                        </span>
                     </div>
                     <div class="flex-1">
                         <Input

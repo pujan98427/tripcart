@@ -150,7 +150,7 @@ const saveCoverageDetails = (note) => {
                                     :centerMode="true"
                                     :bottomMode="true"
                                 >
-                                    Set the title for the section.
+                                    Add a quick summary of the coverage.
                                 </ToolTip>
                             </span>
                         </div>
@@ -184,7 +184,7 @@ const saveCoverageDetails = (note) => {
                                     :centerMode="true"
                                     :bottomMode="true"
                                 >
-                                    Set the title for the section.
+                                    Set how the insurance price is calculated.
                                 </ToolTip>
                             </span>
                         </div>
@@ -210,18 +210,6 @@ const saveCoverageDetails = (note) => {
                             <label class="text-sm font-semibold text-base-100">
                                 Price
                             </label>
-                            <span
-                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                            >
-                                <HelpToolSvg />
-                                <ToolTip
-                                    class="!z-[99999]"
-                                    :centerMode="true"
-                                    :bottomMode="true"
-                                >
-                                    Set the title for the section.
-                                </ToolTip>
-                            </span>
                         </div>
                         <div class="flex-1 flex items-center gap-4">
                             <div
@@ -278,7 +266,9 @@ const saveCoverageDetails = (note) => {
                                     :centerMode="true"
                                     :bottomMode="true"
                                 >
-                                    Set the title for the section.
+                                    Add specific information about what the
+                                    insurance plan covers, such as medical,
+                                    cancellation, or lost baggage.
                                 </ToolTip>
                             </span>
                         </div>
@@ -314,7 +304,7 @@ const saveCoverageDetails = (note) => {
                                     :centerMode="true"
                                     :bottomMode="true"
                                 >
-                                    Set the title for the section.
+                                    Add a tag like "Recommended" or "Best Value" to highlight this plan.
                                 </ToolTip>
                             </span>
                         </div>

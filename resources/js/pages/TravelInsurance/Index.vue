@@ -230,10 +230,7 @@ onMounted(async () => {
                                 Travel Insurance
                             </h2>
                             <p class="text-base-70 text-sm mt-2 leading-6">
-                                Let customers add optional or mandatory
-                                insurance at checkout. Supports fixed or
-                                percentage pricing, multiple plans, policy
-                                downloads, and affiliate links.
+                                Create and customize travel insurance plans and set how they appear at checkout for all your tours.
                             </p>
                         </div>
                         <div
@@ -270,10 +267,7 @@ onMounted(async () => {
                                     Checkout Page Fields Settings
                                 </h2>
                                 <p class="text-base-70 text-sm mt-1 leading-6">
-                                    Choose from flexible travel insurance plans
-                                    that keep you safe and secure, with coverage
-                                    for medical emergencies, lost baggage, trip
-                                    interruptions, and more.
+                                    Create and customize travel insurance plans and set how they appear at checkout for all your tours.
                                 </p>
                             </div>
                             <div class="px-2.5 py-4">
@@ -299,8 +293,7 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the
-                                                    section.
+                                                    Title for the travel insurance section.
                                                 </ToolTip>
                                             </span>
                                         </div>
@@ -337,8 +330,7 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the
-                                                    section.
+                                                    Explain why guests may need travel insurance.
                                                 </ToolTip>
                                             </span>
                                         </div>
@@ -374,8 +366,7 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the
-                                                    section.
+                                                    Displayed when asking guests whether they want travel insurance.
                                                 </ToolTip>
                                             </span>
                                         </div>
@@ -412,8 +403,7 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the
-                                                    section.
+                                                    Text for the "yes" answer.
                                                 </ToolTip>
                                             </span>
                                         </div>
@@ -450,8 +440,7 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the
-                                                    section.
+                                                    Text for the "no" answer.
                                                 </ToolTip>
                                             </span>
                                         </div>
@@ -488,8 +477,7 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the
-                                                    section.
+                                                    Title above the list of insurance plans.
                                                 </ToolTip>
                                             </span>
                                         </div>
@@ -526,8 +514,7 @@ onMounted(async () => {
                                                     :centerMode="true"
                                                     :bottomMode="true"
                                                 >
-                                                    Set the title for the
-                                                    section.
+                                                    Label for the button to show plan details.
                                                 </ToolTip>
                                             </span>
                                         </div>
@@ -597,8 +584,7 @@ onMounted(async () => {
                                                         :rightMode="false"
                                                         :bottomMode="true"
                                                     >
-                                                        Set the title for the
-                                                        section.
+                                                        Name your travel insurance plan here.
                                                     </ToolTip>
                                                 </span>
                                             </div>

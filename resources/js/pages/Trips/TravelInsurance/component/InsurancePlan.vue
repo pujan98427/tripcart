@@ -126,7 +126,7 @@ const togglePlanDetails = ref(false);
                                 :centerMode="true"
                                 :bottomMode="true"
                             >
-                                Set the title for the section.
+                                Add specific information about what the insurance plan covers, such as medical, cancellation, or lost baggage.
                             </ToolTip>
                         </span>
                     </div>
@@ -157,7 +157,7 @@ const togglePlanDetails = ref(false);
                                 :centerMode="true"
                                 :bottomMode="true"
                             >
-                                Set the title for the section.
+                                Add a tag like "Recommended" or "Best Value" to highlight this plan.
                             </ToolTip>
                         </span>
                     </div>
