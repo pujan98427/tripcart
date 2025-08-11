@@ -28,7 +28,7 @@ class BookingResource extends JsonResource
             'payments'        => $this->payments ? $this->payments->map(function ($payment) {
                 return [
                     'amount' => $payment->amount,
-                    'status' => $payment->status,
+                    'status' => $this->is_payment_settled ? 'completed' : 'pending',
                 ];
             })->values()->all() : [],
             'travellers'      => $this->travellers ? $this->travellers->map(function ($traveller) {
