@@ -8,7 +8,6 @@ use App\Exceptions\ClassNotFoundException;
 use App\Models\Booking;
 use App\Models\Payment as PaymentModel;
 use App\Observers\BookingObserver;
-use App\Observers\PaymentObserver;
 use App\Payments\Payment;
 use Illuminate\Support\Str;
 
@@ -59,19 +58,7 @@ class PaymentService
                 $bookingObserver->updated($booking);
             }
         }
-        $paymentObserver = new PaymentObserver();
-
-        $isRecentlyCreated = $payment->created_at
-            && $payment->updated_at
-            && $payment->created_at->diffInSeconds($payment->updated_at) < 40;
-
-        if ($isRecentlyCreated) {
-            $paymentObserver->created($payment);
-        }
-
-        if ($booking->is_payment_settled) {
-            $paymentObserver->completed($payment);
-        }
+        
         return $this->payment->success($request, $payment);
     }
 

@@ -224,10 +224,19 @@ class PaymentController extends Controller
                     $isSameTransaction = DB::table('trip_booking_status')->where('last_transaction', sha1($booking->slug))->first();
                     if (!$isSameTransaction) {
                         BookingService::bookingCount($booking);
-                        if ($booking->is_payment_settled) {
-                            $paymentObserver = new PaymentObserver();
-                            $paymentObserver->completed($payment->refresh());
-                        }   
+
+                    $payment = $payment->refresh();
+                    $paymentObserver = new PaymentObserver();
+                    $isRecentlyCreated = $payment->created_at
+                        && $payment->updated_at
+                        && $payment->created_at->diffInSeconds($payment->updated_at) < 40;
+
+                    if ($isRecentlyCreated) {
+                        $paymentObserver->created($payment);
+                    }
+
+                    if ($booking->is_payment_settled) {
+                        $paymentObserver->completed($payment);
                     }
                 }
                 $this->makeClientUser($booking);
