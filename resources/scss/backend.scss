@@ -209,7 +209,9 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     --vs-search-input-placeholder-color: #b9c0d4;
     --vs-border-radius: 4px;
 }
-
+.v-select .vs__search.vs--open  .vs__search {
+    width:auto!important;
+}
 .vs--open .vs__dropdown-toggle {
     border-bottom-color: #dcdfea !important;
     --vs-border-radius: 4px;
