@@ -28,7 +28,7 @@ class TravelInsuranceResource extends JsonResource
             'plans' => TravelInsurancePlanResource::collection($this->whenLoaded('plans')),
             'pricingOptions' => [
                 ['label' => 'Fixed Per Person', 'value' => 'fixed'],
-                ['label' => 'Percentage of Trip Cost', 'value' => 'percentage'],
+                ['label' => 'Percentage of Tour Cost', 'value' => 'percentage'],
             ]
         ];
     }

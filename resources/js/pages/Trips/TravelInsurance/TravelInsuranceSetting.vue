@@ -245,7 +245,7 @@ onUnmounted(() => {
                         class="text-sm font-semibold text-base-100"
                         for="travel-insurance-mandatory"
                     >
-                        Make Travel Insurance mandatory
+                        Make Travel Insurance Mandatory
                     </label>
                 </div>
                 <div class="flex-1">

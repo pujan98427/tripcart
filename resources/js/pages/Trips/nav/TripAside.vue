@@ -135,17 +135,17 @@ const asideMenus = [
         type: 'menu',
     },
     {
+        name: 'Travel Insurance',
+        icon: ShieldCheckSvg,
+        event: 'TravelInsuranceSetting',
+        type: 'menu',
+    },
+    {
         name: 'Booking Link',
         icon: CustomBookingLinkSvg,
         event: 'CustomBookingLinkSetting',
         type: 'menu',
         divider: true,
-    },
-    {
-        name: 'Travel Insurance',
-        icon: ShieldCheckSvg,
-        event: 'TravelInsuranceSetting',
-        type: 'menu',
     },
 ];
 const tourTabs = ref([]);

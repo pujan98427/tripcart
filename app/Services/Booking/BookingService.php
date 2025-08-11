@@ -34,9 +34,9 @@ class BookingService extends SetterService
      * @param   $trip
      * @return boolean
      */
-    public static function verifyDetails(string $total, ?string $discount, ?string $booking_fee, $appliedCoupon = null, $trip = null, $fullPaymentDiscount = 0): bool
+    public static function verifyDetails(string $total, ?string $discount, ?string $booking_fee, $appliedCoupon = null, $trip = null, $fullPaymentDiscount = 0, $requireTravelInsurance = "no"): bool
     {
-        $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice, $appliedCoupon, $trip, $fullPaymentDiscount);
+        $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice, $appliedCoupon, $trip, $fullPaymentDiscount, $requireTravelInsurance == "yes");
         $verification->startProcess();
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
@@ -304,10 +304,10 @@ class BookingService extends SetterService
     {
 //        $bookingsCount = self::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
         $startAt       = $startingDate." 00:00:00";
-        $bookingsCount = isset($bookedSeats[$startAt]) && isset($bookedSeats[$startAt]['booking_count']) 
-            ? $bookedSeats[$startAt]['booking_count'] 
+        $bookingsCount = isset($bookedSeats[$startAt]) && isset($bookedSeats[$startAt]['booking_count'])
+            ? $bookedSeats[$startAt]['booking_count']
             : 0;
-        
+
         $totalPax      = $tripDate->total_pax;
 
         // Setting the max pax of primary category if max pax of date is not set

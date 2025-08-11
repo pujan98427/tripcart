@@ -40,17 +40,20 @@ class TravelInsurancePlan extends Component
         $this->travelInsurance = $travelInsurance;
         $this->categories = $categories;
         $this->insurancePlans = $insurancePlans->sortBy("pivot.order")->map(function ($insurancePlan) use ($currency, $days) {
-            $insurancePlan['short_description'] = $insurancePlan->pivot->short_description ?? '';
-            $insurancePlan['coverage_details'] = $insurancePlan->pivot->coverage_details ?? '';
-            $insurancePlan['label'] = $insurancePlan->pivot->label ?? '';
-            $insurancePlan['is_default'] = $insurancePlan->pivot->is_default ?? 0;
-            $insurancePlan['price'] = roundOff($insurancePlan->pivot->price ?? 0);
-            $insurancePlan['percentage'] = roundOff($insurancePlan->pivot->price ?? 0);
-            $insurancePlan['price_per_traveler'] =  0;
-            $insurancePlan['price_per_day'] =  roundOff($insurancePlan['price'] / $days);
-
-            return $insurancePlan;
-        });
+            return [
+                'id' => $insurancePlan->id,
+                'title' => $insurancePlan->title,
+                'pricing_type' => $insurancePlan->pricing_type,
+                'short_description' => $insurancePlan->pivot->short_description ?? '',
+                'coverage_details' => $insurancePlan->pivot->coverage_details ?? '',
+                'label' => $insurancePlan->pivot->label ?? '',
+                'is_default' => $insurancePlan->pivot->is_default ?? 0,
+                'price' => roundOff($insurancePlan->pivot->price ?? 0),
+                'percentage' => roundOff($insurancePlan->pivot->price ?? 0),
+                'price_per_traveler' => 0,
+                'price_per_day' => roundOff(($insurancePlan->pivot->price ?? 0) / $days),
+            ];
+        })->toArray();
         $this->currency = $currency;
         $this->oldData = $oldData;
 
@@ -66,21 +69,11 @@ class TravelInsurancePlan extends Component
             $this->selectedInsurancePlan = $oldData['travel_insurance_plan_id'];
         } else {
             // Find the default plan
-            $defaultPlan = collect($this->insurancePlans)->firstWhere('pivot.is_default', 1);
+            $defaultPlan = collect($this->insurancePlans)->firstWhere('is_default', 1);
             $this->selectedInsurancePlan = $defaultPlan ? $defaultPlan['id'] : null;
         }
 
-        //        $this->calculateInsurancePricing();
-    }
-
-    public function pricePerTraveler(TravelInsurance $insurancePlan): float
-    {
-        if ($insurancePlan->pricing_type === 'fixed') {
-            return roundOff($insurancePlan->pivot->price);
-        } else {
-            $percentage = $insurancePlan->pivot->price ?? 0;
-            return roundOff($percentage);
-        }
+        $this->calculateInsurancePricing();
     }
 
     /**
@@ -92,8 +85,6 @@ class TravelInsurancePlan extends Component
     {
         return view('livewire.travel-insurance-plan');
     }
-
-    public function toggleInsurancePlan($id) {}
 
     /**
      * Select an insurance plan and calculate pricing

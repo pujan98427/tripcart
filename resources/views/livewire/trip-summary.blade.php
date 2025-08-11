@@ -384,7 +384,7 @@
 
                         @if ($selectedInsurancePlan && $insuranceTotal > 0)
                             <div class="space-y-1">
-                                <label class="text-tc_sm font-semibold block">{{  'Insurance' }}</label>
+                                <label class="text-tc_sm font-semibold block">{{  'Travel Insurance:' }}</label>
                                 <div class="space-y-1">
                                     <div class="flex justify-between gap-4 items-center">
                                         <div class="max-w-[220px]">
