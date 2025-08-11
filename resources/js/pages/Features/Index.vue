@@ -322,7 +322,7 @@ const updateFeatureStatus = (section, value) => {
                             <div class="border relative border-base-30  rounded-lg flex flex-col justify-between">
                                 <div class="p-4">
                                     <h3 class="mt-2">Travel Insurance</h3>
-                                    <p class="mt-2 text-sm text-base-70">Offer travel insurance options to protect your customers' trips.</p>
+                                    <p class="mt-2 text-sm text-base-70">This feature allows you to offer travel insurance with your tours.</p>
                                 </div>
                                 <div class="border-t border-base-30 "></div>
 
