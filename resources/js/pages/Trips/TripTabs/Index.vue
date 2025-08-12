@@ -235,6 +235,9 @@ const confirmDelete = async (): Promise<void> => {
                     leave-to-class="transform opacity-0 scale-95"
                 >
                     <DeleteModal
+                        title="Are you sure you want to delete this Tour Tab?"
+                        description="Once deleted, it will be removed from all trips where it's used. This action cannot be undone."
+                        classes="z-1 w-full max-w-[596px]"
                         v-if="show_delete_modal"
                         @confirmDelete="confirmDelete"
                         @cancelDelete="show_delete_modal = false"
