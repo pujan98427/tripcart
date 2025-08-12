@@ -10,6 +10,10 @@ abstract class BaseObserver
 {
     protected function webhooks(int $agencyId, string $event, Model $model)
     {
+        $agencyUsages = agencyUsages($agencyId);
+        if(isset($agencyUsages['webhooks']) && !$agencyUsages['webhooks']){
+            return collect([]);
+        }
         return Webhook::with([
             'agency',
             'events' => function ($query) use ($event, $model) {

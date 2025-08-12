@@ -43,10 +43,6 @@ class FormController extends BaseApiController
             return $errorResponse;
         }
 
-        if (request()->has('code')) {
-            return $this->show($type, request()->get('code'));
-        }
-
         if (!$this->hasAccessTo('enquiry_form.view_all')) {
             return $this->errorResponse('You are not authorized to access this resource.', 403);
         }

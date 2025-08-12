@@ -44,9 +44,6 @@ class BookingController extends BaseApiController
      */
     public function list()
     {
-        if(request()->has('code')){
-            return $this->show(request()->get('code'));
-        }
         if(!$this->hasAccessTo('booking.view_all')){
             return $this->errorResponse('You are not authorized to access this resource.', 403);
         }
