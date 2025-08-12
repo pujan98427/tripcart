@@ -3,16 +3,13 @@
 namespace App\Livewire;
 
 use App\Enums\DepositType;
-use App\Enums\IntegrationType;
 use App\Http\Resources\Coupon\CouponResource;
-use App\Models\BookingFee;
 use App\Models\Coupon;
 use App\Models\CouponUseLog;
 use App\Models\GatewayMethodConset;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Services\Booking\BookingService;
-use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -22,7 +19,6 @@ use Livewire\Attributes\On;
 use Livewire\Attributes\Computed;
 use App\Traits\Checkout\CheckoutTraits;
 use DateTime;
-use Illuminate\Auth\Access\Gate;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Session;
 
@@ -34,20 +30,19 @@ class TripSummary extends Component
     public $trip = [];
     public $params = [];
     public $tripDates = [];
-    public array $categoryId = [];
     public $priceCategories = [];
     public $dateWithPrice = [];
     public $maxPax = 0;
     public array $travellerDetail = [];
     public array $initialPriceForReference = [];
     public array $initialServicesForReference = [];
-    public int $travellerSubtotal = 0;
-    public int $bookingFeePrice = 0;
-    public int $travellerDiscount = 0;
+    public float $travellerSubtotal = 0;
+    public float $bookingFeePrice = 0;
+    public float $travellerDiscount = 0;
     public $extraServices = [];
     public array $tripRoomsSummary = [];
-    public int $tripRoomPriceTotal = 0;
-    public int $extraServiceSubtotal = 0;
+    public float $tripRoomPriceTotal = 0;
+    public float $extraServiceSubtotal = 0;
     public int $coupon_count = 0;
     public $currency = '';
     public $oldData = [];
@@ -264,11 +259,11 @@ class TripSummary extends Component
                 $service_reference['quantity']                    = $quantity;
                 $service_reference['service_id']                  = $service_item['extra_service_id'];
                 $service_reference['service_item_slug']           = $service_item['slug'];
-                $service_reference['initialServicesForReference'] = intval($service_reference['price']) * intval($service_reference['quantity']);
+                $service_reference['initialServicesForReference'] = floatval($service_reference['price']) * intval($service_reference['quantity']);
                 $this->initialServicesForReference[$index]        = $service_reference;
-                $this->extraServiceSubtotal                       += intval($service_reference['price']) * intval($service_reference['quantity']);
+                $this->extraServiceSubtotal                       += floatval($service_reference['price']) * intval($service_reference['quantity']);
             } else {
-                $this->extraServiceSubtotal += intval($service_reference['price']) * intval($service_reference['quantity']);
+                $this->extraServiceSubtotal += floatval($service_reference['price']) * intval($service_reference['quantity']);
             }
         }
         $this->dispatch('update-deposit-amount');
@@ -299,7 +294,7 @@ class TripSummary extends Component
                 $room["quantity"]                 = $trip_room['quantity'];
                 $room["travellers_count"]         = $trip_room['travellers_count'];
                 $this->tripRoomsSummary[]         = $room;
-                $this->tripRoomPriceTotal         += intval($trip_room['price']) * $trip_room['quantity'];
+                $this->tripRoomPriceTotal         += floatval($trip_room['price']) * $trip_room['quantity'];
             }
         }
         $this->dispatch('update-deposit-amount');
@@ -342,28 +337,28 @@ class TripSummary extends Component
     }
 
     #[Computed]
-    public function travellerTotalPrice(): int
+    public function travellerTotalPrice()
     {
         return $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->tripRoomPriceTotal;
     }
 
     #[Computed]
-    public function travellerSubTotalPrice(): int
+    public function travellerSubTotalPrice()
     {
         return $this->travellerSubtotal - $this->travellerDiscount;
     }
 
     #[Computed]
-    public function travellerBookingFee(): int
+    public function travellerBookingFee()
     {
         $this->bookingFeePrice = 0;
         if (!$this->bookingFee || ($this->bookingFee && $this->bookingFee->show_booking_fee == false)) {
             return 0;
         }
-        return ($this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->tripRoomPriceTotal + $this->insuranceTotal) * $this->bookingFee->booking_fee_percentage / 100;
+        return roundToDecimal(($this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal + $this->tripRoomPriceTotal + $this->insuranceTotal) * $this->bookingFee->booking_fee_percentage / 100);
     }
 
-    #[Computed] public function travellerTotalGrandPrice(): int
+    #[Computed] public function travellerTotalGrandPrice()
     {
         if ($this->partialPayment) {
             $this->fullPaymentDiscountValue = 0;
@@ -416,7 +411,7 @@ class TripSummary extends Component
                             'selling_price'         => $temp['selling_price'],
                             'crossed_price'         => $temp['crossed_price'],
                             'discount_amount'       => $discount_condition_check ? $temp['crossed_price'] - $temp['selling_price'] : 0,
-                            'discount_percentage'   => $discount_condition_check ? roundOff((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
+                            'discount_percentage'   => $discount_condition_check ? roundToDecimal(((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100)) : null,
                         ];
                     }
                 }
@@ -443,7 +438,7 @@ class TripSummary extends Component
                         'selling_price'         => $temp['selling_price'],
                         'crossed_price'         => $temp['crossed_price'],
                         'discount_amount'       => $discount_condition_check ? $temp['crossed_price'] - $temp['selling_price'] : 0,
-                        'discount_percentage'   => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
+                        'discount_percentage'   => $discount_condition_check ? roundToDecimal(((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100), 2) : null,
                     ];
                 }
             }
@@ -464,7 +459,7 @@ class TripSummary extends Component
             ];
         }
         foreach ($this->initialServicesForReference as $service) {
-            $this->extraServiceSubtotal += intval($service['price']) * intval($service['quantity']);
+            $this->extraServiceSubtotal += $service['price'] * $service['quantity'];
         }
     }
 
@@ -504,7 +499,7 @@ class TripSummary extends Component
         $depositPayment = data_get($agencyUsages, 'deposit_payment');
         $discountOnFullValue = $agency->discount_on_full_payment_value;
         // get the discount on subtotal price
-        $discount = ceil($this->actualSubTotal() * ($discountOnFullValue / 100));
+        $discount = roundToDecimal(($this->actualSubTotal() * ($discountOnFullValue / 100)));
         if (!$agency->discount_on_full_payment || !$depositPayment) {
             return;
         }
@@ -564,7 +559,7 @@ class TripSummary extends Component
         if ($this->depositType === DepositType::FIXED_AMOUNT->value) {
             $this->depositAmount = $this->depositValue;
         } elseif ($this->depositType === DepositType::PERCENTAGE->value) {
-            $this->depositAmount = ($this->depositValue / 100) * $this->trip->selling_price;
+            $this->depositAmount = roundToDecimal(($this->depositValue / 100) * $this->trip->selling_price);
         }
     }
 
@@ -618,14 +613,14 @@ class TripSummary extends Component
                     $totalPrice = $this->actualSubTotal();
 
                     if ($coupon->value_type === 'percentage') {
-                        $discount = $totalPrice * ($value / 100);
+                        $discount = roundToDecimal($totalPrice * ($value / 100));
                     } elseif ($coupon->value_type === 'fixed') {
                         $discount = $value;
                     } else {
                         $discount = 0;
                     }
                     // Set the coupon discount
-                    $this->couponDiscount = ceil($discount);
+                    $this->couponDiscount = roundToDecimal($discount);
                     $this->couponAlertMessage = null;
 
                     // Now dispatch the event after recalculation

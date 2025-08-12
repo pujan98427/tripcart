@@ -383,6 +383,7 @@ if (!function_exists('planUsagesMapper')) {
             $storage_space = config('travel-sass.allowed_files_storage_size_to_trial_access');
             $depositPayment = config('travel-sass.allowed_deposit_payment_size_to_trial_access');
             $accommodation = config('travel-sass.allowed_accommodation_size_to_trial_access');
+            $travelInsurance = config('travel-sass.allowed_travel_insurance');
             $bookingFee = config('travel-sass.allowed_booking_fee_size_to_trial_access');
             $discountCoupon = config('travel-sass.allowed_discount_coupon_trial_access');
             $customPayment = config('travel-sass.allowed_custom_payment_trial_access');
@@ -396,6 +397,7 @@ if (!function_exists('planUsagesMapper')) {
             $storage_space = $features['files_storage_size'] ?? config('travel-sass.allowed_files_storage_size_to_trial_access');
             $depositPayment = $features['deposit_payment_size'] ?? config('travel-sass.allowed_deposit_payment_size_to_trial_access');
             $accommodation = $features['accommodation_size'] ?? config('travel-sass.allowed_accommodation_size_to_trial_access');
+            $travelInsurance = $features['travel_insurance'] ?? config('travel-sass.allowed_travel_insurance');
             $bookingFee = $features['booking_fee_size'] ?? config('travel-sass.allowed_booking_fee_size_to_trial_access');
             $discountCoupon = $features['discount_coupon_size'] ?? config('travel-sass.allowed_discount_coupon_trial_access');
             $customPayment = $features['custom_payment_size'] ?? config('travel-sass.allowed_custom_payment_trial_access');
@@ -848,6 +850,14 @@ if (!function_exists('roundOff')) {
         } else {
             return (float) number_format((float) $field, 2, '.', '');
         }
+    }
+}
+
+
+if (!function_exists('roundToDecimal')) {
+    function roundToDecimal($value, $decimal = 2): float
+    {
+        return round($value, $decimal);
     }
 }
 

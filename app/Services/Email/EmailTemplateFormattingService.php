@@ -69,7 +69,7 @@ class EmailTemplateFormattingService
         if ($bookingFee && $bookingFee->show_booking_fee == true) {
             $showBookingFee = true;
             $bookingFeeLabel = $bookingFee->booking_fee_label;
-            $bookingFeeAmount = ceil((int)$booking->booking_fee);
+            $bookingFeeAmount = (float)$booking->booking_fee;
         }
         $fillUpTable = [
             '{tour_name}' => $booking->trip->name,

@@ -192,7 +192,7 @@ class PaymentController extends Controller
             if ($bookingFee && $bookingFee->show_booking_fee == true) {
                 $showBookingFee = true;
                 $bookingFeeLabel = $bookingFee->booking_fee_label;
-                $bookingFeeAmount = ceil((int)$booking->booking_fee);
+                $bookingFeeAmount = (float)$booking->booking_fee;
                 $bookingFeeTooltip = $bookingFee->booking_fee_tooltip;
             }
             $endsOn = Carbon::parse($booking->starts_at);
