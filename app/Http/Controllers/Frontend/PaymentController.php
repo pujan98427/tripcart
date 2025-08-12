@@ -228,10 +228,15 @@ class PaymentController extends Controller
                         
                         $payment = $payment->refresh();
                         $paymentObserver = new PaymentObserver();
-                        $isRecentlyCreated = $payment->created_at
-                            && $payment->updated_at
-                            && $payment->created_at->diffInSeconds($payment->updated_at) < 40;
+                        $booking = $booking->refresh();
+                        $bookingObserver = new BookingObserver();
 
+                        $isRecentlyCreated = $payment->created_at && $payment->updated_at && $payment->created_at->diffInSeconds($payment->updated_at) < 40;
+                        $isBookingCreated = $booking->created_at && $booking->updated_at && $booking->created_at->diffInSeconds($booking->updated_at) < 40;
+                        
+                        if ($isBookingCreated) {
+                            $bookingObserver->created($booking);
+                        }
                         if ($isRecentlyCreated) {
                             $paymentObserver->created($payment);
                         }
@@ -239,16 +244,7 @@ class PaymentController extends Controller
                         if ($booking->is_payment_settled) {
                             $paymentObserver->completed($payment);
                         }
-
-                        $booking = $booking->refresh();
-                        $bookingObserver = new BookingObserver();
-                        if (
-                            $booking->created_at &&
-                            $booking->updated_at &&
-                            $booking->created_at->diffInSeconds($booking->updated_at) < 40
-                        ) {
-                            $bookingObserver->created($booking);
-                        } else {
+                        if (!$isBookingCreated) {
                             $bookingObserver->updated($booking);
                         }
                     }
