@@ -102,6 +102,7 @@ class Paypal extends Payment
     
                 throw new PaymentException('Paypal Payment process error');
             }else{
+                Log::error('Paypal Payment process error', ['accessToken' => $accessToken]);
                 $title = isset($accessToken['error']['error']) ? str_replace('_', ' ', $accessToken['error']['error']) : 'Invalid Client';
                 $description = isset($accessToken['error']['error_description']) ? str_replace('_', ' ', $accessToken['error']['error_description']) : 'Client Authentication failed.';
                 throw new PaymentGatewayException(402, $title, $description);
