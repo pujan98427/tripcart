@@ -39,6 +39,13 @@ class CheckApiKey
             ], Response::HTTP_UNAUTHORIZED);
         }
 
+        $agencyUsages = agencyUsages($credential->agency_id);
+        if(isset($agencyUsages['access_credentials']) && !$agencyUsages['access_credentials']){
+            return response()->json([
+                'error' => 'Authentication failed: Access credentials expired.'
+            ], Response::HTTP_UNAUTHORIZED);
+        }
+
         $request->attributes->set('agency_id', $credential->agency_id);
         $request->attributes->set('access_type', $credential->access_type);
 
