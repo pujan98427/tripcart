@@ -71,7 +71,10 @@ class TourController extends BaseApiController
                 ['is_published', true],
                 ['is_active', true],
                 ['agency_id', $this->agencyId()],
-            ]);
+            ]) ->when(request()->filled('key'), function ($query) {
+                $key = request()->get('key');
+                $query->where('name', 'like', '%' . $key . '%');
+            });
     }
 
     /**
@@ -81,9 +84,6 @@ class TourController extends BaseApiController
      */
     public function list()
     {
-        if(request()->has('slug')){
-            return $this->show(request()->get('slug'));
-        }
         if(!$this->hasAccessTo('tour.view_all')){
             return $this->errorResponse('You are not authorized to access this resource.', 403);
         }
@@ -115,6 +115,9 @@ class TourController extends BaseApiController
             return $this->errorResponse('You are not authorized to access this resource.', 403);
         }
         $tour = $this->tourQuery()->where('slug', $slug)->first();
+        if (!$tour) {
+            return $this->errorResponse('Tour not found.', 404);
+        }
         return $this->successResponse(new TourResource($tour));
     }
 }
