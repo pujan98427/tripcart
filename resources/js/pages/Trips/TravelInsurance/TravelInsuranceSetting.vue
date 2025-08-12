@@ -18,7 +18,6 @@ import InsurancePlan from "./component/InsurancePlan.vue";
 import { usePackageStore } from "@/store/usePackageStore";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getSelectedTools } from "@/editorjs/editorTools";
-import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
 import { createToaster } from "@/toast";
 import { getTripInsurance, saveTripInsurance } from "@/services/trip-insurance";
@@ -29,6 +28,7 @@ import moment from "moment/moment";
 import { checkTripExists } from "@/services/trip";
 import { useRouter } from "vue-router";
 import FileSvg from "@/svgs/FileSvg.vue";
+import FormRow from "@/components/Form/FormRow.vue";
 
 const tripStore = useTripStore();
 const tripSlug = tripStore.getOldSlug;
@@ -262,68 +262,42 @@ onUnmounted(() => {
                     />
                 </div>
             </div>
-            <div class="flex flex-col md:items-center md:flex-row gap-8">
-                <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="travel-insurance-type"
-                    >
-                        Travel Insurance Type
-                    </label>
-                    <span
-                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                    >
-                        <HelpToolSvg />
-                        <ToolTip
-                            class="!z-[99999]"
-                            :centerMode="true"
-                            :bottomMode="true"
-                        >
-                            Select whether to use predefined plans or link to an external provider.
-                        </ToolTip>
-                    </span>
-                </div>
-                <div class="flex-1 max-w-[512px]">
+            <FormRow
+                label="Travel Insurance Type"
+                labelFor="travel-insurance-type"
+                description="Select whether to use predefined plans or link to an external provider."
+            >
+                <template #input>
+                    <div class="max-w-[512px]">
                     <RadioButtonGroup
                         v-model="tripTravelInsurance.insuranceType"
                         :options="travelInsuranceTypeOptions"
                         name="travel_insurance_type"
                     />
                 </div>
-            </div>
+                </template>
+            </FormRow>
             <template v-if="tripTravelInsurance.insuranceType === 'predefined'">
-                <div class="flex flex-col md:items-center md:flex-row gap-8">
-                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label class="text-sm font-semibold text-base-100">
-                            Choose Travel Insurance
-                        </label>
-                        <span
-                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                        >
-                            <HelpToolSvg />
-                            <ToolTip
-                                class="!z-[99999]"
-                                :centerMode="true"
-                                :bottomMode="true"
-                            >
-                                Pick one or more insurance plans to offer for this tour.
-                            </ToolTip>
-                        </span>
-                    </div>
-                    <div class="flex-1 max-w-[512px]">
-                        <v-select
-                            v-model="tripTravelInsurance.selectedInsurances"
-                            :options="availableInsurancePlans"
-                            class="w-full text-[12px] font-medium"
-                            clearable
-                            multiple
-                            placeholder="Select Travel Insurance"
-                            selectOnTab
-                            :reduce="(option) => option"
-                            label="title"
-                        />
-                    </div>
-                </div>
+                <FormRow
+                    label="Choose Travel Insurance"
+                    description="Pick one or more insurance plans to offer for this tour."
+                >
+                    <template #input>
+                        <div class="max-w-[512px]">
+                            <v-select
+                                v-model="tripTravelInsurance.selectedInsurances"
+                                :options="availableInsurancePlans"
+                                class="w-full text-[12px] font-medium"
+                                clearable
+                                multiple
+                                placeholder="Select Travel Insurance"
+                                selectOnTab
+                                :reduce="(option) => option"
+                                label="title"
+                            />
+                        </div>
+                    </template>  
+                </FormRow>
                 <div
                     class="small-v-scroll max-[1280px]:overflow-x-auto max-[1280px]:overflow-y-hidden"
                 >
@@ -416,28 +390,12 @@ onUnmounted(() => {
                 </div>
             </template>
             <template v-else>
-                <div class="flex flex-col md:items-center md:flex-row gap-8">
-                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="affiliate-description"
-                        >
-                            Description
-                        </label>
-                        <span
-                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                        >
-                            <HelpToolSvg />
-                            <ToolTip
-                                class="!z-[99999]"
-                                :centerMode="true"
-                                :bottomMode="true"
-                            >
-                                Add specific information about what the insurance plan covers, such as medical, cancellation, or lost baggage.
-                            </ToolTip>
-                        </span>
-                    </div>
-                    <div class="flex-1">
+                <FormRow
+                    label="Description"
+                    labelFor="affiliate-description"
+                    description="Add specific information about what the insurance plan covers, such as medical, cancellation, or lost baggage."
+                >
+                    <template #input>
                         <textarea
                             v-model="tripTravelInsurance.affiliateDescription"
                             type="text"
@@ -446,30 +404,15 @@ onUnmounted(() => {
                             rows="4"
                             id="affiliate-description"
                         />
-                    </div>
-                </div>
-                <div class="flex flex-col md:items-center md:flex-row gap-8">
-                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="affiliate-label"
-                        >
-                            Link Label
-                        </label>
-                        <span
-                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                        >
-                            <HelpToolSvg />
-                            <ToolTip
-                                class="!z-[99999]"
-                                :centerMode="true"
-                                :bottomMode="true"
-                            >
-                                Label for the travel insurance link.
-                            </ToolTip>
-                        </span>
-                    </div>
-                    <div class="flex-1">
+                    </template>
+                </FormRow>
+                
+                <FormRow
+                    label="Link Label"
+                    labelFor="affiliate-label"
+                    description="Label for the travel insurance link."
+                >
+                    <template #input>
                         <Input
                             v-model="tripTravelInsurance.affiliateLabel"
                             type="text"
@@ -477,30 +420,15 @@ onUnmounted(() => {
                             placeholder="Link Label"
                             id="affiliate-label"
                         />
-                    </div>
-                </div>
-                <div class="flex flex-col md:items-center md:flex-row gap-8">
-                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="affiliate-label"
-                        >
-                            Link
-                        </label>
-                        <span
-                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                        >
-                            <HelpToolSvg />
-                            <ToolTip
-                                class="!z-[99999]"
-                                :centerMode="true"
-                                :bottomMode="true"
-                            >
-                                Paste the full affiliate URL where customers can buy travel insurance.
-                            </ToolTip>
-                        </span>
-                    </div>
-                    <div class="flex-1">
+                    </template>
+                </FormRow>
+                
+                <FormRow
+                    label="Link"
+                    labelFor="affiliate-link"
+                    description="Paste the full affiliate URL where customers can buy travel insurance."
+                >
+                    <template #input>
                         <Input
                             v-model="tripTravelInsurance.affiliateLink"
                             type="text"
@@ -508,13 +436,9 @@ onUnmounted(() => {
                             placeholder="Link"
                             id="affiliate-link"
                         />
-                    </div>
-                </div>
+                    </template>
+                </FormRow>
             </template>
-            <!--            <div class="border-b border-base-30"></div>-->
-            <!--            <Button @click="saveTripInsuranceData" :loading="isSaving"-->
-            <!--                >Save</Button-->
-            <!--            >-->
         </div>
     </div>
 </template>
