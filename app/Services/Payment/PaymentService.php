@@ -46,19 +46,6 @@ class PaymentService
             $payment->booking->paying_due_amount = true;
         }
         $this->payment->setBooking($booking);
-        if ($booking) {
-            $bookingObserver = new BookingObserver();
-            if (
-                $booking->created_at &&
-                $booking->updated_at &&
-                $booking->created_at->diffInSeconds($booking->updated_at) < 40
-            ) {
-                $bookingObserver->created($booking);
-            } else {
-                $bookingObserver->updated($booking);
-            }
-        }
-        
         return $this->payment->success($request, $payment);
     }
 

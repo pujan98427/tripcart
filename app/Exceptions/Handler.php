@@ -32,6 +32,18 @@ class Handler extends ExceptionHandler
 
     public function render($request, Throwable $e): JsonResponse|Response|RedirectResponse
     {
+        if ($e instanceof PaymentGatewayException) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'title' => $e->title,
+                    'description' => $e->description
+                ], $e->statusCode);
+            }
+            return response()->view('errors.payment-gateway', [
+                'title' => $e->title,
+                'description' => $e->description
+            ], $e->statusCode);
+        }
         if ($request->expectsJson()){
             if ($e instanceof ModelNotFoundException) {
                 $message = @class_basename($e->getModel()) . ' not found.';
