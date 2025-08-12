@@ -361,7 +361,8 @@ if (!function_exists('basicPlanUsages')) {
                 'custom-booking-link',
                 'white-label',
                 'access-credentials',
-                'webhooks'
+                'webhooks',
+                'travel-insurance'
             ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', $feature['slug']) . "_size";
@@ -391,6 +392,7 @@ if (!function_exists('planUsagesMapper')) {
             $whiteLabel = config('travel-sass.allowed_white_label_trial_access');
             $accessCredentials = config('travel-sass.allowed_access_credentials_trial_access');
             $webhooks = config('travel-sass.allowed_webhooks_trial_access');
+            $travelInsurance = config('travel-sass.allowed_travel_insurance_trial_access');
         } else {
             $email_size = $features['email_notifications_size'] ?? config('travel-sass.allowed_email_notifications_size_to_trial_access');
             $team_size = $features['team_members_size'] ?? config('travel-sass.allowed_team_members_size_to_trial_access');
@@ -405,6 +407,7 @@ if (!function_exists('planUsagesMapper')) {
             $whiteLabel = $features['white_label_size'] ?? config('travel-sass.allowed_white_label_trial_access');
             $accessCredentials = $features['access_credentials_size'] ?? config('travel-sass.allowed_access_credentials_trial_access');
             $webhooks = $features['webhooks_size'] ?? config('travel-sass.allowed_webhooks_trial_access');
+            $travelInsurance = $features['travel_insurance_size'] ?? config('travel-sass.allowed_travel_insurance_trial_access');
         }
 
         $space_usages = agencyStorageUsages($agencyID);
@@ -481,6 +484,7 @@ if (!function_exists('planUsagesMapper')) {
             'white_label' => (bool) $whiteLabel,
             'access_credentials' => (bool) $accessCredentials,
             'webhooks' => (bool) $webhooks,
+            'travel_insurance' => (bool) $travelInsurance,
         ];
     }
 }

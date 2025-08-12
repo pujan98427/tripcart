@@ -78,6 +78,7 @@ return [
     'allowed_white_label_trial_access' => env('ALLOWED_WHITE_LABEL_TRIAL_ACCESS', false),
     'allowed_access_credentials_trial_access' => env('ALLOWED_ACCESS_CREDENTIALS_TRIAL_ACCESS', false),
     'allowed_webhooks_trial_access' => env('ALLOWED_WEBHOOKS_TRIAL_ACCESS', false),
+    'allowed_travel_insurance_trial_access' => env('ALLOWED_TRAVEL_INSURANCE_TRIAL_ACCESS', false),
     /**
      * Tripcart user expired days
      */

@@ -426,6 +426,7 @@ const allMenuItems = [
                     "custom-css",
                     "altitude-chart",
                     "itinerary-info",
+                    "travel-insurance-create",
                 ],
             },
             {

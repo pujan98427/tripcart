@@ -59,6 +59,7 @@ export type PlansAndUsages = {
     custom_payment: boolean;
     access_credentials: boolean;
     webhooks: boolean;
+    travel_insurance: boolean;
 };
 
 export type PublicProfile = {
