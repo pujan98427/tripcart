@@ -41,10 +41,13 @@ class PaymentObserver extends BaseObserver
     protected function dispatchWebhook(string $event, Payment $payment, string $action): void
     {
         try {
+            $payment = $this->withRelationships($payment);
             $webhooks = $this->webhooks($payment->booking->agency_id, $event, $payment);
             if ($webhooks->isNotEmpty()) {
-                $payment = $this->withRelationships($payment);
                 $payload = $this->makePayload($event, $payment, $action);
+                if($event == WebhookEvents::PAYMENT_CREATED->value && $payment->booking->is_payment_settled) {
+                    $payload['status'] = 'pending';
+                }
                 WebhookDispatcher::dispatch(
                     $webhooks,
                     $event,
