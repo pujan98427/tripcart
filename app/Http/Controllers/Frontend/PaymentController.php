@@ -28,6 +28,7 @@ use App\Models\TripRoomSetting;
 use App\Mail\AccountCreationNotification;
 use App\Models\EmailSequenceGlobal;
 use App\Notifications\Client\DuePayment;
+use App\Observers\BookingObserver;
 use App\Observers\PaymentObserver;
 use App\Services\Booking\BookingService;
 use App\Services\Email\AccountEmailTemplateFormattingService;
@@ -225,19 +226,27 @@ class PaymentController extends Controller
                     $isSameTransaction = DB::table('trip_booking_status')->where('last_transaction', sha1($booking->slug))->first();
                     if (!$isSameTransaction) {
                         BookingService::bookingCount($booking);
-
+                        
                         $payment = $payment->refresh();
                         $paymentObserver = new PaymentObserver();
-                        $isRecentlyCreated = $payment->created_at
-                            && $payment->updated_at
-                            && $payment->created_at->diffInSeconds($payment->updated_at) < 40;
+                        $booking = $booking->refresh();
+                        $bookingObserver = new BookingObserver();
 
+                        $isRecentlyCreated = $payment->created_at && $payment->updated_at && $payment->created_at->diffInSeconds($payment->updated_at) < 40;
+                        $isBookingCreated = $booking->created_at && $booking->updated_at && $booking->created_at->diffInSeconds($booking->updated_at) < 40;
+                        
+                        if ($isBookingCreated) {
+                            $bookingObserver->created($booking);
+                        }
                         if ($isRecentlyCreated) {
                             $paymentObserver->created($payment);
                         }
 
                         if ($booking->is_payment_settled) {
                             $paymentObserver->completed($payment);
+                        }
+                        if (!$isBookingCreated) {
+                            $bookingObserver->updated($booking);
                         }
                     }
                 }
@@ -418,6 +427,8 @@ class PaymentController extends Controller
 
         $booking->leadTraveller->notify(new DuePayment(...$notificationData));
         $booking->agency->user->notify(new DuePayment(...array_merge($notificationData, ['admin'])));
+        $bookingObserver = new BookingObserver();
+        $bookingObserver->updated($booking->refresh());
         $paymentObserver = new PaymentObserver();
         $paymentObserver->completed($payment->refresh());
         return view('client.payment.success', ['payment' => $payment, 'booking' => $booking, 'currency' => $currency, 'paymentLabel' => $paymentLabel, 'trip' => $trip, 'endsOn' => $endsOn]);

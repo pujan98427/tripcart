@@ -7,6 +7,7 @@ namespace App\Payments;
 use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
+use App\Exceptions\PaymentGatewayException;
 use App\Exceptions\PaymentException;
 use App\Models\Payment as PaymentModel;
 use App\Services\Booking\BookingService;
@@ -30,77 +31,84 @@ class Paypal extends Payment
             $this->provider->setApiCredentials($this->config);
             $accessToken = $this->provider->getAccessToken();
 
-            $payment = $this->createPayment(PaymentStatusType::STARTED, $accessToken['access_token']);
-            $orderAmount = $this->getPaymentAmount();
-            if (Route::current()->parameter('account')) {
-                $response = $this->provider->createOrder([
-                    "intent" => "CAPTURE",
-                    "application_context" => [
-                        "return_url" => route(
-                            'payments.success',
-                            ['paymentId' => encrypt($payment->id)]
-                        ),
-                        "cancel_url" => route(
-                            'payments.cancel',
-                            ['paymentId' => encrypt($payment->id)]
-                        ),
-                    ],
-                    "purchase_units" => [
-                        0 => [
-                            "amount" => [
-                                "currency_code" => $currency,
-                                "value" => "$orderAmount"
+            if(isset($accessToken['access_token'])){
+                $payment = $this->createPayment(PaymentStatusType::STARTED, $accessToken['access_token']);
+                $orderAmount = $this->getPaymentAmount();
+                if (Route::current()->parameter('account')) {
+                    $response = $this->provider->createOrder([
+                        "intent" => "CAPTURE",
+                        "application_context" => [
+                            "return_url" => route(
+                                'payments.success',
+                                ['paymentId' => encrypt($payment->id)]
+                            ),
+                            "cancel_url" => route(
+                                'payments.cancel',
+                                ['paymentId' => encrypt($payment->id)]
+                            ),
+                        ],
+                        "purchase_units" => [
+                            0 => [
+                                "amount" => [
+                                    "currency_code" => $currency,
+                                    "value" => "$orderAmount"
+                                ]
                             ]
                         ]
-                    ]
-                ]);
-            } else {
-                $response = $this->provider->createOrder([
-                    "intent" => "CAPTURE",
-                    "application_context" => [
-                        "return_url" => route(
-                            'payments.success',
-                            ['paymentId' => encrypt($payment->id)]
-                        ),
-                        "cancel_url" => route(
-                            'payments.cancel',
-                            ['paymentId' => encrypt($payment->id)]
-                        ),
-                    ],
-                    "purchase_units" => [
-                        0 => [
-                            "amount" => [
-                                "currency_code" => $currency,
-                                "value" => "$orderAmount"
+                    ]);
+                } else {
+                    $response = $this->provider->createOrder([
+                        "intent" => "CAPTURE",
+                        "application_context" => [
+                            "return_url" => route(
+                                'payments.success',
+                                ['paymentId' => encrypt($payment->id)]
+                            ),
+                            "cancel_url" => route(
+                                'payments.cancel',
+                                ['paymentId' => encrypt($payment->id)]
+                            ),
+                        ],
+                        "purchase_units" => [
+                            0 => [
+                                "amount" => [
+                                    "currency_code" => $currency,
+                                    "value" => "$orderAmount"
+                                ]
                             ]
                         ]
-                    ]
-                ]);
-            }
-
-            if (isset($response['id']) && $response['id'] != null) {
-                // redirect to approve href
-                foreach ($response['links'] as $links) {
-                    if (
-                        $links['rel'] == 'approve'
-                        && $this->paymentRepository->updateStatus(
-                            $payment,
-                            PaymentStatusType::PENDING,
-                            $this->booking->user_id
-                        )
-                    ) {
-                        return $links['href'];
+                    ]);
+                }
+    
+                if (isset($response['id']) && $response['id'] != null) {
+                    // redirect to approve href
+                    foreach ($response['links'] as $links) {
+                        if (
+                            $links['rel'] == 'approve'
+                            && $this->paymentRepository->updateStatus(
+                                $payment,
+                                PaymentStatusType::PENDING,
+                                $this->booking->user_id
+                            )
+                        ) {
+                            return $links['href'];
+                        }
                     }
                 }
+    
+                if (isset($response['error'])) {
+                    throw new PaymentException($response['error']['message']);
+                }
+    
+                throw new PaymentException('Paypal Payment process error');
+            }else{
+                Log::error('Paypal Payment process error', ['accessToken' => $accessToken]);
+                $title = isset($accessToken['error']['error']) ? str_replace('_', ' ', $accessToken['error']['error']) : 'Invalid Client';
+                $description = isset($accessToken['error']['error_description']) ? str_replace('_', ' ', $accessToken['error']['error_description']) : 'Client Authentication failed.';
+                throw new PaymentGatewayException(402, $title, $description);
             }
-
-            if (isset($response['error'])) {
-                throw new PaymentException($response['error']['message']);
-            }
-
-            throw new PaymentException('Paypal Payment process error');
         } catch (Exception $exception) {
-            abort(404);
+            throw new PaymentGatewayException(402, 'Paypal Payment process error', $exception->getMessage());
         }
     }
 
