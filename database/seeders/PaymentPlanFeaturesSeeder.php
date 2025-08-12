@@ -161,6 +161,7 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "is_available" => false,
                             "size" => 0,
                             "order" => 19,
+                            "tooltip" => "An API is a bridge that lets Tripcart share data with other tools you use. For example, a report tool can pull booking data from Tripcart into Google Sheets whenever you need it."
                         ],
                         [
                             "title" => "Webhooks",
@@ -168,6 +169,15 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "is_available" => false,
                             "size" => 0,
                             "order" => 20,
+                            "tooltip" => "When a booking or payment happens in Tripcart, details can be sent to other tools you use right away. This automatic process is called a webhook — for example, adding a customer to your email list after they book."
+                        ],
+                        [
+                            "title" => "Travel Insurance",
+                            "slug" => "travel-insurance",
+                            "is_available" => false,
+                            "size" => 0,
+                            "order" => 21,
+                            "tooltip" => "This feature removes the 'Powered by Tripcart' text from your site's footer."
                         ],
                     ]
                 ],
@@ -318,6 +328,7 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "is_available" => true,
                             "size" => 1,
                             "order" => 19,
+                            "tooltip" => "An API is a bridge that lets Tripcart share data with other tools you use. For example, a report tool can pull booking data from Tripcart into Google Sheets whenever you need it."
                         ],
                         [
                             "title" => "Webhooks",
@@ -325,6 +336,15 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "is_available" => true,
                             "size" => 1,
                             "order" => 20,
+                            "tooltip" => "When a booking or payment happens in Tripcart, details can be sent to other tools you use right away. This automatic process is called a webhook — for example, adding a customer to your email list after they book."
+                        ],
+                        [
+                            "title" => "Travel Insurance",
+                            "slug" => "travel-insurance",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 21,
+                            "tooltip" => "Offer travel insurance with multiple plan options. Set it as optional or required. Earn more while building customer trust."
                         ],
                     ]
                 ],
@@ -475,6 +495,7 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "is_available" => true,
                             "size" => 1,
                             "order" => 19,
+                            "tooltip" => "An API is a bridge that lets Tripcart share data with other tools you use. For example, a report tool can pull booking data from Tripcart into Google Sheets whenever you need it."
                         ],
                         [
                             "title" => "Webhooks",
@@ -482,6 +503,15 @@ class PaymentPlanFeaturesSeeder extends Seeder
                             "is_available" => true,
                             "size" => 1,
                             "order" => 20,
+                            "tooltip" => "When a booking or payment happens in Tripcart, details can be sent to other tools you use right away. This automatic process is called a webhook — for example, adding a customer to your email list after they book."
+                        ],
+                        [
+                            "title" => "Travel Insurance",
+                            "slug" => "travel-insurance",
+                            "is_available" => true,
+                            "size" => 1,
+                            "order" => 21,
+                            "tooltip" => "Offer travel insurance with multiple plan options. Set it as optional or required. Earn more while building customer trust."
                         ],
                     ]
                 ],

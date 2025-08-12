@@ -124,7 +124,8 @@ class AgencySubscriptionResource extends JsonResource
                 'custom-booking-link',
                 'white-label',
                 'access-credentials',
-                'webhooks'
+                'webhooks',
+                'travel-insurance'
             ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', data_get($feature, 'slug')) . "_size";
