@@ -51,11 +51,12 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
                             <CrossSvg />
                         </button>
                     </div>
-                    <p class="mt-2 text-sm">
-                        {{
-                            description ||
-                            "This action <b class='font-semibold'>CANNOT</b> be undone. It will permanently delete this from your site."
-                        }}
+                    <p class="mt-2 text-sm" v-if="description">
+                        {{ description }}
+                    </p>
+                    <p class="mt-2 text-sm" v-else>
+                        This action <b class='font-semibold'>CANNOT</b> be undone. It will permanently delete this from your site.
+                       
                     </p>
                     <div class="flex items-center justify-end mt-6 space-x-4">
                         <Button
