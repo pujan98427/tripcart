@@ -353,9 +353,12 @@ class Agency extends Model
     {
         return $this->checkoutTravelerForm()->exists();
     }
-
     public function webhooks(): HasMany
     {
         return $this->hasMany(Webhook::class);
+    }
+    public function travelInsurance()
+    {
+        return $this->hasOne(TravelInsurance::class);
     }
 }

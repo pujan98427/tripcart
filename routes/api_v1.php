@@ -74,8 +74,10 @@ use App\Http\Controllers\Trip\{
     PriceController,
     TripCloneController,
     TripController,
-    TripInfoController
+    TripInfoController,
+    TripInsuranceController
 };
+use App\Http\Controllers\TravelInsuranceController;
 use App\Http\Controllers\UserPageBlock\UserPageBlockController;
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
@@ -296,6 +298,11 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::get('get-packages', [TripDateController::class, 'getPackages']);
         Route::get('get-trip-price-other-info', [PriceController::class, 'getTripPriceOtherInfo']);
         Route::post('sync-global-faq/{faqId}', [FaqController::class, 'syncGlobalFaq']);
+
+        // Trip Insurance Routes
+        Route::get('insurance', [TripInsuranceController::class, 'show']);
+        Route::post('insurance', [TripInsuranceController::class, 'store']);
+        Route::delete('insurance', [TripInsuranceController::class, 'destroy']);
     });
 
     /**
@@ -705,14 +712,24 @@ Route::middleware(['auth:sanctum', 'seen-time', 'active.user'])->group(function 
         Route::patch('/{uuid}/change-status', [AccessCredentialController::class, 'changeStatus']);
     });
     Route::prefix('webhooks')->group(function () {
+        Route::post('/change-message-visible', [WebhookController::class, 'changeMessageVisible']);
         Route::get('/access-type-lists', [WebhookController::class, 'accessTypeLists']);
         Route::get('/', [WebhookController::class, 'index']);
         Route::get('/{code}', [WebhookController::class, 'show']);
         Route::post('/', [WebhookController::class, 'store']);
         Route::patch('/{code}', [WebhookController::class, 'update']);
         Route::patch('/{code}/change-status', [WebhookController::class, 'changeStatus']);
-        Route::patch('/{code}/change-message-visible', [WebhookController::class, 'changeMessageVisible']);
         Route::delete('/{code}', [WebhookController::class, 'destroy']);
+    });
+
+    /**
+     * Travel Insurance APIs
+     */
+    Route::prefix('travel-insurance')->group(function () {
+        Route::get('/', [TravelInsuranceController::class, 'index']);
+        Route::post('/', [TravelInsuranceController::class, 'store']);
+        Route::delete('/plan/{slug}', [TravelInsuranceController::class, 'deletePlan']);
+        Route::post('/plan/duplicate', [TravelInsuranceController::class, 'duplicatePlan']);
     });
 });
 

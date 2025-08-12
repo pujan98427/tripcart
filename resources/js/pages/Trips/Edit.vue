@@ -25,6 +25,7 @@ import { useEventBus } from "@/eventBus";
 import PreviewLink from "@/components/PreviewLink.vue";
 import CustomBookingLink from "./CustomBookingLink.vue";
 import TripReviewSetting from "./TripReview/TripReviewSetting.vue";
+import TravelInsuranceSetting from "./TravelInsurance/TravelInsuranceSetting.vue";
 const { onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
@@ -45,7 +46,7 @@ const customizeField = computed(() => {
             return TripItinerarySetting;
         case "IncludesSetting":
             return TripIncludesSetting;
-            case "TripInfoSetting":
+        case "TripInfoSetting":
             return TripInfoSetting;
         case "PriceSetting":
             return TripPriceSetting;
@@ -67,6 +68,8 @@ const customizeField = computed(() => {
             return TripRoomSetting;
         case "CustomBookingLinkSetting":
             return CustomBookingLink;
+        case "TravelInsuranceSetting":
+            return TravelInsuranceSetting;
         default:
             if (currentSection.value.includes('CustomTourSetting')) {
                 return CustomTourSetting;

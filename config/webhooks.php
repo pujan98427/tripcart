@@ -22,7 +22,6 @@ return [
             'title' => 'Payment',
             'events' => [
                 ['title' => 'Payment Created', 'event' => 'payment.created'],
-                ['title' => 'Payment Updated', 'event' => 'payment.updated'],
                 ['title' => 'Payment Completed', 'event' => 'payment.completed'],
             ],
         ],

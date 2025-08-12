@@ -10,6 +10,7 @@ import ShieldPlusSvg from '@/svgs/ShieldPlusSvg.vue';
 import TripAsideItems from './TripAsideItems.vue';
 import FileCheckSvg from '@/svgs/FileCheckSvg.vue';
 import GridSvg from '@/svgs/GridSvg.vue';
+import ShieldCheckSvg from '@/svgs/ShieldCheckSvg.vue';
 import { useTripStore } from "@/store/useTripStore";
 import BedSvg from '@/svgs/BedSvg.vue';
 import CalenderPlusSvg from '@/svgs/CalenderPlusSvg.vue';
@@ -134,22 +135,23 @@ const asideMenus = [
         type: 'menu',
     },
     {
+        name: 'Travel Insurance',
+        icon: ShieldCheckSvg,
+        event: 'TravelInsuranceSetting',
+        type: 'menu',
+    },
+    {
         name: 'Booking Link',
         icon: CustomBookingLinkSvg,
         event: 'CustomBookingLinkSetting',
         type: 'menu',
         divider: true,
-
     },
 ];
 const tourTabs = ref([]);
 onBeforeMount(async () => {
     const response = await getTourExtraTabs();
     tourTabs.value = response?.data?.data ?? [];
-});
-
-watch(tourTabs, (newVal) => {
-    console.log(newVal);
 });
 
 const activeTab = computed(() => {
@@ -164,6 +166,12 @@ const menus = computed(() => {
     if (generalTrip.value?.type === 'single day') {
         menus= menus.filter(item => item.name !== 'Accommodation');
     }
+
+    // TODO: Filter out Travel Insurance by checking is_travel_insurance_enabled
+    // if (!is_travel_insurance_enabled) {
+    //     menus = menus.filter(item => item.name !== 'Travel Insurance');
+    // }
+
     const tourTabIndex = menus.findIndex(item => item.name === 'Tour Tabs');
     if(tourTabIndex !== -1){
         const dynamicItems = tourTabs.value.map(info => ({
