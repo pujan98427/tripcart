@@ -102,7 +102,9 @@ const confirmDelete = async (): Promise<void> => {
     show_delete_modal.value = false;
     if (deletableTab.value) {
         try {
-            await deleteTourTab(deletableTab.value.slug);
+            if(deletableTab.value.slug) {
+                await deleteTourTab(deletableTab.value.slug);
+            }
             tourTabs.value.splice(deletableTabIndex.value, 1);
             deletableTab.value = null;
             toast.success("Tour tab deleted successfully");
