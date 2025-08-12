@@ -266,8 +266,8 @@ class CheckoutController extends Controller
         $insuranceData['mandatory_insurance'] = $trip->mandatory_insurance;
         $insuranceData['insurance_type'] = $trip->insurance_type; // predefined or affiliate_link
         $insuranceData['insurance_plans'] = $trip->travelInsurancePlans;
-        $insuranceData['affiliate_link'] = $trip->tripInsuranceAffiliateLink;
-        $insuranceData['show_insurance_section'] = $feature->is_travel_insurance_enabled && (!empty($insuranceData['insurance_plans']) || !empty($insuranceData['affiliate_link']));
+        $insuranceData['affiliate_link'] = $trip->affiliateInsuranceLink;
+        $insuranceData['show_insurance_section'] = $feature->is_travel_insurance_enabled && (collect($insuranceData['insurance_plans'])->count() || collect($insuranceData['affiliate_link'])->count());
 
         return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date',
             'tripDates', 'currency', 'navigations', 'tripRooms', 'bookingFee', 'acceptDepositPayment', 'params', 'show_authorize_button', 'authorize_net_keys',

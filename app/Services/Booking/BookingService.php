@@ -41,12 +41,13 @@ class BookingService extends SetterService
         $verification->startProcess();
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
-        if ((float)$discount !== $generatedDiscount) {
+        $formSubtotal = (float)$total - (float)$booking_fee;
+
+        if (roundToDecimal($discount) !== roundToDecimal($generatedDiscount)) {
             return false;
         }
 
-        $formSubtotal = (float)$total - (float)$booking_fee;
-        if ($formSubtotal !== $generatedSubtotal) {
+        if (roundToDecimal($formSubtotal) !== roundToDecimal($generatedSubtotal)) {
             return false;
         }
 
@@ -96,7 +97,7 @@ class BookingService extends SetterService
             'package_name'       => $package_name,
             'discount_on_full_payment' => $fullPaymentDiscount,
             'traveler_size' => $travelerSize,
-            'need_insurance' => request()->has('need_insurance') && request('need_insurance') === 'yes',
+            'need_insurance' => request()->has('travel_insurance') && request('travel_insurance') === 'yes',
         ]);
         static::bookingDate($booking, $dateId);
         static::bookkeeping($booking);
@@ -209,6 +210,17 @@ class BookingService extends SetterService
                     'insurance_total' => request('insurance_total') ?? null,
                     'pricing_type' => $travelInsurancePlan->pricing_type ?? 'fixed',
                     'insurance_link' => $trip->affiliateInsuranceLink->link_url ?? null,
+                ]);
+            }
+
+            if (request()->has('affiliate_link')) {
+                BookingInsurance::create([
+                    'booking_id' => $booking->id,
+                    'traveler_count' => $booking->traveler_size ?? 1,
+                    'insurance_type' => 'affiliate',
+                    'travel_insurance_plan_id' => null,
+                    'pricing_type' => request('affiliate_pricing_type') ?? 'fixed',
+                    'insurance_link' => request('affiliate_link') ?? null,
                 ]);
             }
         }

@@ -404,6 +404,7 @@ const allMenuItems = [
             "import",
             "altitude-chart",
             "itinerary-info",
+            "travel-insurance-create",
         ],
         submenu: [
             {
@@ -427,6 +428,7 @@ const allMenuItems = [
                     "altitude-chart",
                     "itinerary-info",
                     "travel-insurance-create",
+
                 ],
             },
             {
