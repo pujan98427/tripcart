@@ -226,7 +226,7 @@ if (!function_exists('storageOrigin')) {
 
 if (!function_exists('domainToFullURL')) {
     function domainToFullURL($domain = '')
-    {
+    { 
         if ($domain) {
             if (filter_var($domain, FILTER_VALIDATE_URL)) {
                 return $domain;

@@ -315,15 +315,15 @@ class PaymentPlanFeaturesSeeder extends Seeder
                         [
                             "title" => "Api Keys",
                             "slug" => "access-credentials",
-                            "is_available" => true,
-                            "size" => 1,
+                            "is_available" => false,
+                            "size" => 0,
                             "order" => 19,
                         ],
                         [
                             "title" => "Webhooks",
                             "slug" => "webhooks",
-                            "is_available" => true,
-                            "size" => 1,
+                            "is_available" => false,
+                            "size" => 0,
                             "order" => 20,
                         ],
                     ]
