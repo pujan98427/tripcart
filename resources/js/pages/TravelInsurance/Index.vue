@@ -31,6 +31,7 @@ import {
     duplicateTravelInsurancePlan as duplicatePlan,
 } from "@/services/travel-insurance/index";
 import FormRow from "@/components/Form/FormRow.vue";
+import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 
 const travelInsuranceSettings = ref<TravelInsuranceSettings>({
     slug: null,
@@ -222,7 +223,7 @@ onMounted(async () => {
             class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
             <section
-                class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto"
+                class="max-w-[1139px] relative p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto"
             >
                 <div class="space-y-6">
                     <div class="flex justify-between items-start gap-6">
@@ -510,15 +511,24 @@ onMounted(async () => {
                         Save
                     </Button>
                 </div>
+                <PaymentUpgradeAlert
+                    v-if="!useAuth.user.plansAndUsages.travel_insurance"
+                    :padding="true"
+                    :buttonLabel="'Upgrade Now'"
+                    class="mt-8"
+                >
+                    Travel Insurance feature is not available in your current plan. Upgrade
+                    your plan to use this feature.
+                </PaymentUpgradeAlert>
             </section>
         </main>
-
         <!-- Delete Modal -->
         <DeleteModal
             v-if="showDeleteModal"
             @confirmDelete="confirmDeletePlan"
             @cancelDelete="cancelDeletePlan"
         />
+
     </Layout>
 </template>
 <style>
