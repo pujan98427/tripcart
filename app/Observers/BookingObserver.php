@@ -47,13 +47,16 @@ class BookingObserver extends BaseObserver
             $webhooks = $this->webhooks($booking->agency_id, $event, $booking);
             if ($webhooks->isNotEmpty()) {
                 $payload = $this->buildPayload($event, $booking);
-                if($event == WebhookEvents::BOOKING_CREATED->value && $booking->is_payment_settled) {
+                if($event == WebhookEvents::BOOKING_CREATED->value) {
                    $payload['status'] = 'pending';
-                   $payload['payments'] = $booking->payments->map(function ($payment) {
-                    return [
-                        'amount' => $payment->amount,
-                        'status' => 'pending',
-                    ];
+                   $payments = $booking->payments;
+                   $payload['payments'] = $payments->map(function ($payment, $index) use ($payments) {
+                       $isLast = $index === $payments->count() - 1;
+                       $isOnly = $payments->count() === 1;
+                       return [
+                           'amount' => $payment->amount,
+                           'status' => ($isLast || $isOnly) ? 'pending' : $payment->status,
+                       ];
                    })->values()->all();
                 }
                 WebhookDispatcher::dispatch($webhooks, $event, $booking, $payload);

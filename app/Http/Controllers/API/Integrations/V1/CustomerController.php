@@ -35,8 +35,16 @@ class CustomerController extends BaseApiController
                           'trip_id'
                       ])
                       ->with(['trip:id,type,name']);
-            }
-        ])->where('agency_id', $this->agencyId());
+             }
+            ])->where('agency_id', $this->agencyId())
+            ->when(request()->filled('key'), function ($query) {
+                $key = request()->get('key');
+                $query->where(function ($q) use ($key) {
+                    $q->where('email', 'like', '%' . $key . '%')
+                    ->orWhere('phone', 'like', '%' . $key . '%')
+                    ->orWhere('name', 'like', '%' . $key . '%');
+                });
+            });
     }
 
     /**
@@ -46,10 +54,6 @@ class CustomerController extends BaseApiController
      */
     public function list()
     {
-        
-        if(request()->has('email')){
-            return $this->show(request()->get('email'));
-        }
         if(!$this->hasAccessTo('customer.view_all')){
             return $this->errorResponse('You are not authorized to access this resource.', 403);
         }
