@@ -100,7 +100,7 @@ class Paypal extends Payment
 
             throw new PaymentException('Paypal Payment process error');
         } catch (Exception $exception) {
-            abort(404);
+            abort(402, $exception->getMessage());
         }
     }
 
