@@ -209,7 +209,9 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     --vs-search-input-placeholder-color: #b9c0d4;
     --vs-border-radius: 4px;
 }
-
+.v-select .vs__search.vs--open  .vs__search {
+    width:auto!important;
+}
 .vs--open .vs__dropdown-toggle {
     border-bottom-color: #dcdfea !important;
     --vs-border-radius: 4px;
@@ -268,7 +270,9 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .dp__input {
     min-height: 44px;
 }
-
+.vs__search.vs--open  .vs__search {
+    width:auto!important;
+}
 .vs__selected {
     --vs-border-radius: 4px;
     --vs-selected-bg: #eff1f5;
