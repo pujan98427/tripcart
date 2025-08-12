@@ -28,6 +28,7 @@ use App\Models\TripRoomSetting;
 use App\Mail\AccountCreationNotification;
 use App\Models\EmailSequenceGlobal;
 use App\Notifications\Client\DuePayment;
+use App\Observers\BookingObserver;
 use App\Observers\PaymentObserver;
 use App\Services\Booking\BookingService;
 use App\Services\Email\AccountEmailTemplateFormattingService;
@@ -225,6 +226,17 @@ class PaymentController extends Controller
                     if (!$isSameTransaction) {
                         BookingService::bookingCount($booking);
 
+                        $booking = $booking->refresh();
+                        $bookingObserver = new BookingObserver();
+                        if (
+                            $booking->created_at &&
+                            $booking->updated_at &&
+                            $booking->created_at->diffInSeconds($booking->updated_at) < 40
+                        ) {
+                            $bookingObserver->created($booking);
+                        } else {
+                            $bookingObserver->updated($booking);
+                        }
                         $payment = $payment->refresh();
                         $paymentObserver = new PaymentObserver();
                         $isRecentlyCreated = $payment->created_at
@@ -416,6 +428,8 @@ class PaymentController extends Controller
 
         $booking->leadTraveller->notify(new DuePayment(...$notificationData));
         $booking->agency->user->notify(new DuePayment(...array_merge($notificationData, ['admin'])));
+        $bookingObserver = new BookingObserver();
+        $bookingObserver->updated($booking->refresh());
         $paymentObserver = new PaymentObserver();
         $paymentObserver->completed($payment->refresh());
         return view('client.payment.success', ['payment' => $payment, 'booking' => $booking, 'currency' => $currency, 'paymentLabel' => $paymentLabel, 'trip' => $trip, 'endsOn' => $endsOn]);
