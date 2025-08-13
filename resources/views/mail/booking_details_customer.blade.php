@@ -77,6 +77,24 @@
                 @endif
             @endforeach
         @endif
+        @if ($insuranceAmt > 0)
+            <tr>
+                <td colspan="2" style="padding-bottom: 4px; padding-top: 4px;">
+                    <strong>Travel Insurance</strong>
+                </td>
+            </tr>
+            <tr>
+                <td valign="top" style="padding-bottom: 4px; font-style: italic;">
+                    {{ $booking->bookingInsurance?->traveler_count ?? '' }}
+                    {{ $booking->bookingInsurance?->insurance_plan_name }}
+                    x
+                    {{ $currency }}{{ $booking->bookingInsurance?->insurance_price_per_traveler }}
+                </td>
+                <td valign="top" class="text-right" style="padding-bottom: 4px;">
+                    <strong>{{ $currency }}{{ $booking->bookingInsurance?->insurance_total }}</strong>
+                </td>
+            </tr>
+        @endif
         <tr>
             <td colspan="2" style="padding-bottom: 12px; padding-top: 6px;">
                 <hr class="border-base-30">
@@ -321,13 +339,13 @@
                             @if ($field['label'])
                                 {{ $field['label'] }}:
                             @elseif ($field['groupLabel'])
-                                {{ $field['groupLabel'] }}:   
+                                {{ $field['groupLabel'] }}:
                             @else
                                 -
                             @endif
                         </td>
                         <td valign="top" class="text-right" style="padding-bottom: 4px;">
-                            @php    
+                            @php
                                 $value = $field["value"] ?? '';
                             @endphp
                             <strong>{{ is_array($value) ? implode(', ', $value) : $value }}</strong>

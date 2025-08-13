@@ -361,7 +361,8 @@ if (!function_exists('basicPlanUsages')) {
                 'custom-booking-link',
                 'white-label',
                 'access-credentials',
-                'webhooks'
+                'webhooks',
+                'travel-insurance'
             ])
             ->mapWithKeys(function ($feature) {
                 $key = str_replace('-', '_', $feature['slug']) . "_size";
@@ -383,6 +384,7 @@ if (!function_exists('planUsagesMapper')) {
             $storage_space = config('travel-sass.allowed_files_storage_size_to_trial_access');
             $depositPayment = config('travel-sass.allowed_deposit_payment_size_to_trial_access');
             $accommodation = config('travel-sass.allowed_accommodation_size_to_trial_access');
+            $travelInsurance = config('travel-sass.allowed_travel_insurance');
             $bookingFee = config('travel-sass.allowed_booking_fee_size_to_trial_access');
             $discountCoupon = config('travel-sass.allowed_discount_coupon_trial_access');
             $customPayment = config('travel-sass.allowed_custom_payment_trial_access');
@@ -390,12 +392,14 @@ if (!function_exists('planUsagesMapper')) {
             $whiteLabel = config('travel-sass.allowed_white_label_trial_access');
             $accessCredentials = config('travel-sass.allowed_access_credentials_trial_access');
             $webhooks = config('travel-sass.allowed_webhooks_trial_access');
+            $travelInsurance = config('travel-sass.allowed_travel_insurance_trial_access');
         } else {
             $email_size = $features['email_notifications_size'] ?? config('travel-sass.allowed_email_notifications_size_to_trial_access');
             $team_size = $features['team_members_size'] ?? config('travel-sass.allowed_team_members_size_to_trial_access');
             $storage_space = $features['files_storage_size'] ?? config('travel-sass.allowed_files_storage_size_to_trial_access');
             $depositPayment = $features['deposit_payment_size'] ?? config('travel-sass.allowed_deposit_payment_size_to_trial_access');
             $accommodation = $features['accommodation_size'] ?? config('travel-sass.allowed_accommodation_size_to_trial_access');
+            $travelInsurance = $features['travel_insurance'] ?? config('travel-sass.allowed_travel_insurance');
             $bookingFee = $features['booking_fee_size'] ?? config('travel-sass.allowed_booking_fee_size_to_trial_access');
             $discountCoupon = $features['discount_coupon_size'] ?? config('travel-sass.allowed_discount_coupon_trial_access');
             $customPayment = $features['custom_payment_size'] ?? config('travel-sass.allowed_custom_payment_trial_access');
@@ -403,6 +407,7 @@ if (!function_exists('planUsagesMapper')) {
             $whiteLabel = $features['white_label_size'] ?? config('travel-sass.allowed_white_label_trial_access');
             $accessCredentials = $features['access_credentials_size'] ?? config('travel-sass.allowed_access_credentials_trial_access');
             $webhooks = $features['webhooks_size'] ?? config('travel-sass.allowed_webhooks_trial_access');
+            $travelInsurance = $features['travel_insurance_size'] ?? config('travel-sass.allowed_travel_insurance_trial_access');
         }
 
         $space_usages = agencyStorageUsages($agencyID);
@@ -479,6 +484,7 @@ if (!function_exists('planUsagesMapper')) {
             'white_label' => (bool) $whiteLabel,
             'access_credentials' => (bool) $accessCredentials,
             'webhooks' => (bool) $webhooks,
+            'travel_insurance' => (bool) $travelInsurance,
         ];
     }
 }
@@ -848,6 +854,14 @@ if (!function_exists('roundOff')) {
         } else {
             return (float) number_format((float) $field, 2, '.', '');
         }
+    }
+}
+
+
+if (!function_exists('roundToDecimal')) {
+    function roundToDecimal($value, $decimal = 2): float
+    {
+        return round($value, $decimal);
     }
 }
 

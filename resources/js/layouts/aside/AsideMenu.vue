@@ -36,7 +36,7 @@ import FileSvg from "@/svgs/FileSvg.vue";
 import PieChartSvg from "@/svgs/PieChartSvg.vue";
 import CouponSvg from "@/svgs/CouponSvg.vue";
 import ReusableBlockSvg from "@/svgs/ReusableBlockSvg.vue";
-import { getFeature } from "@/services/features/index.ts";
+import { useFeatureStore } from "@/store/useFeatureStore";
 import { useEventBus } from "@/eventBus.js";
 const { proxy } = getCurrentInstance();
 
@@ -47,6 +47,7 @@ const agenciesToggler = ref(false);
 const useOnBoarding = useOnBoardingStore();
 const authStore = useAuthStore();
 const accountStore = useAccountStore();
+const featureStore = useFeatureStore();
 const switch_agency_submitting = ref(false);
 const add_agency_submitting = ref(false);
 const { redirectIfAuthenticated } = useAuthHelper();
@@ -245,7 +246,11 @@ const allMenuItems = [
                 title: "All Bookings",
                 description: "View all bookings",
                 onboarding: false,
-                activeRoutes: ["booking-report", "single-booking-report", "booking-create"],
+                activeRoutes: [
+                    "booking-report",
+                    "single-booking-report",
+                    "booking-create",
+                ],
             },
             {
                 label: "Custom Booking",
@@ -377,7 +382,7 @@ const allMenuItems = [
                 description: "Manage SEO settings",
                 onboarding: false,
             },
-           
+
             {
                 label: "Translation",
                 icon: false,
@@ -399,7 +404,7 @@ const allMenuItems = [
             "import",
             "altitude-chart",
             "itinerary-info",
-
+            "travel-insurance-create",
         ],
         submenu: [
             {
@@ -422,6 +427,8 @@ const allMenuItems = [
                     "custom-css",
                     "altitude-chart",
                     "itinerary-info",
+                    "travel-insurance-create",
+
                 ],
             },
             {
@@ -527,21 +534,41 @@ const setActiveSubmenus = () => {
 };
 
 const initializeMenuItems = async () => {
-    try {
-        await getFeaturesStatus();
-    }catch (error) {
-    //     add here
+    function filterMenu(items) {
+        return items
+            .map((item) => {
+                // Recursively filter submenus if present
+                if (Array.isArray(item.submenu)) {
+                    item.submenu = filterMenu(item.submenu);
+                }
+
+                // Filter out Travel Insurance anywhere in the tree
+                if (item.label === "Travel Insurance") {
+                    return featureStore.enabledFeatures?.travel_insurance ==
+                        true
+                        ? item
+                        : null;
+                }
+
+                // Permission check for non-divider items
+                if (item.type !== "DIVIDER" && item.permission) {
+                    return proxy.can(item.permission.toString()) ? item : null;
+                }
+
+                // Special case for Reusable Blocks
+                if (item.label === "Reusable Blocks") {
+                    return featureStore.enabledFeatures?.reusable_blocks ==
+                        true
+                        ? item
+                        : null;
+                }
+
+                return item;
+            })
+            .filter(Boolean); // Remove nulls
     }
 
-    menuItems.value = allMenuItems.filter((item) => {
-        if (item.type !== "DIVIDER" && item.permission) {
-            return proxy.can(item.permission.toString());
-        }
-        if (item.label === "Reusable Blocks"){
-            return enabledFeatures.value?.reusable_blocks == 1;
-        }
-        return true;
-    });
+    menuItems.value = filterMenu(allMenuItems);
     setActiveSubmenus();
     setOnboardingSteps();
 };
@@ -608,9 +635,12 @@ const switchUserAgency = async (agency, index) => {
     const response = await switchAgency(payload);
     const userResponse = await authStore.fetchUser();
     switch_agency_submitting.value = false;
-    
+
     // Check if trial expired and not subscribed from the API response
-    if (userResponse?.data?.data?.is_trial_expired && !userResponse?.data?.data?.is_subscribed) {
+    if (
+        userResponse?.data?.data?.is_trial_expired &&
+        !userResponse?.data?.data?.is_subscribed
+    ) {
         window.location.href = "/account/plans";
     } else {
         window.location.href = "/dashboard";
@@ -626,13 +656,11 @@ const addNewAgency = async () => {
     redirectIfAuthenticated();
     add_agency_submitting.value = false;
 };
-const enabledFeatures = ref({
-    reusable_blocks: false,
-});
 const { onEvent } = useEventBus();
 
 onMounted(() => {
     onEvent("feature-updated", () => {
+        featureStore.fetchFeatures();
         initializeMenuItems();
     });
     window.addEventListener("click", emitAfterClickOutside, false);
@@ -643,17 +671,11 @@ onUnmounted(() => {
 });
 
 onBeforeMount(() => {
+    featureStore.fetchFeatures();
     initializeMenuItems();
     setActiveSubmenus();
     setAgencies();
 });
-async function getFeaturesStatus() {
-    try {
-        const response = await getFeature();
-        enabledFeatures.value = response.data.is_feature_enabled;
-    } finally {
-    }
-}
 </script>
 
 <template>
@@ -761,12 +783,15 @@ async function getFeaturesStatus() {
                         </a>
                         <ul
                             class="layout-submenu space-y-[2px]"
-                            :class="{ 'open': activeSubmenus[item.label] ||
-                                item.submenu.some(
-                                    (submenu) =>
-                                        submenu.onboarding &&
-                                        submenu === currentOnboardingItem,
-                                )}"
+                            :class="{
+                                open:
+                                    activeSubmenus[item.label] ||
+                                    item.submenu.some(
+                                        (submenu) =>
+                                            submenu.onboarding &&
+                                            submenu === currentOnboardingItem,
+                                    ),
+                            }"
                             v-if="
                                 activeSubmenus[item.label] ||
                                 item.submenu.some(
@@ -924,7 +949,6 @@ async function getFeaturesStatus() {
 .d-menu-list .layout-submenu {
     @apply px-4 ml-6 relative;
 
-
     &:before {
         @apply absolute content-[''] top-2 -left-1 bottom-7 w-0.5 bg-[#DBE9F4] rounded;
     }
@@ -959,7 +983,5 @@ async function getFeaturesStatus() {
 .layout-submenu.open {
     padding-top: 8px;
     padding-bottom: 8px;
-
 }
-
 </style>

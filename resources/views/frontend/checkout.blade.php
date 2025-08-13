@@ -113,7 +113,7 @@
                     {{-- Insurance--}}
                     @if ($insuranceData['show_insurance_section'] ?? false)
                         <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
-                             x-data="{ showInsurance: true }">
+                             x-data="{ showInsurance: true, insurance_type: '{{ $insuranceData['insurance_type'] ?? '' }}' }">
                             <div class="inline-flex items-start gap-4">
                             <span
                                 class="flex-shrink-0 bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
@@ -139,7 +139,7 @@
                                             <div
                                                 class="relative flex items-center rounded-full cursor-pointer">
                                                 <input type="radio" id="travel_insurance_yes" name="travel_insurance" value="yes"
-                                                       x-on:change="showInsurance = true" checked
+                                                       x-on:change="showInsurance = true; insurance_type == 'predefined' && $dispatch('restore-insurance-selection')" checked
                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
                                                 <span
                                                     class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
@@ -154,7 +154,7 @@
                                             <div
                                                 class="relative flex items-center rounded-full cursor-pointer">
                                                 <input type="radio" id="travel_insurance_no" name="travel_insurance" value="no"
-                                                       x-on:change="showInsurance = false"
+                                                       x-on:change="showInsurance = false; insurance_type == 'predefined' && $dispatch('clear-insurance-selection')"
                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]" />
                                                 <span
                                                     class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
@@ -168,7 +168,7 @@
                                     </div>
                                 </div>
                             @endif
-                            @if (count($insuranceData["insurance_plans"]))
+                            @if ($insuranceData["insurance_type"] == "predefined" && count($insuranceData["insurance_plans"]))
                                 <div class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3"
                                      x-show="showInsurance"
                                      x-transition:enter="transition ease-out duration-300"
@@ -182,6 +182,19 @@
                                         <span class="text-alert-red">*</span>
                                     </p>
                                     <livewire:travel-insurance-plan :days="$insuranceData['trip_days']" :travelInsurance="$insuranceData['travel_insurance']" :insurancePlans="$insuranceData['insurance_plans']" :currency="$currency" :oldData="old()" :categories="$priceCategories" />
+                                </div>
+                            @endif
+
+                            @if($insuranceData["insurance_type"] == app\Enums\InsuranceType::AFFILIATE_LINK->value)
+                                <div class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3"
+                                     x-show="showInsurance"
+                                     x-transition:enter="transition ease-out duration-300"
+                                     x-transition:enter-start="opacity-0 transform scale-95"
+                                     x-transition:enter-end="opacity-100 transform scale-100"
+                                     x-transition:leave="transition ease-in duration-200"
+                                     x-transition:leave-start="opacity-100 transform scale-100"
+                                     x-transition:leave-end="opacity-0 transform scale-95">
+                                    <x-checkout.affiliate-link :insuranceData="$insuranceData" />
                                 </div>
                             @endif
                         </div>

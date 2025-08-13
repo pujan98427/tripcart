@@ -43,7 +43,8 @@ class Booking extends Model
         'is_manual_booking',
         'price_per_traveller',
         'booked_date',
-        'traveler_size'
+        'traveler_size',
+        'need_insurance'
     ];
 
     protected $casts = [
@@ -151,5 +152,10 @@ class Booking extends Model
     public function manualBookkeepings(): HasMany
     {
         return $this->hasMany(ManualBookkeeping::class);
+    }
+
+    public function bookingInsurance()
+    {
+        return $this->hasOne(BookingInsurance::class, 'booking_id', 'id');
     }
 }

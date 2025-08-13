@@ -29,7 +29,7 @@ class TotalVerificationService
     {
         $this->couponDiscountValue = $this->appliedCoupon?->value ?? 0;
         $this->couponDiscountType = $this->appliedCoupon?->value_type;
-
+        $total = $this->total;
         $this->accounting->each(function ($account) {
             if ($account['accountable_type'] === ExtraServiceItem::class) {
                 $this->extraServiceVerification($account);
@@ -45,13 +45,15 @@ class TotalVerificationService
 
         // Add Insurance cost if required
         if ($this->requireTravelInsurance) {
-            $travelerCount = count(request('person'));
+            $travelerCount = request('travelerSize');
             $travelInsurancePlan = $this->trip->travelInsurancePlans()->where("travel_insurance_plan_id", request()->input('travel_insurance_plan_id'))->first();
             if ($travelInsurancePlan && $travelInsurancePlan->price) {
-                if ($travelInsurancePlan->pivot->price_type === 'fixed') {
+                if ($travelInsurancePlan->pivot->pricing_type === 'fixed') {
                     $this->total += $travelInsurancePlan->pivot->price * $travelerCount;
                 } else {
-                    $this->total += request("insurance_total");
+                    $subTotalForInsurance = $this->total - $total;
+//                    $this->total += request("insurance_total");
+                    $this->total += ($travelInsurancePlan->pivot->price / 100) * $subTotalForInsurance;
                 }
             }
         }
@@ -75,7 +77,7 @@ class TotalVerificationService
         } else {
             $couponDiscountAmount = $this->couponDiscountValue;
         }
-        $couponDiscountAmount = ceil($couponDiscountAmount);
+//        $couponDiscountAmount = ceil($couponDiscountAmount);
         $this->total -= $couponDiscountAmount;
         $this->discount += $couponDiscountAmount;
     }
@@ -111,20 +113,20 @@ class TotalVerificationService
         foreach ($groupDiscounts as $discount) {
             //            for group range discount where group name is null
             if (is_null($discount->group_name) && $travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
-                $this->total += (int) $discount->price * $travelers['quantity'];
+                $this->total += (float) $discount->price * $travelers['quantity'];
                 if ($crossedPrice) {
-                    $discountAmount = ($crossedPrice - (int) $discount->price) * $travelers['quantity'];
+                    $discountAmount = ($crossedPrice - (float) $discount->price) * $travelers['quantity'];
                     $this->discount += $discountAmount;
                 } else {
-                    $this->discount += ((int) $sellingPrice - (int) $discount->price) * $travelers['quantity'];
+                    $this->discount += ((float) $sellingPrice - (float) $discount->price) * $travelers['quantity'];
                 }
                 return;
             }
             //            for group size discount where group name is not null
             if (!is_null($discount->group_name) && $travelers['quantity'] >= $discount->min_person && ($travelers['quantity'] <= $discount->max_person || $discount->max_person === null)) {
-                $this->total    += (int) $discount->price * $travelers['quantity'];
+                $this->total    += (float) $discount->price * $travelers['quantity'];
                 if ($crossedPrice) {
-                    $this->discount += ($crossedPrice - (int) $discount->price) * $travelers['quantity'];
+                    $this->discount += ($crossedPrice - (float) $discount->price) * $travelers['quantity'];
                 }
                 return;
             }

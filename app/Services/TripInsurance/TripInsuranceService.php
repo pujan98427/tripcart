@@ -2,6 +2,7 @@
 
 namespace App\Services\TripInsurance;
 
+use App\Enums\InsuranceType;
 use App\Models\Trip;
 use App\Models\TravelInsurancePlan;
 use App\Models\TravelInsurancePlanTrip;
@@ -15,7 +16,7 @@ class TripInsuranceService
         // Get trip insurance data
         $tripInsuranceData = [
             'insuranceMandatory' => $trip->mandatory_insurance ?? false,
-            'insuranceType' => $trip->insurance_type ?? 'predefined',
+            'insuranceType' => $trip->insurance_type ?? InsuranceType::PREDEFINED->value,
             'selectedInsurancePlans' => [],
             'insurancePlanOrder' => [],
             'defaultInsurancePlan' => null,
@@ -92,7 +93,7 @@ class TripInsuranceService
             ]);
 
             // Handle predefined insurance type
-            if ($data['insuranceType'] === 'predefined') {
+            if ($data['insuranceType'] === InsuranceType::PREDEFINED->value) {
                 $this->handlePredefinedInsurance($trip, $data);
             }
 
@@ -175,7 +176,7 @@ class TripInsuranceService
 
     private function shouldHandleAffiliateInsurance(array $data): bool
     {
-        return $data['insuranceType'] === 'affiliate_link' ||
+        return $data['insuranceType'] === InsuranceType::AFFILIATE_LINK->value ||
             isset($data['affiliateDescription']) ||
             isset($data['affiliateLabel']) ||
             isset($data['affiliateLink']);

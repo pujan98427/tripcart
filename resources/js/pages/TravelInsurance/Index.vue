@@ -30,6 +30,8 @@ import {
     deleteTravelInsurancePlan as deletePlan,
     duplicateTravelInsurancePlan as duplicatePlan,
 } from "@/services/travel-insurance/index";
+import FormRow from "@/components/Form/FormRow.vue";
+import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 
 const travelInsuranceSettings = ref<TravelInsuranceSettings>({
     slug: null,
@@ -221,7 +223,7 @@ onMounted(async () => {
             class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
             <section
-                class="max-w-[1139px] p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto"
+                class="max-w-[1139px] relative p-8 pr-16 laptop-md:pr-[80px] bg-white mx-auto"
             >
                 <div class="space-y-6">
                     <div class="flex justify-between items-start gap-6">
@@ -230,26 +232,14 @@ onMounted(async () => {
                                 Travel Insurance
                             </h2>
                             <p class="text-base-70 text-sm mt-2 leading-6">
-                                Let customers add optional or mandatory
-                                insurance at checkout. Supports fixed or
-                                percentage pricing, multiple plans, policy
-                                downloads, and affiliate links.
+                                Create and customize travel insurance plans and
+                                set how they appear at checkout for all your
+                                tours.
                             </p>
                         </div>
                         <div
                             class="inline-flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-30 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
                         >
-                            <a
-                                href="https://www.youtube.com/watch?v=Bl-J9G97B6U"
-                                rel="noopener noreferrer nofollow"
-                                target="_blank"
-                                class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
-                            >
-                                <span class="text-alert-red">
-                                    <YoutubeSvg />
-                                </span>
-                                Video Tutorial
-                            </a>
                             <a
                                 href="https://docs.tripcart.com/article/custom-domain/"
                                 rel="noopener noreferrer nofollow"
@@ -270,41 +260,18 @@ onMounted(async () => {
                                     Checkout Page Fields Settings
                                 </h2>
                                 <p class="text-base-70 text-sm mt-1 leading-6">
-                                    Choose from flexible travel insurance plans
-                                    that keep you safe and secure, with coverage
-                                    for medical emergencies, lost baggage, trip
-                                    interruptions, and more.
+                                    Set how insurance appears at checkout and
+                                    what customers see.
                                 </p>
                             </div>
                             <div class="px-2.5 py-4">
                                 <div class="space-y-5">
-                                    <div
-                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                    <FormRow
+                                        label="Section Title"
+                                        labelFor="travel-insurance-title"
+                                        description="Title for the travel insurance section."
                                     >
-                                        <div
-                                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="travel-insurance-title"
-                                            >
-                                                Section Title
-                                            </label>
-                                            <span
-                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="!z-[99999]"
-                                                    :centerMode="true"
-                                                    :bottomMode="true"
-                                                >
-                                                    Set the title for the
-                                                    section.
-                                                </ToolTip>
-                                            </span>
-                                        </div>
-                                        <div class="flex-1">
+                                        <template #input>
                                             <Input
                                                 v-model="
                                                     travelInsuranceSettings.sectionTitle
@@ -314,72 +281,35 @@ onMounted(async () => {
                                                 placeholder="Travel Insurance Title"
                                                 type="string"
                                             />
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="flex flex-col md:items-start md:flex-row gap-8"
+                                        </template>
+                                    </FormRow>
+                                    <FormRow
+                                        label="Section Description"
+                                        labelFor="travel-insurance-description"
+                                        description="Explain why guests may need travel insurance."
+                                        alignLabel="self-start"
                                     >
-                                        <div
-                                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="travel-insurance-title"
-                                            >
-                                                Description
-                                            </label>
-                                            <span
-                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="!z-[99999]"
-                                                    :centerMode="true"
-                                                    :bottomMode="true"
-                                                >
-                                                    Set the title for the
-                                                    section.
-                                                </ToolTip>
-                                            </span>
-                                        </div>
-                                        <div
+                                        <template #input>
+                                            <div
                                             class="flex-1 border-t border-b border-base-30 px-6 py-3 insurance-description"
                                         >
                                             <Editor
                                                 v-if="isLoaded"
-                                                :note="travelInsuranceSettings.description"
+                                                :note="
+                                                    travelInsuranceSettings.description
+                                                "
                                                 :tools="selectedEditorTools"
                                                 @save-note="saveDescription"
                                             />
                                         </div>
-                                    </div>
-                                    <div
-                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                        </template>
+                                    </FormRow>
+                                    <FormRow
+                                        label="Opt-in Question Text"
+                                        labelFor="travel-insurance-question"
+                                        description="Displayed when asking guests whether they want travel insurance."
                                     >
-                                        <div
-                                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="travel-insurance-question"
-                                            >
-                                                Question for Travel Insurance
-                                            </label>
-                                            <span
-                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="!z-[99999]"
-                                                    :centerMode="true"
-                                                    :bottomMode="true"
-                                                >
-                                                    Set the title for the
-                                                    section.
-                                                </ToolTip>
-                                            </span>
-                                        </div>
-                                        <div class="flex-1">
+                                        <template #input>
                                             <Input
                                                 v-model="
                                                     travelInsuranceSettings.travelInsuranceQuestion
@@ -389,35 +319,14 @@ onMounted(async () => {
                                                 placeholder="Question for Travel Insurance"
                                                 type="string"
                                             />
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                        </template>
+                                    </FormRow>
+                                    <FormRow
+                                        label="Label for Yes"
+                                        labelFor="travel-insurance-yes-label"
+                                        description="Text for the 'yes' answer."
                                     >
-                                        <div
-                                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="travel-insurance-yes-label"
-                                            >
-                                                Yes Label
-                                            </label>
-                                            <span
-                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="!z-[99999]"
-                                                    :centerMode="true"
-                                                    :bottomMode="true"
-                                                >
-                                                    Set the title for the
-                                                    section.
-                                                </ToolTip>
-                                            </span>
-                                        </div>
-                                        <div class="flex-1">
+                                        <template #input>
                                             <Input
                                                 v-model="
                                                     travelInsuranceSettings.yesLabel
@@ -427,35 +336,14 @@ onMounted(async () => {
                                                 placeholder="Yes Label"
                                                 type="string"
                                             />
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                        </template>
+                                    </FormRow>
+                                    <FormRow
+                                        label="Label for No"
+                                        labelFor="travel-insurance-no-label"
+                                        description="Text for the 'no' answer."
                                     >
-                                        <div
-                                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="travel-insurance-no-label"
-                                            >
-                                                No Label
-                                            </label>
-                                            <span
-                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="!z-[99999]"
-                                                    :centerMode="true"
-                                                    :bottomMode="true"
-                                                >
-                                                    Set the title for the
-                                                    section.
-                                                </ToolTip>
-                                            </span>
-                                        </div>
-                                        <div class="flex-1">
+                                        <template #input>
                                             <Input
                                                 v-model="
                                                     travelInsuranceSettings.noLabel
@@ -465,35 +353,14 @@ onMounted(async () => {
                                                 placeholder="No Label"
                                                 type="string"
                                             />
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                        </template>
+                                    </FormRow>
+                                    <FormRow
+                                        label="Plans Title"
+                                        labelFor="travel-insurance-plans-title"
+                                        description="Title above the list of insurance plans."
                                     >
-                                        <div
-                                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="travel-insurance-plans-title"
-                                            >
-                                                Travel Insurance Plans Title
-                                            </label>
-                                            <span
-                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="!z-[99999]"
-                                                    :centerMode="true"
-                                                    :bottomMode="true"
-                                                >
-                                                    Set the title for the
-                                                    section.
-                                                </ToolTip>
-                                            </span>
-                                        </div>
-                                        <div class="flex-1">
+                                        <template #input>
                                             <Input
                                                 v-model="
                                                     travelInsuranceSettings.insurancePlansTitle
@@ -503,35 +370,14 @@ onMounted(async () => {
                                                 placeholder="Travel Insurance Plans Title"
                                                 type="string"
                                             />
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                        </template>
+                                    </FormRow>
+                                    <FormRow
+                                        label="Plan Details Button Label"
+                                        labelFor="travel-insurance-view-details-label"
+                                        description="Label for the button to show plan details."
                                     >
-                                        <div
-                                            class="max-w-[280px] w-full flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="travel-insurance-view-details-label"
-                                            >
-                                                View Details Button Label
-                                            </label>
-                                            <span
-                                                class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="!z-[99999]"
-                                                    :centerMode="true"
-                                                    :bottomMode="true"
-                                                >
-                                                    Set the title for the
-                                                    section.
-                                                </ToolTip>
-                                            </span>
-                                        </div>
-                                        <div class="flex-1">
+                                        <template #input>
                                             <Input
                                                 v-model="
                                                     travelInsuranceSettings.viewDetailsButtonLabel
@@ -541,32 +387,28 @@ onMounted(async () => {
                                                 placeholder="View Details Button Label"
                                                 type="string"
                                             />
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="flex flex-col md:items-center md:flex-row gap-8"
+                                        </template>
+                                    </FormRow>
+                                    <FormRow
+                                        label="Show Per Day Pricing"
+                                        labelFor="travel-insurance-display-per-day-price-breakdown"
+                                        description="Show per day pricing breakdown in the plan details."
                                     >
-                                        <div class="max-w-[280px] w-full">
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="travel-insurance-display-per-day-price-breakdown"
-                                            >
-                                                Display Per Day Price Breakdown
-                                            </label>
-                                        </div>
-                                        <div class="flex-1">
+                                        <template #input>
                                             <SwitchToggle
                                                 id="travel-insurance-display-per-day-price-breakdown"
                                                 v-model="
                                                     travelInsuranceSettings.displayPerDayPriceBreakdown
                                                 "
                                             />
-                                        </div>
-                                    </div>
+                                        </template>
+                                    </FormRow>
                                 </div>
                             </div>
                         </div>
-                        <div class="small-v-scroll max-[1280px]:overflow-x-auto max-[1280px]:overflow-y-hidden">
+                        <div
+                            class="small-v-scroll max-[1280px]:overflow-x-auto max-[1280px]:overflow-y-hidden"
+                        >
                             <div
                                 class="min-w-[860px] rounded-2xl border border-base-20 p-1.5"
                             >
@@ -597,8 +439,8 @@ onMounted(async () => {
                                                         :rightMode="false"
                                                         :bottomMode="true"
                                                     >
-                                                        Set the title for the
-                                                        section.
+                                                        Name your travel
+                                                        insurance plan here.
                                                     </ToolTip>
                                                 </span>
                                             </div>
@@ -669,19 +511,61 @@ onMounted(async () => {
                         Save
                     </Button>
                 </div>
+                <PaymentUpgradeAlert
+                    v-if="!useAuth.user.plansAndUsages.travel_insurance"
+                    :padding="true"
+                    :buttonLabel="'Upgrade Now'"
+                    class="mt-8"
+                >
+                    Travel Insurance feature is not available in your current plan. Upgrade
+                    your plan to use this feature.
+                </PaymentUpgradeAlert>
             </section>
         </main>
-
         <!-- Delete Modal -->
         <DeleteModal
             v-if="showDeleteModal"
             @confirmDelete="confirmDeletePlan"
             @cancelDelete="cancelDeletePlan"
         />
+
     </Layout>
 </template>
 <style>
 .insurance-description .codex-editor__redactor {
-    padding-bottom: 100px !important;
+    padding-bottom: 80px !important;
+}
+.insurance-description .cdx-block {
+    font-size: 0.88em;
+    line-height: 1.65;
+}
+.insurance-description h1 {
+    font-size: clamp(1.556em, 1vw + 1.25em, 1.778em) !important;
+    line-height: 1.25;
+}
+
+.insurance-description h2 {
+    font-size: clamp(1.333em, 1vw + 1em, 1.556em);
+    line-height: 1.3;
+}
+
+.insurance-description h3 {
+    font-size: clamp(1.222em, 1vw + 0.75em, 1.333em);
+    line-height: 1.35;
+}
+
+.insurance-description h4 {
+    font-size: clamp(1.12em, 1vw + 0.75em, 1.223em);
+    line-height: 1.4;
+}
+
+.insurance-description h5 {
+    font-size: clamp(1em, 2vw + 0.5em, 1.111em);
+    line-height: 1.45;
+}
+
+.insurance-description h6 {
+    font-size: 1em;
+    line-height: 1.5;
 }
 </style>

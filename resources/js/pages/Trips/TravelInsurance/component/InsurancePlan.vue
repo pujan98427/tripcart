@@ -10,8 +10,7 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import { ref } from "vue";
 import Input from "@/components/Input.vue";
 import Editor from "@/components/Editor.vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import ToolTip from "@/components/ToolTip.vue";
+import FormRow from "@/components/Form/FormRow.vue";
 
 const props = defineProps<{
     insurancePlan: TripInsurancePlan;
@@ -112,56 +111,29 @@ const togglePlanDetails = ref(false);
     <div v-if="togglePlanDetails">
         <div class="p-6 bg-base-10 rounded-lg">
             <div class="space-y-5">
-                <div class="flex flex-col md:items-start md:flex-row gap-8">
-                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label class="text-sm font-semibold text-base-100">
-                            Coverage Details
-                        </label>
-                        <span
-                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                <FormRow
+                    label="Coverage Details"
+                    description="Add specific information about what the insurance plan covers, such as medical, cancellation, or lost baggage."
+                    alignLabel="self-start"
+                >
+                    <template #input>
+                        <div
+                            class="flex-1 rounded bg-white border border-base-30 pl-10 pr-6 py-3 insurance-description"
                         >
-                            <HelpToolSvg />
-                            <ToolTip
-                                class="!z-[99999]"
-                                :centerMode="true"
-                                :bottomMode="true"
-                            >
-                                Set the title for the section.
-                            </ToolTip>
-                        </span>
-                    </div>
-                    <div
-                        class="flex-1 rounded bg-white border border-base-30 pl-10 pr-6 py-3 insurance-description"
-                    >
-                        <Editor
-                            v-if="props.loaded"
-                            :note="props.insurancePlan.coverageDetails"
-                            :tools="props.editorTools"
-                        />
-                    </div>
-                </div>
-                <div class="flex flex-col md:items-center md:flex-row gap-8">
-                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="travel-plan-label"
-                        >
-                            Label
-                        </label>
-                        <span
-                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                        >
-                            <HelpToolSvg />
-                            <ToolTip
-                                class="!z-[99999]"
-                                :centerMode="true"
-                                :bottomMode="true"
-                            >
-                                Set the title for the section.
-                            </ToolTip>
-                        </span>
-                    </div>
-                    <div class="flex-1">
+                            <Editor
+                                v-if="props.loaded"
+                                :note="props.insurancePlan.coverageDetails"
+                                :tools="props.editorTools"
+                            />
+                        </div>
+                    </template>
+                </FormRow>
+                
+                <FormRow
+                    label="Label"
+                    description="Add a tag like 'Recommended' or 'Best Value' to highlight this plan."
+                >
+                    <template #input>
                         <Input
                             v-model="props.insurancePlan.label"
                             id="travel-plan-label"
@@ -169,8 +141,8 @@ const togglePlanDetails = ref(false);
                             placeholder="Label"
                             type="string"
                         />
-                    </div>
-                </div>
+                    </template>
+                </FormRow>
             </div>
         </div>
     </div>

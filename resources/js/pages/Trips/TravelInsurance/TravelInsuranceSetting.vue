@@ -1,10 +1,7 @@
 <script setup lang="ts">
-import YoutubeSvg from "@/svgs/YoutubeSvg.vue";
 import Subdued from "@/components/Subdued.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import RadioButtonGroup from "@/components/RadioButtonGroup.vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import ToolTip from "@/components/ToolTip.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
@@ -19,7 +16,6 @@ import InsurancePlan from "./component/InsurancePlan.vue";
 import { usePackageStore } from "@/store/usePackageStore";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getSelectedTools } from "@/editorjs/editorTools";
-import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
 import { createToaster } from "@/toast";
 import { getTripInsurance, saveTripInsurance } from "@/services/trip-insurance";
@@ -28,6 +24,10 @@ import { useEventBus } from "@/eventBus";
 import { storeToRefs } from "pinia";
 import moment from "moment/moment";
 import { checkTripExists } from "@/services/trip";
+import { useRouter } from "vue-router";
+import FileSvg from "@/svgs/FileSvg.vue";
+import FormRow from "@/components/Form/FormRow.vue";
+import PaymentUpgradeAlert from "@/components/PaymentUpgradeAlert.vue";
 
 const tripStore = useTripStore();
 const tripSlug = tripStore.getOldSlug;
@@ -214,288 +214,240 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="mb-8">
-        <div class="flex items-center justify-between">
-            <h2 class="text-3xl text-base-90">Travel Insurance</h2>
-            <a
-                href="https://www.youtube.com/watch?v=Bl-J9G97B6U"
-                rel="noopener noreferrer nofollow"
-                target="_blank"
-                class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
-            >
-                <span class="text-alert-red">
-                    <YoutubeSvg />
-                </span>
-                Video Tutorial
-            </a>
-        </div>
-        <div class="border-b border-base-30 mt-3 mb-1"></div>
-        <Subdued>
-            Provide flexible lodging options to suit every guest's preference.
-            From budget to luxury, let customers upgrade their experience at
-            checkout and increase your revenue with upsells. You can add
-            accommodation from global accommodation setting.
-        </Subdued>
-    </div>
-    <div class="space-y-6">
-        <div class="space-y-5">
-            <div class="flex flex-col md:items-center md:flex-row gap-8">
-                <div class="max-w-[280px] w-full">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="travel-insurance-mandatory"
-                    >
-                        Make Travel Insurance Mandatory
-                    </label>
-                </div>
-                <div class="flex-1">
-                    <SwitchToggle
-                        v-model="tripTravelInsurance.insuranceMandatory"
-                        id="travel-insurance-mandatory"
-                    />
-                </div>
-            </div>
-            <div class="flex flex-col md:items-center md:flex-row gap-8">
-                <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="travel-insurance-type"
-                    >
-                        Travel Insurance Type
-                    </label>
-                    <span
-                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                    >
-                        <HelpToolSvg />
-                        <ToolTip
-                            class="!z-[99999]"
-                            :centerMode="true"
-                            :bottomMode="true"
-                        >
-                            Set the title for the section.
-                        </ToolTip>
-                    </span>
-                </div>
-                <div class="flex-1 max-w-[512px]">
-                    <RadioButtonGroup
-                        v-model="tripTravelInsurance.insuranceType"
-                        :options="travelInsuranceTypeOptions"
-                        name="travel_insurance_type"
-                    />
-                </div>
-            </div>
-            <template v-if="tripTravelInsurance.insuranceType === 'predefined'">
-                <div class="flex flex-col md:items-center md:flex-row gap-8">
-                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label class="text-sm font-semibold text-base-100">
-                            Choose Travel Insurance
-                        </label>
-                        <span
-                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                        >
-                            <HelpToolSvg />
-                            <ToolTip
-                                class="!z-[99999]"
-                                :centerMode="true"
-                                :bottomMode="true"
-                            >
-                                Set the title for the section.
-                            </ToolTip>
-                        </span>
-                    </div>
-                    <div class="flex-1 max-w-[512px]">
-                        <v-select
-                            v-model="tripTravelInsurance.selectedInsurances"
-                            :options="availableInsurancePlans"
-                            class="w-full text-[12px] font-medium"
-                            clearable
-                            multiple
-                            placeholder="Select Travel Insurance"
-                            selectOnTab
-                            :reduce="(option) => option"
-                            label="title"
-                        />
-                    </div>
-                </div>
-                <div
-                    class="small-v-scroll max-[1280px]:overflow-x-auto max-[1280px]:overflow-y-hidden"
+    <div class="relative">
+        <div class="mb-8">
+            <div class="flex items-center justify-between">
+                <h2 class="text-3xl text-base-90">Travel Insurance</h2>
+                <a
+                    href="https://docs.tripcart.com/article/custom-domain/"
+                    rel="noopener noreferrer nofollow"
+                    target="_blank"
+                    class="font-medium inline-flex items-center gap-3 text-sm hover:opacity-75"
                 >
-                    <div class="min-w-[860px] border border-base-30 rounded-lg">
-                        <div class="rounded-lg bg-base-20 py-3">
-                            <div class="flex justify-between items-center">
-                                <div class="flex-1 min-w-0 pl-6 ml-12">
-                                    <span
-                                        class="text-base-70 text-sm font-medium"
-                                    >
-                                        Name
-                                    </span>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <span
-                                        class="text-base-70 text-sm font-medium"
-                                    >
-                                        Description
-                                    </span>
-                                </div>
-                                <div
-                                    class="flex-shrink-0 max-w-[224px] w-full px-5"
-                                >
-                                    <span
-                                        class="text-base-70 text-sm font-medium"
-                                    >
-                                        Price
-                                    </span>
-                                </div>
-                                <div
-                                    class="flex-shrink-0 max-w-[93px] w-full text-center px-5"
-                                >
-                                    <span
-                                        class="text-base-70 text-sm font-medium"
-                                    >
-                                        Action
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-4 space-y-6">
-                            <draggable
-                                v-if="localInsuranceOrder.length > 0"
-                                v-model="localInsuranceOrder"
-                                class="space-y-6"
-                                item-key="id"
-                                handle=".handle"
-                                @update="arrangeInsurance"
-                                @end="drag = false"
-                                @start="drag = true"
-                                animation="200"
-                            >
-                                <template #item="{ element: column, index }">
-                                    <transition-group
-                                        tag="div"
-                                        class="space-y-3"
-                                        name="slide-up"
-                                        appear
-                                        :key="column.id"
-                                    >
-                                        <InsurancePlan
-                                            v-if="getInsurance(column.id)"
-                                            :loaded="isLoaded"
-                                            :currency="useAuth.user.currency"
-                                            :key="column.id"
-                                            :editorTools="selectedEditorTools"
-                                            :insurancePlan="
-                                                getInsurance(column.id)
-                                            "
-                                            :tripTravelInsurance="
-                                                tripTravelInsurance
-                                            "
-                                            @deleteInsurancePlan="
-                                                deleteInsurancePlan
-                                            "
-                                        />
-                                    </transition-group>
-                                </template>
-                            </draggable>
-                            <div
-                                v-else
-                                class="flex items-center justify-center h-full"
-                            >
-                                <div class="text-base-70 text-sm font-medium">
-                                    No Travel Insurance Plan Added
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </template>
-            <template v-else>
-                <div class="flex flex-col md:items-center md:flex-row gap-8">
-                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="affiliate-description"
-                        >
-                            Description
-                        </label>
-                        <span
-                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                        >
-                            <HelpToolSvg />
-                            <ToolTip
-                                class="!z-[99999]"
-                                :centerMode="true"
-                                :bottomMode="true"
-                            >
-                                Set the title for the section.
-                            </ToolTip>
-                        </span>
-                    </div>
-                    <div class="flex-1">
-                        <textarea
-                            v-model="tripTravelInsurance.affiliateDescription"
-                            type="text"
-                            class="w-full py-2.5 px-4 text-sm rounded shadow-1 min-w-[300px] border border-base-30 [field-sizing:content]"
-                            placeholder="Description"
-                            rows="4"
-                            id="affiliate-description"
-                        />
-                    </div>
-                </div>
-                <div class="flex flex-col md:items-center md:flex-row gap-8">
-                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="affiliate-label"
-                        >
-                            Link Label
-                        </label>
-                        <span
-                            class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                        >
-                            <HelpToolSvg />
-                            <ToolTip
-                                class="!z-[99999]"
-                                :centerMode="true"
-                                :bottomMode="true"
-                            >
-                                Set the title for the section.
-                            </ToolTip>
-                        </span>
-                    </div>
-                    <div class="flex-1">
-                        <Input
-                            v-model="tripTravelInsurance.affiliateLabel"
-                            type="text"
-                            class="w-full"
-                            placeholder="Link Label"
-                            id="affiliate-label"
-                        />
-                    </div>
-                </div>
-                <div class="flex flex-col md:items-center md:flex-row gap-8">
-                    <div class="max-w-[280px] w-full flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="affiliate-label"
-                        >
-                            Link
-                        </label>
-                    </div>
-                    <div class="flex-1">
-                        <Input
-                            v-model="tripTravelInsurance.affiliateLink"
-                            type="text"
-                            class="w-full"
-                            placeholder="Link"
-                            id="affiliate-link"
-                        />
-                    </div>
-                </div>
-            </template>
-            <!--            <div class="border-b border-base-30"></div>-->
-            <!--            <Button @click="saveTripInsuranceData" :loading="isSaving"-->
-            <!--                >Save</Button-->
-            <!--            >-->
+                    <span class="text-base-50">
+                        <FileSvg />
+                    </span>
+                    Documentation
+                </a>
+            </div>
+            <div class="border-b border-base-30 mt-3 mb-1"></div>
+            <Subdued>
+                Set travel insurance options for this tour. Changes made here will override global settings but won’t affect other trips. To add or edit insurance plans, go to the <router-link
+                    :to="{ name: 'travel-insurance-create' }"
+                    class="text-primary-100"
+                    target="_blank"
+                >
+                    <b>
+                        Global Travel Insurance Settings
+                    </b>
+                    </router-link
+                >.
+            </Subdued>
         </div>
+        <div class="space-y-6">
+            <div class="space-y-5">
+                <div class="flex flex-col md:items-center md:flex-row gap-8">
+                    <div class="max-w-[280px] w-full">
+                        <label
+                            class="text-sm font-semibold text-base-100"
+                            for="travel-insurance-mandatory"
+                        >
+                            Make Travel Insurance Mandatory
+                        </label>
+                    </div>
+                    <div class="flex-1">
+                        <SwitchToggle
+                            v-model="tripTravelInsurance.insuranceMandatory"
+                            id="travel-insurance-mandatory"
+                        />
+                    </div>
+                </div>
+                <FormRow
+                    label="Travel Insurance Type"
+                    labelFor="travel-insurance-type"
+                    description="Select whether to use predefined plans or link to an external provider."
+                >
+                    <template #input>
+                        <div class="max-w-[512px]">
+                        <RadioButtonGroup
+                            v-model="tripTravelInsurance.insuranceType"
+                            :options="travelInsuranceTypeOptions"
+                            name="travel_insurance_type"
+                        />
+                    </div>
+                    </template>
+                </FormRow>
+                <template v-if="tripTravelInsurance.insuranceType === 'predefined'">
+                    <FormRow
+                        label="Choose Travel Insurance"
+                        description="Pick one or more insurance plans to offer for this tour."
+                    >
+                        <template #input>
+                            <div class="max-w-[512px]">
+                                <v-select
+                                    v-model="tripTravelInsurance.selectedInsurances"
+                                    :options="availableInsurancePlans"
+                                    class="w-full text-[12px] font-medium"
+                                    clearable
+                                    multiple
+                                    placeholder="Select Travel Insurance"
+                                    selectOnTab
+                                    :reduce="(option) => option"
+                                    label="title"
+                                />
+                            </div>
+                        </template>
+                    </FormRow>
+                    <div
+                        class="small-v-scroll max-[1280px]:overflow-x-auto max-[1280px]:overflow-y-hidden"
+                    >
+                        <div class="min-w-[860px] border border-base-30 rounded-lg">
+                            <div class="rounded-lg bg-base-20 py-3">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex-1 min-w-0 pl-6 ml-12">
+                                        <span
+                                            class="text-base-70 text-sm font-medium"
+                                        >
+                                            Name
+                                        </span>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <span
+                                            class="text-base-70 text-sm font-medium"
+                                        >
+                                            Description
+                                        </span>
+                                    </div>
+                                    <div
+                                        class="flex-shrink-0 max-w-[224px] w-full px-5"
+                                    >
+                                        <span
+                                            class="text-base-70 text-sm font-medium"
+                                        >
+                                            Price
+                                        </span>
+                                    </div>
+                                    <div
+                                        class="flex-shrink-0 max-w-[93px] w-full text-center px-5"
+                                    >
+                                        <span
+                                            class="text-base-70 text-sm font-medium"
+                                        >
+                                            Action
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-4 space-y-6">
+                                <draggable
+                                    v-if="localInsuranceOrder.length > 0"
+                                    v-model="localInsuranceOrder"
+                                    class="space-y-6"
+                                    item-key="id"
+                                    handle=".handle"
+                                    @update="arrangeInsurance"
+                                    @end="drag = false"
+                                    @start="drag = true"
+                                    animation="200"
+                                >
+                                    <template #item="{ element: column, index }">
+                                        <transition-group
+                                            tag="div"
+                                            class="space-y-3"
+                                            name="slide-up"
+                                            appear
+                                            :key="column.id"
+                                        >
+                                            <InsurancePlan
+                                                v-if="getInsurance(column.id)"
+                                                :loaded="isLoaded"
+                                                :currency="useAuth.user.currency"
+                                                :key="column.id"
+                                                :editorTools="selectedEditorTools"
+                                                :insurancePlan="
+                                                    getInsurance(column.id)
+                                                "
+                                                :tripTravelInsurance="
+                                                    tripTravelInsurance
+                                                "
+                                                @deleteInsurancePlan="
+                                                    deleteInsurancePlan
+                                                "
+                                            />
+                                        </transition-group>
+                                    </template>
+                                </draggable>
+                                <div
+                                    v-else
+                                    class="flex items-center justify-center h-full"
+                                >
+                                    <div class="text-base-70 text-sm font-medium">
+                                        No Travel Insurance Plan Added
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                <template v-else>
+                    <FormRow
+                        label="Description"
+                        labelFor="affiliate-description"
+                        description="Add specific information about what the insurance plan covers, such as medical, cancellation, or lost baggage."
+                    >
+                        <template #input>
+                            <textarea
+                                v-model="tripTravelInsurance.affiliateDescription"
+                                type="text"
+                                class="w-full py-2.5 px-4 text-sm rounded shadow-1 min-w-[300px] border border-base-30 [field-sizing:content]"
+                                placeholder="Description"
+                                rows="4"
+                                id="affiliate-description"
+                            />
+                        </template>
+                    </FormRow>
+        
+                    <FormRow
+                        label="Link Label"
+                        labelFor="affiliate-label"
+                        description="Label for the travel insurance link."
+                    >
+                        <template #input>
+                            <Input
+                                v-model="tripTravelInsurance.affiliateLabel"
+                                type="text"
+                                class="w-full"
+                                placeholder="Link Label"
+                                id="affiliate-label"
+                            />
+                        </template>
+                    </FormRow>
+        
+                    <FormRow
+                        label="Link"
+                        labelFor="affiliate-link"
+                        description="Paste the full affiliate URL where customers can buy travel insurance."
+                    >
+                        <template #input>
+                            <Input
+                                v-model="tripTravelInsurance.affiliateLink"
+                                type="text"
+                                class="w-full"
+                                placeholder="Link"
+                                id="affiliate-link"
+                            />
+                        </template>
+                    </FormRow>
+                </template>
+            </div>
+        </div>
+        <PaymentUpgradeAlert
+            v-if="!useAuth.user.plansAndUsages.travel_insurance"
+            :padding="true"
+            :buttonLabel="'Upgrade Now'"
+        >
+            Travel Insurance feature is not available in your current plan. Upgrade
+            your plan to use this feature.
+        </PaymentUpgradeAlert>
     </div>
 </template>
