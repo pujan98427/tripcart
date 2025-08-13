@@ -28,6 +28,7 @@ import GoogleTranslateSvg from "@/svgs/GoogleTranslateSvg.vue";
 import { useEventBus } from "@/eventBus";
 import ReusableBlockSvg from "@/svgs/ReusableBlockSvg.vue";
 import ShieldCheckSvg from "@/svgs/ShieldCheckSvg.vue";
+import FormEditorSvg from "@/svgs/FormEditorSvg.vue";
 
 const authStore = useAuthStore();
 const featureStore = useFeatureStore();
@@ -536,7 +537,7 @@ const updateFeatureStatus = (section, value) => {
                                 class="border relative border-base-30 rounded-lg flex flex-col justify-between"
                             >
                                 <div class="p-4">
-                                    <CreditCardSvg class="text-primary-100" />
+                                    <FormEditorSvg class="text-primary-100" />
                                     <h3 class="mt-2">Checkout Form Editor</h3>
                                     <p class="mt-2 text-sm text-base-70">
                                         This feature allows you to customize the
