@@ -151,9 +151,7 @@ const togglePlanDetails = ref(false);
 .insurance-description .codex-editor__redactor {
     padding-bottom: 100px !important;
 }
-</style>
 
-<style scoped>
 .remove-spin-button::-webkit-outer-spin-button,
 .remove-spin-button::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -162,5 +160,39 @@ const togglePlanDetails = ref(false);
 
 .remove-spin-button[type="number"] {
     -moz-appearance: textfield;
+}
+
+.insurance-description .codex-editor__redactor {
+    padding-bottom: 80px !important;
+}
+
+.insurance-description h1 {
+    font-size: clamp(1.556em, 1vw + 1.25em, 1.778em) !important;
+    line-height: 1.25;
+}
+
+.insurance-description h2 {
+    font-size: clamp(1.333em, 1vw + 1em, 1.556em);
+    line-height: 1.3;
+}
+
+.insurance-description h3 {
+    font-size: clamp(1.222em, 1vw + 0.75em, 1.333em);
+    line-height: 1.35;
+}
+
+.insurance-description h4 {
+    font-size: clamp(1.12em, 1vw + 0.75em, 1.223em);
+    line-height: 1.4;
+}
+
+.insurance-description h5 {
+    font-size: clamp(1em, 2vw + 0.5em, 1.111em);
+    line-height: 1.45;
+}
+
+.insurance-description h6 {
+    font-size: 1em;
+    line-height: 1.5;
 }
 </style>

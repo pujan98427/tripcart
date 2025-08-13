@@ -535,10 +535,7 @@ onMounted(async () => {
 .insurance-description .codex-editor__redactor {
     padding-bottom: 80px !important;
 }
-.insurance-description .cdx-block {
-    font-size: 0.88em;
-    line-height: 1.65;
-}
+
 .insurance-description h1 {
     font-size: clamp(1.556em, 1vw + 1.25em, 1.778em) !important;
     line-height: 1.25;

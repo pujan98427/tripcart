@@ -14,6 +14,17 @@
         <div class="[&:not(:last-of-type)]:pb-4 [&:not(:last-of-type)]:border-b border-[rgb(var(--primary-color-20))] first:pt-3 last:pb-3 space-y-4 lg:space-y-3"
              x-data="{ showDetails: false }" x-cloak
         >
+            @php
+                $coverageDetailsData = $insurancePlan['coverage_details'] ?? null;
+                if (is_string($coverageDetailsData)) {
+                    $decodedCoverage = json_decode($coverageDetailsData, true);
+                } elseif (is_array($coverageDetailsData)) {
+                    $decodedCoverage = $coverageDetailsData;
+                } else {
+                    $decodedCoverage = null;
+                }
+                $hasCoverageBlocks = is_array($decodedCoverage) && !empty($decodedCoverage['blocks']);
+            @endphp
             <div class="flex items-start justify-between flex-wrap gap-y-4">
                 <div class="space-y-3 max-w-[532px] w-full lg:space-y-1">
                     <div class="inline-flex gap-3 items-center flex-wrap">
@@ -27,16 +38,18 @@
                                 class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"></span>
                         </div>
                         <label
-                            class="text-[rgb(var(--base-color-100))] font-semibold cursor-pointer capitalize text-tc_sm"
+                            class="text-[rgb(var(--base-color-100))] font-semibold cursor-pointer text-tc_sm"
                             for="travel_insurance_plan_{{ $i }}">
                             {{ $insurancePlan['title'] }}
                         </label>
-                        <button type="button" class="group text-tc_xs text-[rgb(var(--primary-color-100))] flex items-center gap-1.5" x-on:click="showDetails = !showDetails">
-                            <span class="underline underline-offset-4 group-hover:underline-offset-[6px] transition-all duration-300 ease-in-out">{{ $travelInsurance["view_details_button_label"] ?? "View Detail" }}</span>
-                            <span class="text-[rgb(var(--primary-color-100))] toggle-button transition duration-300 ease-in-out" :class="showDetails ? 'rotate-0' : 'rotate-180'">
-                                <x-svgs.ChevronDownSvg />
-                            </span>
-                        </button>
+                        @if($hasCoverageBlocks)
+                            <button type="button" class="group text-tc_xs text-[rgb(var(--primary-color-100))] flex items-center gap-1.5" x-on:click="showDetails = !showDetails">
+                                <span class="underline underline-offset-4 group-hover:underline-offset-[6px] transition-all duration-300 ease-in-out">{{ $travelInsurance["view_details_button_label"] ?? "View Detail" }}</span>
+                                <span class="text-[rgb(var(--primary-color-100))] toggle-button transition duration-300 ease-in-out" :class="showDetails ? 'rotate-0' : 'rotate-180'">
+                                    <x-svgs.ChevronDownSvg />
+                                </span>
+                            </button>
+                        @endif
                         @if ($insurancePlan['label'])
                             <span class="bg-alert-green/5 text-tc_xxs border border-alert-green text-alert-green rounded-2xl px-2 py-0.5">{{ $insurancePlan['label'] }}</span>
                         @endif
@@ -75,19 +88,21 @@
                     @endif
                 </div>
             </div>
-            <div class="bg-white rounded-lg border border-[rgb(var(--primary-color-20))] p-6 travel-insurance-plan-details editor-content"
-                 x-show="showDetails"
-                 x-transition:enter="transition ease-out duration-300"
-                 x-transition:enter-start="opacity-0 transform scale-95"
-                 x-transition:enter-end="opacity-100 transform scale-100"
-                 x-transition:leave="transition ease-in duration-200"
-                 x-transition:leave-start="opacity-100 transform scale-100"
-                 x-transition:leave-end="opacity-0 transform scale-95">
-                <div class="flex items-center justify-between">
-                    <x-editor-description :content="$insurancePlan['coverage_details']" />
-{{--                    <span class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">Plan {{ $i }} Details</span>--}}
+            @if($hasCoverageBlocks)
+                <div class="bg-white rounded-lg border border-[rgb(var(--primary-color-20))] p-6 travel-insurance-plan-details editor-content"
+                     x-show="showDetails"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 transform scale-95"
+                     x-transition:enter-end="opacity-100 transform scale-100"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100 transform scale-100"
+                     x-transition:leave-end="opacity-0 transform scale-95">
+                    <div class="flex items-center justify-between">
+                        <x-editor-description :content="$insurancePlan['coverage_details']" />
+            {{--                    <span class="text-tc_sm font-semibold text-[rgb(var(--base-color-100))]">Plan {{ $i }} Details</span>--}}
+                    </div>
                 </div>
-            </div>
+            @endif
         </div>
     @endforeach
 
