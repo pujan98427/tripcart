@@ -185,7 +185,7 @@
                                 </div>
                             @endif
 
-                            @if($insuranceData["insurance_type"] == "affiliate_link")
+                            @if($insuranceData["insurance_type"] == app\Enums\InsuranceType::AFFILIATE_LINK->value)
                                 <div class="p-6 bg-[rgb(var(--primary-color-10))] rounded-xl mt-6 space-y-3"
                                      x-show="showInsurance"
                                      x-transition:enter="transition ease-out duration-300"

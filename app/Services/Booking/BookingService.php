@@ -4,6 +4,7 @@
 namespace App\Services\Booking;
 
 use App\CacheService\TripCacheService;
+use App\Enums\InsuranceType;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingDate;
@@ -202,7 +203,7 @@ class BookingService extends SetterService
                 BookingInsurance::create([
                     'booking_id' => $booking->id,
                     'traveler_count' => $booking->traveler_size ?? 1,
-                    'insurance_type' => $trip->insurance_type ?? 'predefined',
+                    'insurance_type' => InsuranceType::PREDEFINED->value,
                     'travel_insurance_plan_id' => request()->has('travel_insurance_plan_id') ? request('travel_insurance_plan_id') : null,
                     'insurance_plan_name' => $insurancePlanName ?? null,
                     'insurance_price' => $insurancePrice ?? null,
@@ -217,7 +218,7 @@ class BookingService extends SetterService
                 BookingInsurance::create([
                     'booking_id' => $booking->id,
                     'traveler_count' => $booking->traveler_size ?? 1,
-                    'insurance_type' => 'affiliate',
+                    'insurance_type' => InsuranceType::AFFILIATE_LINK->value,
                     'travel_insurance_plan_id' => null,
                     'pricing_type' => request('affiliate_pricing_type') ?? 'fixed',
                     'insurance_link' => request('affiliate_link') ?? null,
